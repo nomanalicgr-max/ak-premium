@@ -1675,6 +1675,200 @@
           <p class="status" id="urlStatus"></p>
         </div>
 
+        <div class="workspace-tool" id="tool-receipt">
+          <h2>Receipt Maker</h2>
+          <div class="field-row">
+            <label>Business name <input id="receiptBusiness" type="text" placeholder="Your business name"></label>
+            <label>Client name <input id="receiptClient" type="text" placeholder="Name of the person who paid"></label>
+          </div>
+          <div class="field-row">
+            <label>Receipt number (optional) <input id="receiptNumber" type="text" placeholder="Leave empty for auto number"></label>
+            <label>Receipt date <input id="receiptDate" type="date"></label>
+          </div>
+          <div class="field-row">
+            <label>Payment method
+              <select id="receiptPayment">
+                <option value="Cash" selected>Cash</option>
+                <option value="Bank transfer">Bank transfer</option>
+                <option value="Card">Card</option>
+                <option value="JazzCash">JazzCash</option>
+                <option value="Easypaisa">Easypaisa</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>Logo (optional) <input id="receiptLogo" type="file" accept="image/png,image/jpeg"></label>
+          </div>
+          <label>Items (one per line: Item name, quantity, price)</label>
+          <textarea id="receiptItems" rows="4" placeholder="Shop sale, 2, 500"></textarea>
+          <label>Tax (%) <input id="receiptTax" type="text" inputmode="decimal" value="0" autocomplete="off"></label>
+          <div class="field-row">
+            <button id="receiptCalcBtn" type="button" class="btn-secondary">Calculate Summary</button>
+            <button id="receiptPdfBtn" type="button" class="btn-primary">Download Receipt PDF</button>
+            <button id="receiptPrintBtn" type="button" class="btn-secondary">Print Receipt</button>
+          </div>
+          <pre id="receiptSummary" class="terminal">Receipt summary will appear here.</pre>
+          <p class="status" id="receiptStatus"></p>
+        </div>
+
+        <div class="workspace-tool" id="tool-quote">
+          <h2>Quotation Maker</h2>
+          <div class="field-row">
+            <label>Business name <input id="quoteBusiness" type="text" placeholder="Your business name"></label>
+            <label>Client name <input id="quoteClient" type="text" placeholder="Client name"></label>
+          </div>
+          <div class="field-row">
+            <label>Quotation number (optional) <input id="quoteNumber" type="text" placeholder="Leave empty for auto number"></label>
+            <label>Quotation date <input id="quoteDate" type="date"></label>
+          </div>
+          <div class="field-row">
+            <label>Valid for (days) <input id="quoteValid" type="text" inputmode="decimal" value="15" autocomplete="off"></label>
+            <label>Logo (optional) <input id="quoteLogo" type="file" accept="image/png,image/jpeg"></label>
+          </div>
+          <label>Items (one per line: Item name, quantity, price)</label>
+          <textarea id="quoteItems" rows="4" placeholder="Design work, 2, 5000"></textarea>
+          <div class="field-row">
+            <label>Discount (%) <input id="quoteDiscount" type="text" inputmode="decimal" value="0" autocomplete="off"></label>
+            <label>Tax (%) <input id="quoteTax" type="text" inputmode="decimal" value="0" autocomplete="off"></label>
+          </div>
+          <label>Terms <input id="quoteTerms" type="text" placeholder="For example: Half in advance, half on delivery"></label>
+          <div class="field-row">
+            <button id="quoteCalcBtn" type="button" class="btn-secondary">Calculate Summary</button>
+            <button id="quotePdfBtn" type="button" class="btn-primary">Download Quotation PDF</button>
+          </div>
+          <pre id="quoteSummary" class="terminal">Quotation summary will appear here.</pre>
+          <p class="status" id="quoteStatus"></p>
+        </div>
+
+        <div class="workspace-tool" id="tool-gst">
+          <h2>GST VAT Calculator</h2>
+          <label>Amount <input id="gstAmount" type="text" inputmode="decimal" placeholder="For example: 10000" autocomplete="off"></label>
+          <div class="field-row">
+            <label>Price is
+              <select id="gstMode">
+                <option value="exclusive" selected>Without tax (add GST)</option>
+                <option value="inclusive">With tax (take GST out)</option>
+              </select>
+            </label>
+            <label>Rate
+              <select id="gstRate">
+                <option value="18" selected>18% — standard federal rate on goods (FBR)</option>
+                <option value="15">15% — services in Islamabad, Sindh, KP, Balochistan</option>
+                <option value="16">16% — services in Punjab</option>
+                <option value="custom">Custom rate</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row" id="gstCustomRow" style="display:none">
+            <label>Custom rate (%) <input id="gstCustomRate" type="text" inputmode="decimal" placeholder="For example: 5" autocomplete="off"></label>
+          </div>
+          <label><input id="gstFurther" type="checkbox"> Add 4% further tax (buyer is not registered for sales tax)</label>
+          <button id="gstBtn" type="button" class="btn-primary">Calculate GST</button>
+          <pre id="gstOutput" class="terminal">GST result will appear here.</pre>
+          <p class="status" id="gstStatus"></p>
+        </div>
+
+        <div class="workspace-tool" id="tool-gradient">
+          <h2>Gradient Generator</h2>
+          <div class="field-row">
+            <label>Type
+              <select id="gradType">
+                <option value="linear" selected>Linear</option>
+                <option value="radial">Radial</option>
+              </select>
+            </label>
+            <label>Angle <input id="gradAngle" type="range" min="0" max="360" value="135"> <span id="gradAngleLabel">135°</span></label>
+          </div>
+          <div class="field-row">
+            <label>First colour <input id="gradColor1" type="color" value="#4f46e5"></label>
+            <label>Second colour <input id="gradColor2" type="color" value="#ec4899"></label>
+          </div>
+          <label><input id="gradThird" type="checkbox"> Add a third colour stop</label>
+          <div class="field-row" id="gradThirdRow" style="display:none">
+            <label>Third colour <input id="gradColor3" type="color" value="#facc15"></label>
+            <label>Third stop position (%) <input id="gradPos3" type="text" inputmode="decimal" value="50" autocomplete="off"></label>
+          </div>
+          <div id="gradPreview" aria-label="Gradient preview" style="height:120px;border-radius:8px"></div>
+          <pre id="gradCssOut" class="terminal">Gradient CSS will appear here.</pre>
+          <div class="field-row">
+            <button id="gradCopyBtn" type="button" class="btn-secondary">Copy CSS</button>
+            <button id="gradPngBtn" type="button" class="btn-primary">Download PNG</button>
+          </div>
+          <p class="status" id="gradStatus"></p>
+        </div>
+
+        <div class="workspace-tool" id="tool-colorpick">
+          <h2>Color Picker from Image</h2>
+          <label>Choose a photo <input id="cpFile" type="file" accept="image/png,image/jpeg"></label>
+          <canvas id="cpCanvas" aria-label="Photo to pick colours from" style="max-width:100%"></canvas>
+          <div class="field-row">
+            <div id="cpPreview" aria-label="Picked colour" style="width:48px;height:48px"></div>
+            <pre id="cpValues" class="terminal">Pick a colour by clicking the photo.</pre>
+          </div>
+          <button id="cpCopyBtn" type="button" class="btn-primary">Copy Hex</button>
+          <label>Picked colours</label>
+          <div id="cpPicked" class="picked-colors"></div>
+          <p class="status" id="cpStatus"></p>
+        </div>
+
+        <div class="workspace-tool" id="tool-favicon">
+          <h2>Favicon Generator</h2>
+          <label>Choose a square logo <input id="favFile" type="file" accept="image/png,image/jpeg"></label>
+          <div class="field-row">
+            <canvas id="favPrev16" width="16" height="16" aria-label="16 pixel preview"></canvas>
+            <canvas id="favPrev32" width="32" height="32" aria-label="32 pixel preview"></canvas>
+            <canvas id="favPrev48" width="48" height="48" aria-label="48 pixel preview"></canvas>
+          </div>
+          <div class="field-row">
+            <button id="favIcoBtn" type="button" class="btn-primary">Download .ico</button>
+            <button id="favPngBtn" type="button" class="btn-secondary">Download PNGs (ZIP)</button>
+          </div>
+          <p class="status" id="favStatus"></p>
+        </div>
+
+        <div class="workspace-tool" id="tool-random">
+          <h2>Random Number Generator</h2>
+          <div class="field-row">
+            <label>Smallest number <input id="rndMin" type="text" inputmode="decimal" value="1" autocomplete="off"></label>
+            <label>Largest number <input id="rndMax" type="text" inputmode="decimal" value="100" autocomplete="off"></label>
+            <label>How many <input id="rndCount" type="text" inputmode="decimal" value="5" autocomplete="off"></label>
+          </div>
+          <div class="field-row">
+            <label><input id="rndUnique" type="checkbox" checked> No repeats (unique numbers)</label>
+            <label><input id="rndSort" type="checkbox"> Sort the list</label>
+          </div>
+          <button id="rndBtn" type="button" class="btn-primary">Generate Numbers</button>
+          <pre id="rndOutput" class="terminal">Your random numbers will appear here.</pre>
+          <div class="field-row">
+            <button id="rndCopyBtn" type="button" class="btn-secondary">Copy Numbers</button>
+            <button id="rndDownloadBtn" type="button" class="btn-secondary">Download TXT</button>
+          </div>
+          <p class="status" id="rndStatus"></p>
+        </div>
+
+        <div class="workspace-tool" id="tool-stopwatch">
+          <h2>Stopwatch Timer</h2>
+          <p><strong>Stopwatch</strong></p>
+          <pre id="swDisplay" class="terminal">00:00.0</pre>
+          <div class="field-row">
+            <button id="swStartBtn" type="button" class="btn-primary">Start</button>
+            <button id="swLapBtn" type="button" class="btn-secondary">Lap</button>
+            <button id="swResetBtn" type="button" class="btn-secondary">Reset</button>
+          </div>
+          <pre id="swLaps" class="terminal">Laps will appear here.</pre>
+          <p><strong>Countdown Timer</strong></p>
+          <div class="field-row">
+            <label>Minutes <input id="tmMinutes" type="text" inputmode="decimal" value="5" autocomplete="off"></label>
+            <label>Seconds <input id="tmSeconds" type="text" inputmode="decimal" value="0" autocomplete="off"></label>
+          </div>
+          <pre id="tmDisplay" class="terminal">05:00</pre>
+          <div class="field-row">
+            <button id="tmStartBtn" type="button" class="btn-primary">Start Timer</button>
+            <button id="tmPauseBtn" type="button" class="btn-secondary">Pause Timer</button>
+            <button id="tmResetBtn" type="button" class="btn-secondary">Reset Timer</button>
+          </div>
+          <p class="status" id="swStatus"></p>
+        </div>
+
       <section id="section-faq" class="faq-section" aria-label="Frequently asked questions">
         <h2>Frequently Asked Questions</h2>
         <details open><summary>What is AK Premium?</summary><p>AK Premium is a free, browser-based toolkit with PDF tools and an Excel automation engine. It creates, merges, splits, rotates and converts PDFs, and generates Excel formulas, VBA macros, regex patterns and DAX measures.</p></details>
