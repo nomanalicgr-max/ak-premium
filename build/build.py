@@ -34,11 +34,13 @@ def cfg_val(key):
     m = re.search(key + r':\s*"([^"]*)"', cfg_text)
     return m.group(1) if m else ""
 SITE_NAME = cfg_val("SITE_NAME") or "AK Premium"
-SITE_URL = cfg_val("SITE_URL").rstrip("/") or "https://ak-premium.vercel.app"
+SITE_URL = cfg_val("SITE_URL").rstrip("/")
+if not SITE_URL:
+    raise SystemExit("config.js must set SITE_URL - it is the single source for the site base URL; refusing to build with a hardcoded fallback")
 CONTACT_EMAIL = cfg_val("CONTACT_EMAIL") or "nomanalicgr@gmail.com"
 FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform?embedded=true"
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform"
-ASSET_V = "35"  # v35 (2026-11-25): advanced upgrade plan batch 15 — Text B: text-to-speech (sentence chunking, word highlight, pause/resume), markdown-previewer (DOMPurify safe raw HTML, highlight.js code colouring), readability-checker (Fog, SMOG, Coleman-Liau, ARI, Dale-Chall, long-sentence + passive highlighting), word-frequency (Unicode counting, bigrams/trigrams, Urdu stop-words, CSV download), speech-to-text (timestamped transcript download).
+ASSET_V = "36"  # v36 (2026-12-04): domain readiness + international targeting + unfinished-content cleanup + meta-description fixes + speech-to-text honesty fix (Tasks 1, 2, 3, 5-fixes, 7-fix). No app.js change; template/registry changes only.
 BUILD_DATE = datetime.date.today().isoformat()  # sitemap lastmod = build date (Phase 4.1)
 
 # Content hashing (Phase 4.3): hashed filenames + immutable caching in
@@ -1853,7 +1855,7 @@ def site_header(active="", lang_href="/ur/", lang_label="اردو", lang_lang="u
     '<button type="button" class="nav-icon" id="mobileMenuClose" aria-label="Close menu"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>'
     '<a href="/tools">All tools</a>' + mobile_links
     + '<a href="/#section-country">Country tools</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="'+lang_href+'" lang="'+lang_lang+'">'+lang_label+'</a></div>')
-FOOTER = '''<footer class="site-footer"><div class="footer-inner"><div class="footer-col"><h3>Tools</h3><ul><li><a href="/pdf-tools">PDF Tools</a></li><li><a href="/image-tools">Image Tools</a></li><li><a href="/convert-tools">Convert</a></li><li><a href="/calculators">Calculators</a></li><li><a href="/developer-tools">Developer Tools</a></li><li><a href="/excel-tools">Excel Tools</a></li><li><a href="/business-tools">Business Tools</a></li><li><a href="/tools">All tools</a></li></ul></div><div class="footer-col"><h3>Country tools</h3><ul><li><a href="/country/pakistan">Pakistan tools</a></li><li><a href="/#section-country">India tools</a></li><li><a href="/#section-country">UAE &amp; Saudi tools</a></li><li><a href="/#section-country">UK tools</a></li><li><a href="/#section-country">US tools</a></li></ul></div><div class="footer-col"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/whats-new">What&rsquo;s new</a></li></ul></div><div class="footer-col"><h3>Legal</h3><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/cookies">Cookie Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/disclaimer">Disclaimer</a></li><li><a href="/dmca">DMCA</a></li><li><a href="/licenses">Licenses</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 AK Premium. Free tools, private by design. Files are processed in your browser and are not uploaded to an AK Premium server.</p></div></footer>'''
+FOOTER = '''<footer class="site-footer"><div class="footer-inner"><div class="footer-col"><h3>Tools</h3><ul><li><a href="/pdf-tools">PDF Tools</a></li><li><a href="/image-tools">Image Tools</a></li><li><a href="/convert-tools">Convert</a></li><li><a href="/calculators">Calculators</a></li><li><a href="/developer-tools">Developer Tools</a></li><li><a href="/excel-tools">Excel Tools</a></li><li><a href="/business-tools">Business Tools</a></li><li><a href="/tools">All tools</a></li></ul></div><div class="footer-col"><h3>Country tools</h3><ul><li><a href="/country/pakistan">Pakistan tools</a></li></ul></div><div class="footer-col"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/whats-new">What&rsquo;s new</a></li></ul></div><div class="footer-col"><h3>Legal</h3><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/cookies">Cookie Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/disclaimer">Disclaimer</a></li><li><a href="/dmca">DMCA</a></li><li><a href="/licenses">Licenses</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 AK Premium. Free tools, private by design. Files are processed in your browser and are not uploaded to an AK Premium server.</p></div></footer>'''
 CONSENT = '''<div class="consent-banner" id="consentBanner" hidden><p>AK Premium uses cookies for ads and analytics only if you accept. Your files are processed in your browser and are never uploaded. <a href="/privacy">Read the Privacy Policy</a>.</p><button type="button" class="btn-primary" id="consentAccept">Accept</button><button type="button" class="btn-secondary" id="consentReject">Reject</button></div>'''
 AD_SLOT = '<div class="ad-slot ad-slot-%s" data-ad-slot="%s" role="complementary" aria-label="Advertisement"></div>'
 
@@ -1869,7 +1871,7 @@ def page_head(title, description, canonical, og_type="website", extra="", body_c
     '<link rel="canonical" href="' + esc(canonical) + '">\n'
     '<meta property="og:title" content="' + esc(title) + '">\n<meta property="og:description" content="' + esc(description) + '">\n'
     '<meta property="og:type" content="' + og_type + '">\n<meta property="og:url" content="' + esc(canonical) + '">\n<meta property="og:site_name" content="' + esc(SITE_NAME) + '">\n'
-    '<meta property="og:image" content="' + SITE_URL + '/assets/og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:locale" content="' + ("ur_PK" if lang == "ur" else "en_PK") + '">\n'
+    '<meta property="og:image" content="' + SITE_URL + '/assets/og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:locale" content="' + ("ur_PK" if lang == "ur" else "en_US") + '">\n'
     '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + esc(title) + '">\n<meta name="twitter:description" content="' + esc(description) + '">\n<meta name="twitter:image" content="' + SITE_URL + '/assets/og-image.png">\n'
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
     '<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">\n'
@@ -1898,16 +1900,44 @@ def page_scripts(libs, slug=None):
         tags += '<script defer src="' + HASHED["tool-" + slug] + '"></script>\n'
     return tags
 
+# Per-tool privacy callout override (Task 7): speech-to-text audio may go to
+# the browser vendor's speech service, so that page must not carry the
+# blanket "not uploaded" claim. Every other tool keeps the standard callout.
+PRIVACY_CALLOUT_OVERRIDE = {
+    "speech-to-text": "Speech to Text listens through your browser's speech recognition, and your browser may send the audio to its own speech service to turn it into text, so do not dictate private or secret words. You do not need an account.",
+}
+
 def tool_page(t):
     use, tip, limit, example, _ = content_for(t)
     faqs = faq_list(t, use, tip, limit)
     name = t["name"]
+    privacy_note = PRIVACY_CALLOUT_OVERRIDE.get(t["slug"]) or ("Your files are processed in your browser by " + esc(name) + ". They are not uploaded to an AK Premium server, and you do not need an account.")
     title = (name + " Free Online | " + SITE_NAME)
     if len(title) > 60: title = (name + " | " + SITE_NAME)
     desc = (OLD.get(t["slug"], {}).get("description") or t["desc"])
-    if len(desc) > 150: desc = desc[:147].rsplit(" ", 1)[0]
-    desc = desc + " Free, in your browser. No sign-up."
-    if len(desc) > 155: desc = desc[:152].rsplit(" ", 1)[0] + "."
+    # Meta description: base text + suffix, never cut mid-word or mid-phrase.
+    # Shorten the base so base + suffix fits in 155 chars. Prefer a full
+    # sentence (cut after the last ". " inside the budget); otherwise cut at
+    # a word boundary and drop any dangling function word left at the end.
+    suffix = " Free, in your browser. No sign-up."
+    if len(desc) + len(suffix) > 155:
+        cut = desc[:155 - len(suffix)]
+        dot = cut.rfind(". ")
+        if dot > 40:
+            desc = cut[:dot + 1]
+        else:
+            desc = cut.rsplit(" ", 1)[0].rstrip().rstrip(",;:")
+            while " " in desc and desc.rsplit(" ", 1)[-1].lower() in ("and", "or", "with", "to", "for", "the", "a", "an", "of", "in", "on", "at", "by", "from", "free"):
+                desc = desc.rsplit(" ", 1)[0]
+            desc = desc.rstrip().rstrip(",;:")
+    # Never repeat the suffix: drop a trailing "free in your browser" clause
+    # from the base (with any trailing punctuation) so the suffix is the only
+    # place that phrase appears. Drop a dangling function word left behind.
+    desc = re.sub(r"[,;]?\s*free in your browser\.?\s*$", "", desc, flags=re.I).rstrip(" ,;:")
+    while " " in desc and desc.rsplit(" ", 1)[-1].lower() in ("and", "or", "with", "to", "for", "the", "a", "an", "of", "in", "on", "at", "by", "from", "free"):
+        desc = desc.rsplit(" ", 1)[0]
+    desc = desc.rstrip().rstrip(",;:")
+    desc = desc + suffix
     url = tool_url(t)
     cat_label = CAT_LABELS[t["category"]]
     libs = LIB_MAP.get(t["workspace"], [])
@@ -1950,7 +1980,7 @@ def tool_page(t):
     + '<h2>Example</h2>\n<p>' + esc(example) + '</p>\n'
     + '<h2>Frequently asked questions</h2>\n' + faq_html
     + '<div class="related">\n<h2>Related tools</h2>\n<div class="tool-grid">' + related_html + '</div>\n<p><a href="/tools">Browse all AK Premium tools \u2192</a></p>\n</div>\n'
-    + '<div class="callout callout--privacy"><p>Your files are processed in your browser by ' + esc(name) + '. They are not uploaded to an AK Premium server, and you do not need an account. <a href="/privacy">Privacy Policy</a>.</p></div>\n'
+    + '<div class="callout callout--privacy"><p>' + privacy_note + ' <a href="/privacy">Privacy Policy</a>.</p></div>\n'
     + AD_SLOT % ("bottom", "bottom")
     + '</main>\n' + FOOTER + CONSENT + page_scripts(libs, t["slug"]) + '</body>\n</html>\n')
     return body
@@ -2071,30 +2101,27 @@ def build_homepage():
         cards.append('<section class="tool-section cv" id="section-%s" aria-label="%s"><h2><a href="%s">%s</a></h2><div class="tool-grid">%s</div><p class="see-all"><a href="%s">%s \u2192</a></p></section>' % (cat, CAT_LABELS[cat], HUB_URLS[cat], CAT_LABELS[cat], "".join(card_html(t) for t in tools), HUB_URLS[cat], see_all_label(len(all_tools))))
     # Country tools band (design brief 2.3): tabs per country. Only Pakistan
     # has tools today; the other tabs say so honestly and link to Contact.
-    country_tabs = [("pk", "PK"), ("in", "IN"), ("ae", "AE"), ("uk", "UK"), ("us", "US")]
-    country_names = {"pk": "Pakistan", "in": "India", "ae": "UAE & Saudi Arabia", "uk": "United Kingdom", "us": "United States"}
+    # Country tools band: only Pakistan has tools, so it is the only tab.
+    # No empty tabs for other countries (Task 3: only show a country that
+    # has at least one working tool).
     pk_tools = [t for t in ALL_TOOLS if t["category"] == "pakistan"]
-    tab_btns = "".join('<button type="button" class="country-tab%s" role="tab" data-country="%s" aria-selected="%s" aria-controls="country-panel-%s" id="country-tab-%s">%s</button>' % (" active" if code == "pk" else "", code, "true" if code == "pk" else "false", code, code, label) for code, label in country_tabs)
+    tab_btns = '<button type="button" class="country-tab active" role="tab" data-country="pk" aria-selected="true" aria-controls="country-panel-pk" id="country-tab-pk">PK</button>'
     panels = ['<div class="country-panel" role="tabpanel" data-panel="pk" id="country-panel-pk" aria-labelledby="country-tab-pk"><div class="tool-grid">' + "".join(card_html(t) for t in pk_tools) + '</div><p class="see-all"><a href="/country/pakistan">See all Pakistan tools \u2192</a></p></div>']
-    for code, label in country_tabs[1:]:
-        cname = country_names[code]
-        panels.append('<div class="country-panel" role="tabpanel" data-panel="%s" id="country-panel-%s" aria-labelledby="country-tab-%s" hidden><p>%s</p><p><a href="/contact">%s</a></p></div>' % (code, code, code, esc(STRINGS["country"]["empty"].replace("{country}", cname)), esc(STRINGS["country"]["request"].replace("{country}", cname))))
-    cards.append('<section class="tool-section cv country-band" id="section-country" aria-label="Country tools"><h2>Country tools</h2><p class="section-sub">Tools made for one country at a time. Pakistan is the first and fullest pack.</p><div class="country-tabs" role="tablist" aria-label="Countries">' + tab_btns + '</div>' + "".join(panels) + '</section>')
-    # Islamic tools (design brief 2.3): Zakat exists today; prayer times and
-    # a Hijri converter are planned for a later wave.
+    cards.append('<section class="tool-section cv country-band" id="section-country" aria-label="Country tools"><h2>Country tools</h2><p class="section-sub">Country tools: Pakistan. These tools are built for Pakistan, covering salary tax, Zakat, land, amounts in words, Urdu word counting and merit.</p><div class="country-tabs" role="tablist" aria-label="Countries">' + tab_btns + '</div>' + "".join(panels) + '</section>')
+    # Islamic tools: Zakat Calculator is the working Islamic tool today.
     zakat = next(t for t in ALL_TOOLS if t["slug"] == "zakat-calculator")
     cards.append('<section class="tool-section cv" id="section-islamic" aria-label="Islamic tools"><h2>Islamic tools</h2><div class="tool-grid">' + card_html(zakat) + '</div><p class="section-sub">' + esc(STRINGS["islamic"]["note"]) + '</p></section>')
     home_faq = [
-        ("What is AK Premium?", "AK Premium is a free, browser-based toolkit with %d+ tools for PDF, image, text, Excel, everyday, developer, calculator, business, design and Pakistan tasks. Every tool runs in your browser, with no sign-up." % n),
+        ("What is AK Premium?", "AK Premium is a free, browser-based toolkit with %d tools for PDF, image, text, Excel, everyday, developer, calculator, business, design and Pakistan tasks. Every tool runs in your browser, with no sign-up." % n),
         ("Is AK Premium free?", "Yes. The built-in tools on AK Premium are free to use in your browser."),
         ("Do files leave my browser?", "No. Built-in AK Premium tools process files locally in your browser using client-side JavaScript. Files are not uploaded to an AK Premium server."),
         ("Can I preview a file before converting it?", "Yes. When you choose a PDF, the tool page shows its name, size and page count and renders page 1 as a preview under the file chooser before you convert, so you can confirm it is the right document. Images show a thumbnail. Previews are made in your browser and files are not uploaded."),
         ("What are the limits of AK Premium?", "Each tool page states its own limits honestly. For example, PDF compression only re-encodes the photos inside a file, so a text-only PDF shrinks little, and Word, Excel and PowerPoint to PDF are basic text conversions that do not preserve exact layout, fonts or images. Scanned PDFs without a text layer need OCR first."),
         ("How do I find a tool?", "Use the search box at the top of the homepage, browse the category sections, or open a category hub such as PDF Tools or Calculators. Each tool has its own page, so you can bookmark it or share its link."),
-        ("What country tools are there?", "Pakistan has a full country pack: salary tax, Zakat, land, amounts in words, Urdu word counting and merit. Tools for India, UAE & Saudi Arabia, the UK and the US are planned for later waves."),
+        ("What country tools are there?", "Pakistan has a full country pack: salary tax, Zakat, land, amounts in words, Urdu word counting and merit."),
     ]
     title = "Free Online Tools: PDF, Image, Calculators | " + SITE_NAME  # Phase 4.1: home title <= 60 chars (54); the H1 keeps the 68+ count.
-    desc = "%d+ free online tools in your browser: PDF, image, video, calculators and more. No sign-up, no upload." % n
+    desc = "%d free online tools in your browser: PDF, image, calculators and more. No sign-up, no upload." % n
     faq_json = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in home_faq]}, ensure_ascii=False)
     app_json = json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": SITE_NAME, "url": SITE_URL + "/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": desc, "featureList": [t["name"] for t in ALL_TOOLS]}, ensure_ascii=False)
@@ -2102,11 +2129,11 @@ def build_homepage():
     nr_before, nr_after = STRINGS["search"]["noResultsTitle"].split("{q}")
     body = (page_head(title, desc, SITE_URL + "/", extra='<script type="application/ld+json">' + app_json + '</script>\n<script type="application/ld+json">' + faq_json + '</script>\n<script type="application/ld+json">' + search_json + '</script>\n')
     + site_header("home")
-    + '<main id="main" class="home-wrap">\n<section class="hero" aria-label="AK Premium tools">\n<h1>%d+ free online tools: PDF, image, video, calculators and more. Private, fast, in your browser.</h1>\n' % n
-    + '<p class="hero-sub">Merge and compress PDFs, convert and edit images, work with video and audio, and use calculators for tax, loans and units. No sign-up, no upload.</p>\n'
+    + '<main id="main" class="home-wrap">\n<section class="hero" aria-label="AK Premium tools">\n<h1>%d free online tools: PDF, image, calculators and more. Private, fast, in your browser.</h1>\n' % n
+    + '<p class="hero-sub">Merge and compress PDFs, convert and edit images, and use calculators for tax, loans and units. No sign-up, no upload.</p>\n'
     + '<div class="search-box"><label class="sr-only" for="heroSearch">Search AK Premium tools</label>\n<input id="heroSearch" type="search" placeholder="Search tools\u2026" autocomplete="off">\n<kbd class="search-kbd" aria-hidden="true">/</kbd><button type="button" class="search-clear" id="heroSearchClear" aria-label="Clear search" hidden>\u00d7</button></div>\n'
     + '<p class="trust-row"><span><svg aria-hidden="true"><use href="#i-check"/></svg>No upload</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>No sign-up</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>Free</span></p>\n'
-    + '<p class="country-link">Country tools: <a href="#section-country">PK \u00b7 IN \u00b7 AE \u00b7 UK \u00b7 US \u2192</a></p>\n'
+    + '<p class="country-link">Country tools: <a href="#section-country">Pakistan \u2192</a></p>\n'
     + '<p id="searchStatus" class="search-status" role="status"></p>\n'
     + '<div id="noResults" class="no-results" hidden><p><strong>' + esc(nr_before) + '<span id="noResultsQuery"></span>' + esc(nr_after) + '</strong></p><p>' + esc(STRINGS["search"]["noResultsTry"]) + '</p><div class="no-results-links">'
     + "".join('<a href="/tools/%s">%s</a>' % (s, esc(next(t["name"] for t in ALL_TOOLS if t["slug"] == s))) for s in POPULAR[:4])
@@ -2151,7 +2178,7 @@ def build_info_pages():
         '<h2>Honest limits</h2><p>Each tool page states what its tool can and cannot do. Some conversions are basic text conversions, and some tools, such as PDF compression, trade one thing for another. Those limits are stated on the tool page, not hidden.</p>'
         '<h2>Contact</h2><p>If a tool does not work, or you have a suggestion, email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>. There is no support team; the site is run by one person, and every message is read by him.</p>'
         '<p><a href="/whats-new">See what&rsquo;s new on AK Premium &rarr;</a></p>')
-    info_page("privacy", "Privacy Policy | AK Premium", "AK Premium Privacy Policy: files are processed in your browser, cookies, Google AdSense and Analytics, third-party vendors, and how to opt out of personalized ads.",
+    info_page("privacy", "Privacy Policy | AK Premium", "AK Premium Privacy Policy: files are processed in your browser, cookies, Google AdSense and Analytics, and how to opt out of ads.",
         "Privacy Policy",
         '<p><strong>Last updated: 9 November 2026.</strong></p>'
         '<h2>Files you choose</h2><p>AK Premium does not collect, store or transmit the files you choose. Built-in tools process files locally in your browser using client-side JavaScript. Library files load from public CDNs, but your PDF, image and spreadsheet files are not uploaded to an AK Premium server.</p>'
@@ -2300,6 +2327,9 @@ def build_hub(hub):
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
         {"@type": "ListItem", "position": 2, "name": hub["title"], "item": SITE_URL + hub["url"]}]}, ensure_ascii=False)
     extra = '<script type="application/ld+json">' + faq_json + '</script>\n<script type="application/ld+json">' + crumb_json + '</script>\n'
+    if cat == "pakistan":
+        # hreflang pair with the Urdu Pakistan index (/ur/): en <-> ur + x-default -> EN page.
+        extra += '<link rel="alternate" hreflang="en" href="' + SITE_URL + '/country/pakistan">\n<link rel="alternate" hreflang="ur" href="' + SITE_URL + '/ur/">\n<link rel="alternate" hreflang="x-default" href="' + SITE_URL + '/country/pakistan">\n'
     # Category tabs: every hub, with its tool count; the current hub is marked.
     tabs = []
     for h in HUBS:
@@ -2441,7 +2471,7 @@ def build_sw():
                 "/assets/fonts/inter-var.woff2", "/assets/fonts/plus-jakarta-var.woff2",
                 "/assets/fonts/noto-nastaliq-urdu.woff2", "/assets/og-image.png", "/favicon.svg"]
     sw = '''/* AK Premium service worker (v18). Generated by build.py; do not hand-edit. */
-const CACHE = "ak-premium-v35";
+const CACHE = "ak-premium-v36";
 const PRECACHE = %s;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
