@@ -1,5 +1,10 @@
 # AK Premium — Changelog
 
+## v37 — 4 December 2026 (Task 4: thin categories thickened)
+
+- Eight new tools, all fully working in the browser: Business gains Receipt Maker, Quotation Maker and GST VAT Calculator (5 tools now); Design gains Gradient Generator, Color Picker from Image and Favicon Generator (4 tools now); Everyday gains Random Number Generator and Stopwatch Timer (5 tools now). The site now has 125 tools.
+- The GST VAT Calculator default rate of 18% was verified from the official FBR Finance (Supplementary) Bill, 2023, which changed the standard sales tax rate from 17% to 18%. The tool also offers the provincial service rates and the 4% further tax for unregistered buyers, with notes saying which applies where.
+
 ## v36 — 4 December 2026 (domain readiness, international targeting, unfinished-content cleanup)
 
 - The site base URL now lives in one place only: config.js SITE_URL. The build reads it for canonical tags, og:url, og:image, sitemap.xml, robots.txt and structured data, and fails loudly if it is missing instead of falling back to a hardcoded domain. No hardcoded ak-premium.vercel.app remains in the generator sources. Changing the domain later means editing SITE_URL in config.js, rebuilding and redeploying.
@@ -10,6 +15,14 @@
 - The 15 long meta descriptions were rewritten as clean complete sentences with no repeated "free in your browser" phrase, and the build now strips that phrase from any base text before adding the suffix, so it can never repeat. The homepage no longer claims video tools: the H1, hero text and meta description said "video" although no video tool exists — that claim is removed.
 - Seven tool introductions rewritten to 80-120 words each: Compress PDF, PDF to Text, Pakistan Salary Tax Calculator, Unit Converter, JSON Formatter, Loan / EMI Calculator, Mortgage Calculator.
 - Speech to Text no longer carries the blanket "not uploaded" claim: its page now says honestly that the browser may send audio to its own speech service for recognition. No other tool page changes.
+
+## v35 — 26 November 2026 (advanced upgrade plan, batch 15: Text B)
+
+- Five upgraded text tools: Text to Speech now splits long text into sentences with live word highlighting, pause and resume; Markdown Previewer renders real HTML through DOMPurify with syntax-coloured code blocks (highlight.js); Readability Checker adds Gunning Fog, SMOG, Coleman-Liau, ARI and Dale-Chall scores with long-sentence and passive-voice highlighting; Word Frequency counts Unicode and Urdu words with top bigrams and trigrams and a CSV download; Speech to Text records results with timestamps and a downloadable transcript. Downloadable TTS audio and offline Whisper recognition were not built (licence and model-size limits). Production rollout 26 November 2026, 09:00 PKT.
+
+## v34 — 25 November 2026 (advanced upgrade plan, batch 14: Text A)
+
+- Eight upgraded text tools: Character Counter with grapheme and byte counts and platform limits, Lorem Ipsum Generator with seeded output, Remove Duplicate Lines with fuzzy near-duplicate detection, Sort Lines with natural ordering, Fancy Text Generator with five new styles, Find and Replace with regex and undo, Slug Generator with Urdu, Arabic and Cyrillic transliteration, and Word Counter with speaking time, Flesch scores and keyword density.
 
 ## v33.1 — 25 November 2026 (hotfix: time-zone-converter page broken in v33)
 
