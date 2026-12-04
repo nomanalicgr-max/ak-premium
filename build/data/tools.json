@@ -7668,6 +7668,511 @@
         "jwt-decoder",
         "json-formatter"
       ]
+    },
+    {
+      "slug": "receipt-maker",
+      "workspace": "tool-receipt",
+      "title": {
+        "en": "Receipt Maker"
+      },
+      "short": {
+        "en": "Payment receipt as a PDF."
+      },
+      "category": "business",
+      "group": "",
+      "icon": "i-receipt-text",
+      "keywords": [
+        "receipt maker",
+        "payment receipt",
+        "receipt pdf"
+      ],
+      "libs": [
+        "jspdf"
+      ],
+      "engine": "tool-receipt",
+      "maxFileMB": null,
+      "wave": 1,
+      "status": "published",
+      "regions": [],
+      "lastReviewed": "2026-12-04",
+      "meta_description": "Make a payment receipt as a PDF, with items, tax and total. A clean receipt for your shop or freelance work.",
+      "steps": [
+        "Type your business name, the name of the person who paid, and the payment method.",
+        "Leave the receipt number empty and the tool makes one for you, or type your own.",
+        "List the items, one per line, as: Item name, quantity, price.",
+        "Type the tax percent if the payment included tax, then press Calculate Summary to check the totals.",
+        "Press Download Receipt PDF, or Print Receipt to print it straight from the browser."
+      ],
+      "content": {
+        "use": "Receipt Maker makes a simple payment receipt for a shop, a freelancer or a small business. A customer pays and wants proof, so you type your business name, who paid, what they paid for and how they paid, and the tool makes a clean receipt as a PDF. Each item goes on its own line with a quantity and a price, and the tool works out the subtotal, the tax and the total. You can add a logo, pick a payment method such as cash, bank transfer, card, JazzCash or Easypaisa, and number the receipt yourself or let the tool number it. Nothing is stored on a server; the receipt stays in your browser.",
+        "tip": "Enter one item per line as item, quantity, price. Leave the receipt number empty and the tool numbers it for you, starting a fresh sequence in your browser. Add your logo once and it stays on the receipt for every download in this session.",
+        "limit": "The receipt is a simple formatted PDF, not an accounting file and not a tax invoice. It does not store your receipts on a server, and it does not check GST rules for you; you type the tax percent yourself. The auto receipt number counts up in this browser only, so it starts again on a new device.",
+        "example": "Shop sale, 2, 500 with 0% tax gives a subtotal of 1,000 and a total of 1,000. With 18% tax the same sale gives a tax of 180 and a total of 1,180.",
+        "faq": [
+          [
+            "Can I add my logo to the receipt?",
+            "Yes. Choose a PNG or JPG logo and it appears at the top of the receipt PDF. The logo is optional, and a bad logo file never blocks the receipt."
+          ],
+          [
+            "Does the tool number receipts itself?",
+            "Yes. Leave the receipt number empty and the tool makes one for you, such as RCP-2026-001. It counts up in this browser, so it starts again on a new device."
+          ],
+          [
+            "Can I print the receipt directly?",
+            "Yes. Press Print Receipt and the browser print window opens. You can print it on paper or save it as a PDF from the print window."
+          ],
+          [
+            "Is the receipt a tax invoice?",
+            "No. It is a simple proof of payment for small jobs and shop sales. For a tax invoice, check the format your accountant or the FBR requires."
+          ]
+        ]
+      },
+      "related": [
+        "invoice-generator",
+        "quotation-maker",
+        "percentage-calculator",
+        "discount-calculator"
+      ]
+    },
+    {
+      "slug": "quotation-maker",
+      "workspace": "tool-quote",
+      "title": {
+        "en": "Quotation Maker"
+      },
+      "short": {
+        "en": "Price quote as a PDF."
+      },
+      "category": "business",
+      "group": "",
+      "icon": "i-file-text",
+      "keywords": [
+        "quotation maker",
+        "quote pdf",
+        "price quote"
+      ],
+      "libs": [
+        "jspdf"
+      ],
+      "engine": "tool-quote",
+      "maxFileMB": null,
+      "wave": 1,
+      "status": "published",
+      "regions": [],
+      "lastReviewed": "2026-12-04",
+      "meta_description": "Make a price quotation as a PDF, with items, discount and tax. A clean quote to send a client.",
+      "steps": [
+        "Type your business name, the client name, and how many days the quote stays valid.",
+        "Leave the quotation number empty and the tool makes one for you, or type your own.",
+        "List the items, one per line, as: Item name, quantity, price.",
+        "Type a discount percent and a tax percent if they apply, then press Calculate Summary to check the totals.",
+        "Press Download Quotation PDF to save the quote and send it to your client."
+      ],
+      "content": {
+        "use": "Quotation Maker makes a price quote for a client before the work starts. A client asks what a job will cost, so you type your business name, the client name, the items with quantities and prices, and how long the prices hold. The tool works out the subtotal, takes off any discount, adds tax if it applies, and shows the total. You can add a logo, your payment terms, and a validity period such as 15 days, then download the quote as a clean PDF to send on WhatsApp or email. Nothing is stored on a server; the quote stays in your browser.",
+        "tip": "Enter one item per line as item, quantity, price. Set the validity in days so the client knows how long the prices hold. Write your payment terms in the terms box, such as half in advance and half on delivery.",
+        "limit": "The quotation is a simple formatted PDF, not a contract and not a tax invoice. It does not store your quotes on a server, and it does not check GST rules for you; you type the tax percent yourself. The auto quotation number counts up in this browser only, so it starts again on a new device.",
+        "example": "Design work, 2, 5000 with a 10 percent discount gives a subtotal of 9,000. With 0% tax the total stays 9,000, and with 18% tax the total becomes 10,620.",
+        "faq": [
+          [
+            "Can I set how long a quote is valid?",
+            "Yes. Type the number of days in the validity box. The quote shows a valid-until date counted from the quote date, so the client knows when the prices end."
+          ],
+          [
+            "Can I add a discount to a quote?",
+            "Yes. Type a discount percent and the tool takes it off the subtotal before adding tax. The quote shows the discount as its own line, so the client sees it clearly."
+          ],
+          [
+            "Can I add my logo to a quote?",
+            "Yes. Choose a PNG or JPG logo and it appears at the top of the quotation PDF. The logo is optional, and a bad logo file never blocks the quote."
+          ],
+          [
+            "Is a quotation a contract?",
+            "No. It is a price offer, not a contract. If the client accepts it, write the agreed terms in a separate agreement before you start the work."
+          ]
+        ]
+      },
+      "related": [
+        "invoice-generator",
+        "receipt-maker",
+        "discount-calculator",
+        "percentage-calculator"
+      ]
+    },
+    {
+      "slug": "gst-vat-calculator",
+      "workspace": "tool-gst",
+      "title": {
+        "en": "GST VAT Calculator"
+      },
+      "short": {
+        "en": "GST on a price, both ways."
+      },
+      "category": "business",
+      "group": "",
+      "icon": "i-percent",
+      "keywords": [
+        "gst calculator",
+        "sales tax pakistan",
+        "vat calculator"
+      ],
+      "libs": [],
+      "engine": "tool-gst",
+      "maxFileMB": null,
+      "wave": 1,
+      "status": "published",
+      "regions": [],
+      "lastReviewed": "2026-12-04",
+      "meta_description": "Work out GST on any price in Pakistan. Add 18% tax or take it out of a tax-inclusive price.",
+      "steps": [
+        "Type the amount, in rupees or any currency.",
+        "Pick whether the price is without tax or already includes tax.",
+        "Pick the rate: 18% for goods, 15% or 16% for services, or type a custom rate.",
+        "Tick further tax if the buyer is unregistered, then press Calculate GST."
+      ],
+      "content": {
+        "use": "GST VAT Calculator works out sales tax on a price in Pakistan. A shopkeeper wants the tax on a bill, so they type the amount and pick the rate. The standard federal rate on goods is 18% under the Sales Tax Act, 1990, as amended by the Finance (Supplementary) Act, 2023, and the tool uses that rate by default. Services are taxed by the provinces instead, so the tool also offers 15% and 16%, and a custom rate box for any other rate. It works both ways: add tax to a price without tax, or take the tax out of a price that already includes it. Nothing is uploaded; the maths runs in your browser.",
+        "tip": "Use 18% for goods sold in Pakistan. For services, pick the rate of the province where the service is supplied. If the buyer is not registered for sales tax, tick the further tax box to add 4%.",
+        "limit": "The calculator does the maths; it does not give tax advice. Reduced rates, zero-rated goods, exempt goods and special schedules are not covered, so check the rate that applies to your own goods with the FBR or your tax adviser before you file. Services are taxed by the provinces, and their rates can differ from the ones listed here.",
+        "example": "A price of 10,000 without tax at 18% gives a tax of 1,800 and a total of 11,800. A price of 11,800 that already includes 18% tax gives a tax of 1,800 on a base of 10,000.",
+        "faq": [
+          [
+            "What is the standard GST rate in Pakistan?",
+            "18% on goods, under the Sales Tax Act, 1990. The rate was raised from 17% to 18% by the Finance (Supplementary) Act, 2023, and the federal Budget 2026-27 kept it at 18%."
+          ],
+          [
+            "Why are services taxed at 15% or 16%?",
+            "Services are taxed by the provinces, not by FBR. The general service rate is 15% in Sindh, Khyber Pakhtunkhwa, Balochistan and Islamabad, and 16% in Punjab."
+          ],
+          [
+            "What is the 4% further tax?",
+            "It is extra tax on supplies to a buyer who is not registered for sales tax, under section 3(1A) of the Sales Tax Act, 1990. Tick the box only when your buyer has no sales tax registration."
+          ],
+          [
+            "How do I take GST out of a price?",
+            "Pick the price with tax option and type the tax-inclusive price. The tool divides by one plus the rate to find the base price, and the difference is the tax."
+          ]
+        ]
+      },
+      "related": [
+        "percentage-calculator",
+        "pakistan-salary-tax-calculator",
+        "invoice-generator",
+        "discount-calculator"
+      ]
+    },
+    {
+      "slug": "gradient-generator",
+      "workspace": "tool-gradient",
+      "title": {
+        "en": "Gradient Generator"
+      },
+      "short": {
+        "en": "CSS gradients, copied or saved."
+      },
+      "category": "design",
+      "group": "",
+      "icon": "i-palette",
+      "keywords": [
+        "gradient generator",
+        "css gradient",
+        "color gradient"
+      ],
+      "libs": [],
+      "engine": "tool-gradient",
+      "maxFileMB": null,
+      "wave": 1,
+      "status": "published",
+      "regions": [],
+      "lastReviewed": "2026-12-04",
+      "meta_description": "Make a CSS gradient from two or three colours. Copy the code or download it as a PNG.",
+      "steps": [
+        "Pick linear or radial, and set the angle for a linear gradient.",
+        "Pick the first and second colours, and tick the third stop to add one more colour.",
+        "Watch the preview update as you change the colours.",
+        "Press Copy CSS to copy the code, or Download PNG to save the gradient as an image."
+      ],
+      "content": {
+        "use": "Gradient Generator makes a smooth blend of two or three colours for a website, a presentation or a social post. A designer picks the colours and the direction, and the tool shows the blend at once. You can choose a straight linear blend at any angle, or a radial blend that spreads out from the middle. The CSS code is ready to paste into a stylesheet, and the gradient can also be downloaded as a PNG image. Everything runs in your browser, so nothing is uploaded and you do not need an account.",
+        "tip": "Two colours give a clean blend; a third colour in the middle adds depth. Light to dark blends work well for buttons, and soft pastel blends work well for page backgrounds.",
+        "limit": "The tool makes simple two or three colour gradients. It does not make multi-stop rainbows or animated gradients, and the PNG is a plain image of the blend at 800 by 450 pixels.",
+        "example": "A linear gradient at 135 degrees from indigo #4f46e5 to pink #ec4899 gives a bold diagonal blend, and the CSS reads linear-gradient(135deg, #4f46e5 0%, #ec4899 100%).",
+        "faq": [
+          [
+            "What is the difference between linear and radial?",
+            "Linear blends colours in a straight line at the angle you pick. Radial blends them out from the centre in a circle, so the first colour sits in the middle."
+          ],
+          [
+            "Can I use the CSS in my website?",
+            "Yes. Press Copy CSS and paste the code into your stylesheet as a background value. It works in all modern browsers without any extra files."
+          ],
+          [
+            "How big is the downloaded PNG?",
+            "800 by 450 pixels. It is a plain image of the gradient, so it works as a background or a banner, but it is not a vector file."
+          ],
+          [
+            "Can I add more than three colours?",
+            "No. The tool supports two or three colours, which covers most designs. For more stops, edit the copied CSS and add your own colour stops."
+          ]
+        ]
+      },
+      "related": [
+        "color-palette",
+        "image-converter",
+        "svg-to-png",
+        "color-picker-from-image"
+      ]
+    },
+    {
+      "slug": "color-picker-from-image",
+      "workspace": "tool-colorpick",
+      "title": {
+        "en": "Color Picker from Image"
+      },
+      "short": {
+        "en": "Click any pixel, get its colour."
+      },
+      "category": "design",
+      "group": "",
+      "icon": "i-droplet",
+      "keywords": [
+        "color picker",
+        "image color picker",
+        "eyedropper"
+      ],
+      "libs": [],
+      "engine": "tool-colorpick",
+      "maxFileMB": 50,
+      "wave": 1,
+      "status": "published",
+      "regions": [],
+      "lastReviewed": "2026-12-04",
+      "meta_description": "Pick a colour from any photo. Click a pixel and copy its hex, RGB or HSL code.",
+      "steps": [
+        "Choose a photo. It is drawn on the canvas and never leaves your browser.",
+        "Click anywhere on the photo to pick that pixel's colour.",
+        "Read the hex, RGB and HSL values, and press Copy Hex to copy the colour.",
+        "Keep clicking to build a list of picked colours, and click any swatch to copy it."
+      ],
+      "content": {
+        "use": "Color Picker from Image reads the exact colour of any pixel in a photo. A designer sees a colour they like in a photo and wants its code, so they open the photo, click the spot, and the tool shows the hex, RGB and HSL values at once. Each click adds the colour to a list, so you can collect the colours of a photo and copy any of them later. The photo is read on your device and never uploaded, and you do not need an account. It works with PNG and JPG photos.",
+        "tip": "Click the exact spot you want, such as the middle of a shirt or a wall, not the edge between two colours. Zoom the photo in your viewer first if the spot is small.",
+        "limit": "The tool reads the pixel under your click, so a photo that is compressed or blurry can give a colour that looks slightly different from the photo. It reads one pixel at a time and does not average an area.",
+        "example": "Clicking a red shirt in a photo gives a hex code such as #d32f2f, with RGB 211, 47, 47 and an HSL reading you can paste into a stylesheet.",
+        "faq": [
+          [
+            "Which photo formats work?",
+            "PNG and JPG photos work. Very large photos are scaled down to fit the canvas, so the pixel you click is the scaled photo, not the full-size original."
+          ],
+          [
+            "Is my photo uploaded anywhere?",
+            "No. The photo is drawn on a canvas in your browser and read there. It is never sent to a server, and closing the page removes it."
+          ],
+          [
+            "Why does the colour look different from the photo?",
+            "Photos are compressed, so a single pixel can differ slightly from the area around it. Click the middle of a flat area for the truest colour."
+          ],
+          [
+            "Can I copy all picked colours at once?",
+            "No. Click any swatch in the picked list to copy that colour's hex code. The list keeps up to 12 colours, and the newest click replaces the oldest."
+          ]
+        ]
+      },
+      "related": [
+        "color-palette",
+        "gradient-generator",
+        "image-converter",
+        "image-cropper"
+      ]
+    },
+    {
+      "slug": "favicon-generator",
+      "workspace": "tool-favicon",
+      "title": {
+        "en": "Favicon Generator"
+      },
+      "short": {
+        "en": "Site icon in every size."
+      },
+      "category": "design",
+      "group": "",
+      "icon": "i-file-image",
+      "keywords": [
+        "favicon generator",
+        "site icon",
+        "ico maker"
+      ],
+      "libs": [
+        "jszip"
+      ],
+      "engine": "tool-favicon",
+      "maxFileMB": 50,
+      "wave": 1,
+      "status": "published",
+      "regions": [],
+      "lastReviewed": "2026-12-04",
+      "meta_description": "Turn a logo into a favicon. Download 16, 32 and 48 pixel icons plus an apple-touch icon.",
+      "steps": [
+        "Choose a square logo or photo. PNG and JPG both work.",
+        "Check the previews at 16, 32 and 48 pixels.",
+        "Press Download .ico for the multi-size icon file your site needs.",
+        "Press Download PNGs for the separate sizes, including the 180 pixel apple-touch icon."
+      ],
+      "content": {
+        "use": "Favicon Generator turns a logo into the small icon a browser shows in the tab and bookmarks. A site owner uploads a square logo, and the tool makes the icon in the sizes browsers need: 16, 32 and 48 pixels packed into one .ico file, plus separate PNG files and a 180 pixel apple-touch icon for phones. The previews show how the icon looks small, so a busy logo can be swapped for a simpler one before downloading. Everything runs in your browser, so the logo is never uploaded.",
+        "tip": "Start with a square logo with a plain background. Simple shapes read best at 16 pixels, so a detailed photo often looks like a blur at that size.",
+        "limit": "The .ico file packs PNG images, which all modern browsers accept. Very old browsers may want the older BMP format inside the icon, which this tool does not make.",
+        "example": "A square logo becomes a .ico file with 16, 32 and 48 pixel entries, a 180 pixel apple-touch PNG, and separate PNG files for each size.",
+        "faq": [
+          [
+            "What is a favicon?",
+            "It is the small icon a browser shows in the tab, in bookmarks and in history next to your site name. Without one, the browser shows a blank page icon."
+          ],
+          [
+            "How do I use the .ico file?",
+            "Save it as favicon.ico in the top folder of your website. Most sites then show it on their own; you can also add a link tag in your page head."
+          ],
+          [
+            "What is the apple-touch icon for?",
+            "It is the icon a phone shows when someone saves your site to their home screen. It is a 180 pixel PNG, and the ZIP download includes it."
+          ],
+          [
+            "Does my logo need to be square?",
+            "It should be square for the best result. A wide or tall logo is squeezed into a square, which can stretch it, so crop it square first."
+          ]
+        ]
+      },
+      "related": [
+        "image-converter",
+        "svg-to-png",
+        "image-resizer",
+        "qr-code-generator"
+      ]
+    },
+    {
+      "slug": "random-number-generator",
+      "workspace": "tool-random",
+      "title": {
+        "en": "Random Number Generator"
+      },
+      "short": {
+        "en": "Random numbers, your way."
+      },
+      "category": "everyday",
+      "group": "",
+      "icon": "i-hash",
+      "keywords": [
+        "random number generator",
+        "random numbers",
+        "lottery numbers"
+      ],
+      "libs": [],
+      "engine": "tool-random",
+      "maxFileMB": null,
+      "wave": 1,
+      "status": "published",
+      "regions": [],
+      "lastReviewed": "2026-12-04",
+      "meta_description": "Generate random numbers in a range. Pick how many, no repeats, sorted or shuffled.",
+      "steps": [
+        "Type the smallest and largest numbers.",
+        "Type how many numbers you want.",
+        "Tick no repeats for unique numbers, and sort if you want them in order.",
+        "Press Generate Numbers, then copy the list or download it as a text file."
+      ],
+      "content": {
+        "use": "Random Number Generator picks numbers in a range you choose. A teacher picks raffle winners, a player rolls dice for a game, or a shop draws a lucky winner, so they type the smallest and largest numbers and how many they want. The tool can keep every number different, or let repeats happen, and it can sort the list or leave it shuffled. The numbers are made on your device with your browser random numbers, and nothing is uploaded or stored.",
+        "tip": "For a draw, tick no repeats so the same number cannot win twice. Keep the count below the size of the range, or the tool will tell you it cannot make that many unique numbers.",
+        "limit": "The numbers come from your browser random numbers, which are fine for draws, games and teaching. They are not suitable for cryptography, passwords or anything where the numbers must be secret.",
+        "example": "From 1 to 100, asking for 5 unique numbers gives a list such as 7, 23, 41, 68, 90. Asking for 150 unique numbers from 1 to 100 gives an error, because only 100 exist.",
+        "faq": [
+          [
+            "Can numbers repeat?",
+            "Yes, unless you tick no repeats. With repeats allowed, the same number can appear more than once, like rolling a dice again and again."
+          ],
+          [
+            "How many numbers can I generate?",
+            "Up to 1,000 at a time. For unique numbers, the count must fit inside the range, so 1 to 100 gives at most 100 unique numbers."
+          ],
+          [
+            "Are the numbers truly random?",
+            "They come from your browser random numbers, which are unpredictable enough for draws and games. They are not made for cryptography or passwords."
+          ],
+          [
+            "Can I download the numbers?",
+            "Yes. Press Download TXT to save the list as a plain text file, one number per line, or press Copy Numbers to paste them elsewhere."
+          ]
+        ]
+      },
+      "related": [
+        "password-generator",
+        "uuid-generator",
+        "word-counter",
+        "percentage-calculator"
+      ]
+    },
+    {
+      "slug": "stopwatch-timer",
+      "workspace": "tool-stopwatch",
+      "title": {
+        "en": "Stopwatch Timer"
+      },
+      "short": {
+        "en": "Stopwatch and countdown timer."
+      },
+      "category": "everyday",
+      "group": "",
+      "icon": "i-rotate-cw",
+      "keywords": [
+        "stopwatch",
+        "timer",
+        "countdown timer"
+      ],
+      "libs": [],
+      "engine": "tool-stopwatch",
+      "maxFileMB": null,
+      "wave": 1,
+      "status": "published",
+      "regions": [],
+      "lastReviewed": "2026-12-04",
+      "meta_description": "A stopwatch with laps and a countdown timer with an alarm. All in your browser.",
+      "steps": [
+        "For the stopwatch, press Start, then Lap to mark a split time.",
+        "Press Stop to pause, and Reset to clear the time and the laps.",
+        "For the timer, type the minutes and seconds and press Start Timer.",
+        "Press Pause Timer to pause, and Reset Timer to go back to your time.",
+        "When the timer ends it beeps and shows Time is up."
+      ],
+      "content": {
+        "use": "Stopwatch Timer is a stopwatch with laps and a countdown timer in one place. A coach times laps, a cook times the oven, or a student times a study session, so they start the stopwatch or set the timer and let it run. The stopwatch shows minutes, seconds and tenths, and each lap is listed with its own time. The timer counts down from the minutes and seconds you type, then beeps when it ends. Everything runs in your browser, and the stopwatch keeps running only while the tab stays open.",
+        "tip": "Use laps to time each part of a run, such as each kilometre, and read the lap list after you stop. For the timer, type the time first and press Start Timer; the display counts down in seconds.",
+        "limit": "The stopwatch and timer run in the page, so they stop if you close the tab or the browser. The beep needs sound on your device, and it plays once when the timer ends.",
+        "example": "Starting the stopwatch and pressing Lap after 12.4 seconds lists Lap 1 at 00:12.4. A timer set for 5 minutes counts down to 00:00 and then beeps.",
+        "faq": [
+          [
+            "Do laps slow down the stopwatch?",
+            "No. The stopwatch keeps running while you press Lap, and each lap shows the time when you pressed it, not the time since the last lap."
+          ],
+          [
+            "Does the timer work if I switch tabs?",
+            "Yes, the timer keeps counting in most browsers, but it stops if you close the tab. Keep the tab open until the timer ends."
+          ],
+          [
+            "Why do I hear no beep?",
+            "Check that sound is on and the tab is not muted. The beep plays once when the timer reaches zero, and it needs your device sound to be on."
+          ],
+          [
+            "Can I use both at the same time?",
+            "Yes. The stopwatch and the timer run separately, so you can time a run with the stopwatch while the timer counts down."
+          ]
+        ]
+      },
+      "related": [
+        "time-zone-converter",
+        "date-difference",
+        "age-calculator",
+        "word-counter"
+      ]
     }
   ]
 }
