@@ -1,5 +1,16 @@
 # AK Premium — Changelog
 
+## v36 — 4 December 2026 (domain readiness, international targeting, unfinished-content cleanup)
+
+- The site base URL now lives in one place only: config.js SITE_URL. The build reads it for canonical tags, og:url, og:image, sitemap.xml, robots.txt and structured data, and fails loudly if it is missing instead of falling back to a hardcoded domain. No hardcoded ak-premium.vercel.app remains in the generator sources. Changing the domain later means editing SITE_URL in config.js, rebuilding and redeploying.
+- English pages now use og:locale en_US (Urdu pages stay ur_PK). The six Pakistan tool pages and the Pakistan country page now carry full hreflang sets (en, ur, x-default to the English page). The homepage has no hreflang: the Urdu index is the Pakistan pack, not a translation of the homepage.
+- The empty India, UAE & Saudi Arabia, UK and US country tabs are gone, along with their "No tools yet" panels and the dead footer links to them. The country band now shows Pakistan only, described plainly as the country pack. The homepage count is now the exact number of tools (117), with no "+" suffix.
+- The promises of tools coming in a later wave are gone: the homepage country FAQ, the Islamic tools note (the section keeps the working Zakat Calculator) and the two old changelog lines now state only what exists today.
+- Meta descriptions can no longer be cut mid-phrase: the base text is shortened at a word boundary so base plus suffix fits in 155 characters. The 15 descriptions that ended "Free, in your." or "Free, in." now end cleanly, and the Privacy Policy description is 129 characters.
+- The 15 long meta descriptions were rewritten as clean complete sentences with no repeated "free in your browser" phrase, and the build now strips that phrase from any base text before adding the suffix, so it can never repeat. The homepage no longer claims video tools: the H1, hero text and meta description said "video" although no video tool exists — that claim is removed.
+- Seven tool introductions rewritten to 80-120 words each: Compress PDF, PDF to Text, Pakistan Salary Tax Calculator, Unit Converter, JSON Formatter, Loan / EMI Calculator, Mortgage Calculator.
+- Speech to Text no longer carries the blanket "not uploaded" claim: its page now says honestly that the browser may send audio to its own speech service for recognition. No other tool page changes.
+
 ## v33.1 — 25 November 2026 (hotfix: time-zone-converter page broken in v33)
 
 - The v33 live-bundle check found the Time Zone Converter page broken in production: the `initTzZones` IIFE had landed in core.js while the `tzLabel` function it calls lives in the time-zone-converter bundle, so core.js threw `ReferenceError: tzLabel is not defined` at load, the From zone list was emptied, and the main conversion and the .ics download did not work. The IIFE now routes to the time-zone-converter bundle (split-app.py TOOL_NAMES) and carries a guard that returns early if `tzLabel` is ever missing, so the page degrades to its built-in zone lists instead of breaking. No other tool behaviour changes.
@@ -495,9 +506,9 @@
   UK · US →" text link under it (two-letter codes, no emoji flags).
 - The Popular strip is now 8 tools: Merge PDF, Compress PDF, Images to
   PDF, PDF to Word, Image Compressor, Percentage Calculator, PDF to
-  Excel, Image to Text. Two of the brief's named 8 do not exist yet
-  (Background Remover, Unit Converter); they land in Wave 1, and PDF to
-  Excel + Image to Text fill the strip until then.
+  Excel, Image to Text. Two of the brief's named 8 did not exist yet at
+  the time (Background Remover, Unit Converter), so PDF to Excel + Image
+  to Text fill the strip instead.
 - Category sections show the top 8 PDF tools with a "See all 27 tools →"
   link; the other categories show all their tools (each has 8 or fewer)
   with the heading linked to its hub. The homepage never lists every
@@ -507,9 +518,8 @@
   the other tabs honestly say no tools exist for that country yet and
   link to Contact. The stored region preference does not switch the
   default tab, because only Pakistan has tools.
-- A small Islamic tools section (Zakat Calculator + a note that prayer
-  times and a Hijri converter are planned for a later wave). No fake
-  tools, no Islamic hub yet.
+- A small Islamic tools section (Zakat Calculator, with a note about
+  other Islamic tools). No fake tools, no Islamic hub yet.
 - Recently used and Favourites sections (empty and hidden until there
   is something to show). Every card now has a star button that saves
   the tool to Favourites in localStorage; recent tools are recorded

@@ -181,7 +181,7 @@
           ]
         ]
       },
-      "meta_description": "Merge multiple PDF files into one PDF for free, in your browser. Pick pages per file, rotate, add blank pages and keep bookmarks."
+      "meta_description": "Merge multiple PDF files into one PDF. Pick pages per file, rotate, add blank pages and keep bookmarks."
     },
     {
       "slug": "split-pdf",
@@ -314,7 +314,7 @@
           ]
         ]
       },
-      "meta_description": "Reorder, split, duplicate and extract PDF pages in your browser. Drag thumbnails, add blank pages and download the organised file."
+      "meta_description": "Reorder, split, duplicate and extract PDF pages. Drag thumbnails, add blank pages and download the organised file."
     },
     {
       "slug": "remove-pages",
@@ -530,7 +530,7 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-23",
-      "meta_description": "Stamp a text or logo watermark on PDF pages, free in your browser. Choose angle, colour, opacity and pages. Your file stays on your device.",
+      "meta_description": "Stamp a text or logo watermark on PDF pages. Choose angle, colour, opacity and pages.",
       "steps": [
         "Choose a PDF file with the file button.",
         "Pick Text or Image in the Watermark type list. For text, type it in the Watermark text box (under 60 characters). For a logo, choose a PNG or JPG file and its size.",
@@ -667,7 +667,7 @@
         "Set the JPEG quality if you want, press Compress PDF and download the result."
       ],
       "content": {
-        "use": "A PDF that is too large to email or upload is the usual reason to compress one. Admission forms, job applications and WhatsApp forwards often have a file-size limit, and a compressed copy is what gets through. Compressing also helps when a PDF is stored on a phone with little free space. Photos inside the PDF are what make it large, so this tool shrinks the photos and leaves the text alone.",
+        "use": "A PDF that is too large to email or upload is the usual reason to compress one. Admission forms, job applications and WhatsApp forwards often have a file-size limit, and a compressed copy is what gets through. Compressing also helps when a PDF is stored on a phone with little free space. Photos inside the PDF are what make it large, so this tool shrinks the photos and leaves the text alone. Pick Lossless to only re-save the file, Balanced to shrink photos to 150 DPI, or Small to shrink them to 96 DPI. The text stays selectable on every level, and the result shows the new file size.",
         "tip": "Start with Lossless if the PDF is mostly text and you only want a smaller file with no quality change. Use Balanced for a PDF with photos, and Small only when size matters more than photo quality. Lower the JPEG quality slider a little at a time and check the result.",
         "limit": "Only photos inside the PDF are re-encoded; text, vector drawings and scanned pages are never re-rendered, so the text stays selectable and searchable on every level. Lossless only re-saves the file, so it helps little on image-heavy PDFs. Photos that are already small, masked images and unusual image formats are left unchanged and counted in the result. Compression cannot fix a damaged PDF.",
         "example": "A 12 MB PDF with photos often drops to about 4 MB on Balanced and under 2 MB on Small, depending on the images. A text-only PDF may shrink by only a few percent on Lossless.",
@@ -690,7 +690,7 @@
           ]
         ]
       },
-      "meta_description": "Compress a PDF and reduce its file size, free in your browser. Photos are shrunk, text stays selectable. Lossless, balanced or small."
+      "meta_description": "Compress a PDF and reduce its file size. Photos are shrunk, text stays selectable. Lossless, balanced or small."
     },
     {
       "slug": "pdf-to-text",
@@ -723,9 +723,9 @@
         "Press Extract Text.",
         "Save the downloaded file, which lists the text page by page."
       ],
-      "meta_description": "Extract text from a PDF with layout awareness: columns kept in reading order, headings marked, and tables as CSV, free in your browser.",
+      "meta_description": "Extract text from a PDF with layout awareness. Columns stay in reading order and tables become CSV.",
       "content": {
-        "use": "PDF to Text pulls the words out of a PDF and saves them as a file, using the position of each word on the page to keep the reading order. A student extracts a two-column newsletter and gets the left column first, then the right, instead of lines mixed together. An office worker extracts a report as Markdown, where large text becomes headings. A clerk extracts the tables from a statement as CSV, with the columns kept.",
+        "use": "PDF to Text pulls the words out of a PDF and saves them as a file, using the position of each word on the page to keep the reading order. A student extracts a two-column newsletter and gets the left column first, then the right, instead of lines mixed together. An office worker extracts a report as Markdown, where large text becomes headings. A clerk extracts the tables from a statement as CSV, with the columns kept. You can save the result as plain text, Markdown or CSV, and a scanned PDF with no text layer gives no text, so run OCR on it first.",
         "tip": "Markdown mode marks text that is clearly larger than the body text as a heading, which makes long documents easier to scan. CSV mode exports the tables the tool detects, one table per file section, with the columns kept. If the order looks wrong, try the plain text format and check a few lines against the PDF.",
         "limit": "The tool only reads PDFs that already have a text layer. A scanned-image PDF with no text layer gives no text, and the tool says so. Tables, columns and layout are kept from word positions, so a very unusual layout, rotated text or a complicated design may still read in the wrong order; check the result before you trust it.",
         "example": "Extracting text from a two-column newsletter downloads ak-premium-text.txt with the left column first and the right column second, each page starting with a '--- Page N ---' marker. In Markdown mode the same file marks the article titles as headings.",
@@ -834,7 +834,7 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Draw a signature and download it as a PNG, stamp it onto a PDF, or digitally sign a PDF with your own .p12 certificate, free in your browser.",
+      "meta_description": "Draw a signature and download it as a PNG, stamp it onto a PDF, or digitally sign a PDF with your own .p12 certificate.",
       "steps": [
         "Draw your signature on the canvas with your mouse or finger, or type your name and press Use Typed Signature.",
         "Press Download Signature PNG to save the signature, or Clear Signature to start again.",
@@ -1217,7 +1217,7 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-23",
-      "meta_description": "Try to repair a damaged PDF with a qpdf rebuild, free in your browser. Best-effort recovery with a per-page report of what was saved.",
+      "meta_description": "Try to repair a damaged PDF with a qpdf rebuild. Best-effort recovery with a per-page report of what was saved.",
       "steps": [
         "Choose the damaged PDF file with the file button.",
         "Press Repair PDF. The tool tries the qpdf rebuild first, then a re-save, then a text-and-image rebuild.",
@@ -1281,7 +1281,7 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-23",
-      "meta_description": "Compare two PDFs word by word with added and removed highlighting, free in your browser. Visual page diff and a downloadable report.",
+      "meta_description": "Compare two PDFs word by word with added and removed highlighting. Includes a visual page diff and report.",
       "steps": [
         "Choose the first PDF with the first file button.",
         "Choose the second PDF with the second file button.",
@@ -1346,7 +1346,7 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-23",
-      "meta_description": "Convert PDF text into Markdown notes with headings, tables and images, free in your browser. Handy for notes and for working with AI tools.",
+      "meta_description": "Convert PDF text into Markdown notes with headings, tables and images. Handy for notes and AI tools.",
       "steps": [
         "Choose a PDF file with the file button.",
         "Leave 'Include embedded images' ticked if you want the pictures, or untick it for a single .md file.",
@@ -1411,7 +1411,7 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-23",
-      "meta_description": "Turn camera photos into one PDF, free in your browser. Multi-photo batch, auto-crop and deskew, optional searchable OCR text layer.",
+      "meta_description": "Turn camera photos into one PDF. Multi-photo batch, auto-crop and deskew, optional searchable OCR text layer.",
       "steps": [
         "Choose one photo or several with the file button, or take photos with your device camera. They go into the PDF in the order you picked them.",
         "Leave the fix-up box ticked to straighten a small tilt and trim the page edges.",
@@ -1478,7 +1478,7 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-23",
-      "meta_description": "Read scanned PDF pages as text and save a searchable PDF, free in your browser. Urdu, Arabic, Hindi and English, with auto language detection.",
+      "meta_description": "Read scanned PDF pages as text and save a searchable PDF. English, Urdu, Arabic and Hindi, with auto detection.",
       "steps": [
         "Choose a scanned PDF file with the file button.",
         "Pick a language — English, Urdu, Arabic, Hindi, English + Urdu or English + Arabic — or Auto to detect the script.",
@@ -2646,7 +2646,7 @@
           ]
         ]
       },
-      "meta_description": "Compress JPG, PNG, WebP and AVIF images in batches in your browser, with a quality slider and a target-size mode. Download one file or a ZIP.",
+      "meta_description": "Compress JPG, PNG, WebP and AVIF images in batches, with a quality slider and target-size mode. One file or a ZIP.",
       "related": [
         "image-resizer",
         "image-converter",
@@ -2901,7 +2901,7 @@
         "use": "QR Code Generator makes a QR code that a phone camera can read, for a link, a Wi-Fi network, a contact, an email, a text message, a phone number, a place or a payment. A shop owner prints a code that joins customers to the shop Wi-Fi. A freelancer puts a code on a business card that saves their contact details. You can pick the size, the error-correction level, the colours and a logo in the middle, and download it as a PNG or a crisp SVG for printing. The Scan test reads the code back to check it works. Everything runs in your browser, so nothing is uploaded and you do not need an account.",
         "tip": "Use error-correction level H when you add a logo or print the code small, because the code can still be read when part of it is covered or damaged. Test the code with Scan test and with your own phone camera before you print it. Keep the light colour pale and the dark colour dark, or phones will struggle to read it.",
         "limit": "The code holds the text you type, and very long text makes a denser code that is harder to scan, so keep it short. A logo in the middle can make the code unreadable, even at a high error-correction level, so always test it. Payment QR formats differ by app, so paste the payment link or detail exactly as the app gives it. The scan test reads the code in your browser, which is a check, not a guarantee that every phone will read it.",
-        "example": "A code for https://ak-premium.vercel.app at 320 px with error correction M scans in a second on most phones, and downloads as a PNG or an SVG.",
+        "example": "A code for your website address at 320 px with error correction M scans in a second on most phones, and downloads as a PNG or an SVG.",
         "faq": [
           [
             "What error-correction level should I pick?",
@@ -3070,14 +3070,14 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Format, minify, repair, sort and validate JSON, free in your browser. JSON Schema validation, JSONPath queries and a tree view included.",
+      "meta_description": "Format, minify, repair, sort and validate JSON. JSON Schema validation, JSONPath queries and a tree view included.",
       "steps": [
         "Paste your JSON text in the box.",
         "Press Format to tidy it, Minify to shrink it, Repair to fix common mistakes, Sort Keys to order the keys, or Tree View to explore it.",
         "Paste a JSON Schema and press Validate with Schema to check the data against it, or type a JSONPath query and press Run Query to pull out matching values. Press Copy Result to copy the output."
       ],
       "content": {
-        "use": "JSON Formatter tidies, shrinks, repairs or checks JSON text, which is the data format used by most websites and apps. A student formats a messy API response so it is easy to read. A developer minifies a settings file before putting it in a project. An office worker validates a data file before sending it to a colleague. Format adds line breaks and a 2-space indent so the structure is clear. Minify removes all extra spaces so the file is as small as possible. Validate tells you whether the JSON is correct and shows the exact error if it is not. Repair fixes common mistakes such as missing quotes or trailing commas. Validate with Schema checks the data against a JSON Schema. Run Query pulls out values with a JSONPath expression, and Tree View shows the structure as a folding list.",
+        "use": "JSON Formatter tidies, shrinks, repairs or checks JSON text, which is the data format used by most websites and apps. A student formats a messy API response so it is easy to read. A developer minifies a settings file before putting it in a project. An office worker validates a data file before sending it to a colleague. Format adds line breaks and a 2-space indent so the structure is clear. Minify removes all extra spaces so the file is as small as possible. Validate tells you whether the JSON is correct and shows the error if it is not. Repair fixes mistakes such as missing quotes or trailing commas, and Tree View shows the structure as a list.",
         "tip": "Press Validate first when you get an error from another app. The error message names the problem, such as a missing comma or an extra bracket, so you can fix that exact spot. If the JSON is almost right but will not parse, try Repair — it fixes missing quotes, trailing commas and single quotes.",
         "limit": "Repair fixes common mistakes, but it cannot guess what a badly broken file was meant to say — always read the repaired result before you use it. Schema validation follows JSON Schema 2020-12. JSONPath follows the jsonpath-plus syntax. The tool does not run code or call any server; everything happens in your browser, and very large files may be slow.",
         "example": "Pasting {\"name\":\"Ali\",\"age\":25} and pressing Format shows the same data on separate lines with a 2-space indent, easy to read. Pasting {'name': 'Ali',} and pressing Repair gives back valid JSON with double quotes and no trailing comma.",
@@ -3594,7 +3594,7 @@
         "Press Calculate EMI, or just wait, because the result updates as you type. The result shows the monthly EMI, total payment, total interest and number of months, plus a year-by-year chart, a yearly summary and the full month-by-month schedule. Tick Compare with a second loan to compare two loans side by side, or press Download Schedule (CSV) to save the schedule."
       ],
       "content": {
-        "use": "Loan / EMI Calculator works out the monthly payment on a loan, using the standard EMI formula, so you can plan before you borrow. A family checks the monthly payment on a home loan before talking to a bank. A shop owner checks the EMI on a business loan for new stock. A student checks the EMI on a small loan for a laptop. You type the loan amount, the annual interest rate and the number of years. The tool shows the monthly EMI, the total amount you will pay, the total interest and the number of months, with a breakdown table below. Add an extra monthly payment or a lump sum to see how much interest you save and how many months you cut off the loan. The month-by-month schedule shows how much of each payment is interest and how much is principal, and the yearly chart shows the two side by side.",
+        "use": "Loan / EMI Calculator works out the monthly payment on a loan, using the standard EMI formula, so you can plan before you borrow. A family checks the monthly payment on a home loan before talking to a bank. A shop owner checks the EMI on a business loan for new stock. A student checks the EMI on a small loan for a laptop. You type the loan amount, the annual interest rate and the number of years. The tool shows the monthly EMI, the total amount you will pay and the total interest. Add an extra monthly payment or a lump sum to see how much interest you save and how many months you cut off the loan.",
         "tip": "Try a longer loan period to see the EMI fall, and notice that the total interest rises. Compare the total interest, not just the monthly EMI, when you choose between two loans. Even a small extra payment each month can cut months off a long loan — try it and watch the interest saved.",
         "limit": "The result is a guide based on a fixed interest rate and equal monthly payments. It does not include bank fees, taxes or changing rates, and it is not financial advice. The rate must be 0 or more, and the loan amount and years must be positive.",
         "example": "A loan of Rs 1,000,000 at 12 percent for 5 years gives a monthly EMI of Rs 22,244.45, a total payment of Rs 1,334,667 and total interest of Rs 334,667. Paying Rs 5,000 extra a month on that loan saves Rs 82,391.65 in interest and finishes the loan 14 months early.",
@@ -4011,7 +4011,7 @@
         "Press Calculate Tax. The page shows a payslip-style result — gross, tax, take-home and effective rate — plus the slab breakdown."
       ],
       "content": {
-        "use": "A Pakistan salary tax calculator is for checking how much income tax is taken from a monthly salary, and what the take-home pay is. It is used before accepting a job offer, at the start of a tax year, and when a salary changes. Comparing two tax years shows whether a new budget raised or lowered your tax; comparing two salaries shows what a raise is really worth after tax.",
+        "use": "A Pakistan salary tax calculator is for checking how much income tax is taken from a monthly salary, and what the take-home pay is. It is used before accepting a job offer, at the start of a tax year, and when a salary changes. Comparing two tax years shows whether a new budget raised or lowered your tax; comparing two salaries shows what a raise is really worth after tax. Type your monthly salary, pick the tax year, and the tool shows the yearly tax, the monthly deduction and the take-home pay, with a payslip-style breakdown you can compare side by side.",
         "tip": "Enter your gross monthly salary and pick the tax year. The current year is Tax Year 2027 (FY 2026-27). Tick the compare boxes before you press Calculate Tax, and the comparison table appears below the result.",
         "limit": "This is an estimate only, using FBR slabs for salaried individuals. It does not include rebates, allowances, other income, or tax already deducted. It is not tax advice. Tax Year 2025 is not included because its slabs were not directly verified from an official FBR document. For Tax Year 2026, a 9% surcharge applies where annual taxable income is above Rs 10,000,000; it was withdrawn for Tax Year 2027.",
         "example": "A monthly salary of Rs 200,000 is Rs 2,400,000 a year. In Tax Year 2027 the tax is Rs 156,000 a year, about Rs 13,000 a month. The same salary in Tax Year 2026 gives Rs 162,000 a year, so Tax Year 2027 is Rs 6,000 a year less for this salary.",
@@ -5706,7 +5706,7 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Convert length, weight, temperature, area, volume, speed, data, time, energy, pressure, power, fuel economy and cooking units in your browser.",
+      "meta_description": "Convert length, weight, temperature, area, volume, speed, data, time, energy, pressure, power, fuel economy and cooking.",
       "steps": [
         "Choose the kind of unit in the 'Unit type' list, such as Length, Pressure, Energy, Power, Fuel or Cooking.",
         "Type the number in the 'Value' box. The result updates as you type, and shows every unit of that kind at once.",
@@ -5715,7 +5715,7 @@
         "Your recent conversions are kept under the result, so you can tap one to run it again."
       ],
       "content": {
-        "use": "Unit Converter changes a measurement from one unit to another in your browser. A student changes 5 kilometres into metres for homework. A driver checks fuel use in miles per gallon against litres per 100 km. A cook changes 250 grams of flour into cups. Typing a value shows every unit of that kind at once, so 5 km shows metres, miles and feet together. Common pairs are one tap away, and recent conversions are remembered in this browser.",
+        "use": "Unit Converter changes a measurement from one unit to another in your browser. A student changes 5 kilometres into metres for homework. A driver checks fuel use in miles per gallon against litres per 100 km. A cook changes 250 grams of flour into cups. Typing a value shows every unit of that kind at once, so 5 km shows metres, miles and feet together. Common pairs are one tap away, and recent conversions are remembered in this browser. It covers length, weight, temperature, area, volume, speed, data, time, energy, pressure, power, fuel economy and cooking.",
         "tip": "In Cooking mode, pick the ingredient first: one cup of flour weighs about 120 grams but one cup of sugar weighs about 200 grams, so the answer changes. For fuel, remember that a smaller litres-per-100-km number means better economy, while a bigger miles-per-gallon number does. Press Swap to reverse a conversion instead of retyping it.",
         "limit": "Cooking cup weights are estimates from common density tables, not exact measurements, and are labelled as estimates. Recent conversions are stored only in this browser, at most 8 of them, and are lost if you clear site data. Data units use 1024 per step, not 1000, and volume uses US measures.",
         "example": "Choosing Pressure and typing 1 bar shows 100 kPa, 14.5 psi and 0.987 atm at once. Choosing Energy, 1 kWh shows 3.6 MJ. Choosing Power, 1 hp shows about 745.7 W. In Cooking mode, 120 grams of flour shows about 1 cup.",
@@ -5913,7 +5913,7 @@
         "Add an extra monthly payment or a lump sum if you plan to pay more, and tick Compare 20-year vs 30-year to see both terms side by side. Press Calculate Monthly Payment, or just wait, because the result updates as you type. The full month-by-month schedule appears below, and Download Schedule (CSV) saves it."
       ],
       "content": {
-        "use": "Mortgage Calculator works out the monthly payment on a home loan. A buyer checks whether the monthly payment fits the family budget before choosing a house. A family compares a 20 year loan with a 30 year loan to see the difference in payment and total interest. An owner checks how much of each payment goes to interest in the early years. You type the loan amount, the yearly interest rate and the years, and the tool shows the monthly payment, the total paid and the total interest. Property tax, insurance and HOA are typed in as monthly amounts and added to the payment, so you see the full monthly cost. The schedule shows how much of each payment is interest in the early years, and the 20-year vs 30-year comparison shows the trade-off between a lower payment and more total interest.",
+        "use": "Mortgage Calculator works out the monthly payment on a home loan. A buyer checks whether the monthly payment fits the family budget before choosing a house. A family compares a 20 year loan with a 30 year loan to see the difference in payment and total interest. You type the loan amount, the yearly interest rate and the years, and the tool shows the monthly payment, the total paid and the total interest. Property tax, insurance and HOA are typed in as monthly amounts and added to the payment, so you see the full monthly cost.",
         "tip": "A longer loan means a smaller monthly payment but much more total interest, so compare both numbers before you choose. A small rise in the rate can add a lot to the monthly payment on a big loan. Type your real monthly property tax, insurance and HOA so the total monthly payment is the full cost, not just principal and interest.",
         "limit": "The payment shown is principal and interest, plus the monthly property tax, insurance and HOA amounts you type in. It does not include other charges your lender may add, such as mortgage insurance or a variable rate. The rate is assumed fixed for the whole loan, so a variable rate loan will differ. Property tax, insurance and HOA are your own figures — the tool does not look them up.",
         "example": "A loan of 5,000,000 at 12 percent a year for 20 years gives a monthly payment of 55,054.31. With property tax 10,000, insurance 3,000 and HOA 2,000 a month, the total monthly payment is 70,054.31.",
@@ -7499,7 +7499,7 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Decode a JWT token to read its header and payload, and verify HS256, HS384 and HS512 signatures with a pasted secret, free in your browser.",
+      "meta_description": "Decode a JWT token to read its header and payload, and verify HS256, HS384 and HS512 signatures with a pasted secret.",
       "steps": [
         "Paste your JWT token in the box.",
         "Press Decode Token.",
