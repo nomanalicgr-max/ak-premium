@@ -245,6 +245,23 @@ TOOL_NAMES = {
     'readabilityHighlightHtml': 'readability-checker',
     'sttFormatTime': 'speech-to-text',
     'sttSegmentsToText': 'speech-to-text',
+    # v37: Task 4 pure helpers -> their tool bundles. (All 13 are function
+    # declarations, so each is an anchor and the entry routes its chunk.
+    # No helper is shared across tools; the receipt/quotation parsers and
+    # PDF builders are small duplicates on purpose.)
+    'gstCalc': 'gst-vat-calculator',
+    'parseReceiptItems': 'receipt-maker',
+    'receiptTotals': 'receipt-maker',
+    'buildReceiptPdf': 'receipt-maker',
+    'parseQuoteItems': 'quotation-maker',
+    'quoteTotals': 'quotation-maker',
+    'buildQuotePdf': 'quotation-maker',
+    'gradientCss': 'gradient-generator',
+    'rgbToHexStr': 'color-picker-from-image',
+    'faviconPackIco': 'favicon-generator',
+    'randomNumbers': 'random-number-generator',
+    'swFormat': 'stopwatch-timer',
+    'swBeep': 'stopwatch-timer',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but

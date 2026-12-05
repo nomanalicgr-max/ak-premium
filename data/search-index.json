@@ -1824,6 +1824,126 @@
    "iconClass": "",
    "badges": [],
    "format": ""
+  },
+  {
+   "slug": "receipt-maker",
+   "title": "Receipt Maker",
+   "short": "Payment receipt as a PDF.",
+   "category": "business",
+   "keywords": [
+    "receipt maker",
+    "payment receipt",
+    "receipt pdf"
+   ],
+   "icon": "i-receipt-text",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
+  },
+  {
+   "slug": "quotation-maker",
+   "title": "Quotation Maker",
+   "short": "Price quote as a PDF.",
+   "category": "business",
+   "keywords": [
+    "quotation maker",
+    "quote pdf",
+    "price quote"
+   ],
+   "icon": "i-file-text",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
+  },
+  {
+   "slug": "gst-vat-calculator",
+   "title": "GST VAT Calculator",
+   "short": "GST on a price, both ways.",
+   "category": "business",
+   "keywords": [
+    "gst calculator",
+    "sales tax pakistan",
+    "vat calculator"
+   ],
+   "icon": "i-percent",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
+  },
+  {
+   "slug": "gradient-generator",
+   "title": "Gradient Generator",
+   "short": "CSS gradients, copied or saved.",
+   "category": "design",
+   "keywords": [
+    "gradient generator",
+    "css gradient",
+    "color gradient"
+   ],
+   "icon": "i-palette",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
+  },
+  {
+   "slug": "color-picker-from-image",
+   "title": "Color Picker from Image",
+   "short": "Click any pixel, get its colour.",
+   "category": "design",
+   "keywords": [
+    "color picker",
+    "image color picker",
+    "eyedropper"
+   ],
+   "icon": "i-droplet",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
+  },
+  {
+   "slug": "favicon-generator",
+   "title": "Favicon Generator",
+   "short": "Site icon in every size.",
+   "category": "design",
+   "keywords": [
+    "favicon generator",
+    "site icon",
+    "ico maker"
+   ],
+   "icon": "i-file-image",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
+  },
+  {
+   "slug": "random-number-generator",
+   "title": "Random Number Generator",
+   "short": "Random numbers, your way.",
+   "category": "everyday",
+   "keywords": [
+    "random number generator",
+    "random numbers",
+    "lottery numbers"
+   ],
+   "icon": "i-hash",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
+  },
+  {
+   "slug": "stopwatch-timer",
+   "title": "Stopwatch Timer",
+   "short": "Stopwatch and countdown timer.",
+   "category": "everyday",
+   "keywords": [
+    "stopwatch",
+    "timer",
+    "countdown timer"
+   ],
+   "icon": "i-rotate-cw",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
   }
  ]
 }

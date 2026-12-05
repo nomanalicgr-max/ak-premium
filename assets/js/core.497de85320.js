@@ -4450,7 +4450,7 @@ LIVE_CALCS.forEach((c) => {
     // the resume is built from typed fields, so its PDF button must not
     // wait for a file either. Both handlers guard their own required
     // fields instead.
-    if (btn.id === "createPdfBtn" || btn.id === "formsPdfBtn" || btn.id === "htmlToPdfBtn" || btn.id === "csvExcelBtn" || btn.id === "qrBtn" || btn.id === "paletteBtn" || btn.id === "invoicePdfBtn" || btn.id === "resumeBtn") return;
+    if (btn.id === "createPdfBtn" || btn.id === "formsPdfBtn" || btn.id === "htmlToPdfBtn" || btn.id === "csvExcelBtn" || btn.id === "qrBtn" || btn.id === "paletteBtn" || btn.id === "invoicePdfBtn" || btn.id === "resumeBtn" || btn.id === "receiptPdfBtn" || btn.id === "quotePdfBtn") return;
     const update = () => { btn.disabled = !(fileInput.files && fileInput.files.length); };
     fileInput.addEventListener("change", update);
     update();
@@ -4683,6 +4683,14 @@ function numToWordsUr(n) {
     activate();
   }
 })();
+
+/* Pure helpers for the 8 new tools. Each helper is routed to its own tool
+   bundle via TOOL_NAMES in split-app.py: they carry no $("...") ids, so
+   without the entry they would fall through to core.js (see the v33 tz
+   bug). No helper here is shared across tools; the receipt/quotation
+   parsers and PDF builders are small duplicates on purpose, because a
+   helper used by two tools must live in one bundle and the other tool
+   cannot rely on that bundle being loaded. */
 
 /* ---------- Phase 4.5/4.6: analytics (tool_view, tool_start) + aria-live on status lines ---------- */
 
