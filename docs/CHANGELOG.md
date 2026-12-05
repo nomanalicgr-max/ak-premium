@@ -1,5 +1,11 @@
 # AK Premium — Changelog
 
+## v38 — 5 December 2026 (cookie banner, favourite buttons, Task 5 fixes, em-dash cleanup)
+
+- The cookie banner is now small and dismissible (an X button), and the page gets bottom padding while the banner is visible, so it can no longer cover the Merge PDFs button or any other content. Dismissing it hides the banner without recording a consent choice, and ads and analytics still only load when the visitor accepts.
+- Every star (favourite) button is now a 44 by 44 pixel tap target with a visible border, a background and a larger star, so it is easy to tap on a phone.
+- Task 5 is now complete on every tool page: each of the 125 English tool pages has a short "What this tool does" paragraph, a "How to use" section with 3 to 5 steps, a FAQ section with 4 real questions, and matching FAQPage and SoftwareApplication structured data. The six Urdu tool pages also carry a "What this tool does" paragraph, 5 FAQs and SoftwareApplication structured data. The last 7 tools that still used em-dashes in their text now use plain wording instead.
+
 ## v37 — 4 December 2026 (Task 4: thin categories thickened)
 
 - Eight new tools, all fully working in the browser: Business gains Receipt Maker, Quotation Maker and GST VAT Calculator (5 tools now); Design gains Gradient Generator, Color Picker from Image and Favicon Generator (4 tools now); Everyday gains Random Number Generator and Stopwatch Timer (5 tools now). The site now has 125 tools.
