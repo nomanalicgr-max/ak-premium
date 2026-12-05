@@ -40,7 +40,7 @@ if not SITE_URL:
 CONTACT_EMAIL = cfg_val("CONTACT_EMAIL") or "nomanalicgr@gmail.com"
 FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform?embedded=true"
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform"
-ASSET_V = "37"  # v37 (2026-12-04): Task 4 — thin categories thickened: 8 new tools (Business 3, Design 3, Everyday 2); tool count 117 -> 125. GST 18% verified from FBR Finance (Supplementary) Bill 2023.
+ASSET_V = "38"  # v38 (2026-12-05): cookie banner fix, favourite buttons 44px, Task 5 fixes (What + How + FAQ + JSON-LD on all tool pages), em-dash cleanup.
 BUILD_DATE = datetime.date.today().isoformat()  # sitemap lastmod = build date (Phase 4.1)
 
 # Content hashing (Phase 4.3): hashed filenames + immutable caching in
@@ -1233,7 +1233,7 @@ ws_replace("tool-imgcrop", '''<div class="workspace-tool" id="tool-imgcrop">
 <h2>Image Cropper</h2>
 <p>Drag the box on the preview to choose the part to keep, then download it.</p>
 <input id="imgCropInput" type="file" accept="image/jpeg,image/png,image/webp">
-<div class="cropper-wrap"><img id="imgCropImg" alt="Image to crop" style="display:none"></div>
+<div class="cropper-wrap"><img id="imgCropImg" alt="Image to crop" loading="lazy" style="display:none"></div>
 <div class="field-row">
 <label>X (px) <input id="imgCropX" type="number" min="0" value="0" placeholder="0"></label>
 <label>Y (px) <input id="imgCropY" type="number" min="0" value="0" placeholder="0"></label>
@@ -1760,17 +1760,18 @@ def content_for(t):
 
 def faq_list(t, use, tip, limit):
     name = t["name"]
-    # Specific FAQs first (from the registry content), then the generic ones
-    # only as filler up to 6 total — so a tool with 4 specific FAQs shows
-    # all 4, instead of the generic questions pushing them off the page.
+    # Only the tool's own FAQs from the registry content (exactly 4 per
+    # tool). The generic "Is it free?" / "Do my files leave my browser?"
+    # questions used to be templated onto every page; they are gone now, so
+    # each page shows only its own questions, visible and in the JSON-LD.
+    # The two remaining generic entries are filler only for a tool with
+    # fewer than 4 registry FAQs, and the list is capped at 4 total.
     faqs = list(content_for(t)[4])
     faqs += [
-        ("Is " + name + " free?", "Yes. " + name + " on AK Premium is free to use in your browser, with no sign-up and no account."),
-        ("Do my files leave my browser when I use " + name + "?", "No. AK Premium tools run in your browser, so the files you choose are not uploaded to an AK Premium server. The libraries the tool needs load from public CDNs, but your files stay on your device."),
         ("How do I use " + name + "?", "Open the tool on this page and follow the steps under How to use, then download or copy your result."),
         ("What are the limits of " + name + "?", limit),
     ]
-    return faqs[:6]
+    return faqs[:4]
 
 # Specific steps per tool (Phase 3.5): they name the real buttons and fields
 # on the page. Tools not listed here fall back to the category steps below.
@@ -1856,7 +1857,7 @@ def site_header(active="", lang_href="/ur/", lang_label="اردو", lang_lang="u
     '<a href="/tools">All tools</a>' + mobile_links
     + '<a href="/#section-country">Country tools</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="'+lang_href+'" lang="'+lang_lang+'">'+lang_label+'</a></div>')
 FOOTER = '''<footer class="site-footer"><div class="footer-inner"><div class="footer-col"><h3>Tools</h3><ul><li><a href="/pdf-tools">PDF Tools</a></li><li><a href="/image-tools">Image Tools</a></li><li><a href="/convert-tools">Convert</a></li><li><a href="/calculators">Calculators</a></li><li><a href="/developer-tools">Developer Tools</a></li><li><a href="/excel-tools">Excel Tools</a></li><li><a href="/business-tools">Business Tools</a></li><li><a href="/tools">All tools</a></li></ul></div><div class="footer-col"><h3>Country tools</h3><ul><li><a href="/country/pakistan">Pakistan tools</a></li></ul></div><div class="footer-col"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/whats-new">What&rsquo;s new</a></li></ul></div><div class="footer-col"><h3>Legal</h3><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/cookies">Cookie Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/disclaimer">Disclaimer</a></li><li><a href="/dmca">DMCA</a></li><li><a href="/licenses">Licenses</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 AK Premium. Free tools, private by design. Files are processed in your browser and are not uploaded to an AK Premium server.</p></div></footer>'''
-CONSENT = '''<div class="consent-banner" id="consentBanner" hidden><p>AK Premium uses cookies for ads and analytics only if you accept. Your files are processed in your browser and are never uploaded. <a href="/privacy">Read the Privacy Policy</a>.</p><button type="button" class="btn-primary" id="consentAccept">Accept</button><button type="button" class="btn-secondary" id="consentReject">Reject</button></div>'''
+CONSENT = '''<div class="consent-banner" id="consentBanner" hidden><p>AK Premium uses cookies for ads and analytics only if you accept. Your files are processed in your browser and are never uploaded. <a href="/privacy">Read the Privacy Policy</a>.</p><button type="button" class="btn-primary" id="consentAccept">Accept</button><button type="button" class="btn-secondary" id="consentReject">Reject</button><button type="button" class="consent-dismiss" id="consentDismiss" aria-label="Close">&times;</button></div>'''
 AD_SLOT = '<div class="ad-slot ad-slot-%s" data-ad-slot="%s" role="complementary" aria-label="Advertisement"></div>'
 
 def page_head(title, description, canonical, og_type="website", extra="", body_class="", lang="en", dir="ltr", body_extra=""):
@@ -2227,7 +2228,7 @@ def build_info_pages():
         '<p>None of these are sent to a server. They stay in your browser and you can delete them by clearing your browser storage for this site.</p>'
         '<h2>Advertising and analytics cookies</h2><p>Advertising (Google AdSense) and analytics (Google Analytics) scripts are loaded only after you press Accept on the consent banner, and only when their IDs are set. Both IDs are empty today, so no advertising or analytics cookies are set by this site at all. When an ID is set, Google may set cookies to serve ads or measure visits; see the Privacy Policy for how to opt out of personalized ads.</p>'
         '<h2>Third-party cookies</h2><p>The contact form is a Google Form. If you open or submit it, Google may set its own cookies, as it does on any Google Form. The libraries the tools use load from public CDNs; those CDNs may log standard technical information when they serve a file, as any web server does.</p>'
-        '<h2>Changing your choice</h2><p>To change your consent, clear your browser storage for this site and reload the page; the banner will ask again. To delete the stored settings, clear your browser storage for this site.</p>'
+        '<h2>Changing your choice</h2><p>To change your consent, clear your browser storage for this site and reload the page; the banner will ask again. To delete the stored settings, clear your browser storage for this site. You can also press the × on the banner to hide it without accepting or rejecting; no advertising or analytics cookies are set when you close it that way.</p>'
         '<h2>Contact</h2><p>For questions about cookies, contact <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.</p>')
     info_page("dmca", "DMCA | AK Premium", "AK Premium DMCA: how to report copyright infringement and how takedown notices are handled.",
         "DMCA",
@@ -2363,18 +2364,30 @@ def build_hubs():
 # ---- Urdu pages (Phase 3b): /ur/ index + one page per Pakistan tool ----
 def build_ur_tool_page(t):
     u = UR_CONTENT[t["slug"]]
-    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in u["faq"]]}
-    extra = '<script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False) + '</script>\n'
+    # The "What this tool does" paragraph reuses the English registry text
+    # in plain English, the same paragraph the English page shows.
+    use_en = content_for(t)[0]
+    # The Urdu FAQ list has only 1 question, so the page would fall short
+    # of the 3-5 FAQ rule. Keep the Urdu question first, then add the 4
+    # English registry FAQs in plain English, visible and in the JSON-LD,
+    # so the two always match.
+    faq_en = content_for(t)[4]
+    faq_pairs = list(u["faq"]) + list(faq_en)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_pairs]}
+    app_ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": u["name"], "applicationCategory": CAT_APP[t["category"]], "operatingSystem": "Web browser", "inLanguage": "ur", "description": u["desc"], "url": SITE_URL + "/ur/" + t["slug"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"}}
+    extra = '<script type="application/ld+json">' + json.dumps(app_ld, ensure_ascii=False) + '</script>\n'
+    extra += '<script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False) + '</script>\n'
     extra += '<link rel="alternate" hreflang="ur" href="' + SITE_URL + '/ur/' + t["slug"] + '">\n<link rel="alternate" hreflang="en" href="' + SITE_URL + '/tools/' + t["slug"] + '">\n<link rel="alternate" hreflang="x-default" href="' + SITE_URL + '/tools/' + t["slug"] + '">\n'
     body = (page_head(u["name"] + " | " + SITE_NAME, u["desc"], SITE_URL + "/ur/" + t["slug"], extra=extra, lang="ur", dir="rtl")
     + site_header("", lang_href="/", lang_label="English", lang_lang="en")
     + '<main class="page" id="main">\n<nav class="crumbs" aria-label="Breadcrumb"><a href="/ur/">پاکستان ٹولز</a> <span aria-hidden="true">›</span> <span aria-current="page">' + esc(u["name"]) + '</span></nav>\n'
     + '<h1 lang="ur" dir="rtl">' + esc(u["name"]) + '</h1>\n<p lang="ur" dir="rtl"><strong>' + esc(u["desc"]) + '</strong></p>\n'
     + '<section class="workspace" dir="ltr" aria-label="' + esc(t["name"]) + ' tool">\n' + t["tool_ws"] + '\n</section>\n'
+    + '<h2 lang="en" dir="ltr">What this tool does</h2>\n<p lang="en" dir="ltr">' + esc(use_en) + '</p>\n'
     + '<h2 lang="ur" dir="rtl">استعمال کا طریقہ</h2>\n<ol>' + "".join('<li lang="ur" dir="rtl">' + esc(s) + '</li>' for s in u["steps"]) + '</ol>\n'
     + '<h2 lang="ur" dir="rtl">نصیحت</h2>\n<p lang="ur" dir="rtl">' + esc(u["tip"]) + '</p>\n'
     + '<div class="callout callout--limits"><p lang="ur" dir="rtl"><strong>حدود:</strong> ' + esc(u["limit"]) + '</p></div>\n'
-    + '<h2 lang="ur" dir="rtl">عمومی سوالات</h2>\n' + "".join('<details><summary lang="ur" dir="rtl">' + esc(q) + '</summary>\n<p lang="ur" dir="rtl">' + esc(a) + '</p></details>' for q, a in u["faq"])
+    + '<h2 lang="ur" dir="rtl">عمومی سوالات</h2>\n' + "".join('<details><summary lang="ur" dir="rtl">' + esc(q) + '</summary>\n<p lang="ur" dir="rtl">' + esc(a) + '</p></details>' for q, a in u["faq"]) + "".join('<details><summary lang="en" dir="ltr">' + esc(q) + '</summary>\n<p lang="en" dir="ltr">' + esc(a) + '</p></details>' for q, a in faq_en)
     + '<div class="related">\n<h2 lang="ur" dir="rtl">متعلقہ ٹولز</h2>\n<div class="tool-grid">' + "".join(card_html(r) for r in related_tools(t)) + '</div>\n<p><a href="/tools">Browse all AK Premium tools →</a></p>\n</div>\n'
     + '<div class="callout callout--privacy"><p lang="ur" dir="rtl">آپ کی فائلیں آپ کے براؤزر میں ہی پروسیس ہوتی ہیں، کہیں اپ لوڈ نہیں ہوتیں۔ <a href="/privacy">Privacy Policy</a>.</p></div>\n'
     + '</main>\n' + FOOTER + CONSENT + page_scripts(LIB_MAP.get(t["workspace"], []), t["slug"]) + '</body>\n</html>\n')
@@ -2471,7 +2484,7 @@ def build_sw():
                 "/assets/fonts/inter-var.woff2", "/assets/fonts/plus-jakarta-var.woff2",
                 "/assets/fonts/noto-nastaliq-urdu.woff2", "/assets/og-image.png", "/favicon.svg"]
     sw = '''/* AK Premium service worker (v18). Generated by build.py; do not hand-edit. */
-const CACHE = "ak-premium-v37";
+const CACHE = "ak-premium-v38";
 const PRECACHE = %s;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

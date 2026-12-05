@@ -4,8 +4,11 @@
 (function () {
   var cfg = window.AK_CONFIG || {};
   var CONSENT_KEY = "ak-consent";
+  var DISMISSED_KEY = "ak-consent-dismissed";
   function getConsent() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
   function setConsent(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
+  function isDismissed() { try { return localStorage.getItem(DISMISSED_KEY) === "1"; } catch (e) { return false; } }
+  function setDismissed() { try { localStorage.setItem(DISMISSED_KEY, "1"); } catch (e) {} }
   function loadAds() {
     if (!cfg.ADSENSE_CLIENT_ID) return;
     if (document.querySelector('script[data-ak-adsense]')) return;
@@ -43,7 +46,9 @@
   function applyConsent() {
     var c = getConsent();
     var banner = document.getElementById("consentBanner");
-    if (banner) banner.hidden = !!c;
+    // The banner stays hidden once the visitor accepts, rejects, or simply
+    // closes it with the x button. Ads and analytics load only on Accept.
+    if (banner) banner.hidden = !!c || isDismissed();
     syncConsentPadding();
     if (c === "accepted") { loadAds(); loadAnalytics(); }
   }
@@ -59,6 +64,9 @@
     }
   }
   window.addEventListener("resize", syncConsentPadding);
+  // Re-measure on load too: web fonts can change the banner height after
+  // first paint, and the padding must match the banner that is shown.
+  window.addEventListener("load", syncConsentPadding);
   document.addEventListener("DOMContentLoaded", function () {
     // Contact form: a plain GET form to a mailto: URL navigates the browser
     // to "mailto:...?name=...&body=..." which browsers reject with an error
@@ -105,8 +113,12 @@
     }
     var accept = document.getElementById("consentAccept");
     var reject = document.getElementById("consentReject");
+    var dismiss = document.getElementById("consentDismiss");
     if (accept) accept.addEventListener("click", function () { setConsent("accepted"); applyConsent(); });
     if (reject) reject.addEventListener("click", function () { setConsent("rejected"); applyConsent(); });
+    // The x only hides the banner for this browser. It records no consent
+    // choice, so no ads or analytics load when the banner is closed this way.
+    if (dismiss) dismiss.addEventListener("click", function () { setDismissed(); applyConsent(); });
     applyConsent();
     // Dark mode: the theme was already applied before first paint by the
     // theme-init script in <head> (saved "ak-theme" choice, else the OS setting).

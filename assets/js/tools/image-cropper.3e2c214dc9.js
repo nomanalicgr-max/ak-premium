@@ -31,6 +31,9 @@ if (imgCropInput) imgCropInput.addEventListener("change", async () => {
     if ($("imgCropStraighten")) $("imgCropStraighten").value = 0;
     const url = URL.createObjectURL(file);
     await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = () => reject(new Error("image load failed")); img.src = url; });
+    // The preview image now has real dimensions, so record them: the page
+    // reserves the right space and does not jump when the image appears.
+    img.width = img.naturalWidth; img.height = img.naturalHeight;
     img.style.display = "";
     imgCropper = new window.Cropper(img, {
       viewMode: 1, autoCropArea: 0.8, responsive: true, background: false,

@@ -636,7 +636,7 @@
         "en": "Compress PDF"
       },
       "short": {
-        "en": "Reduce PDF size — lossless, balanced or small."
+        "en": "Reduce PDF size. Lossless, balanced or small."
       },
       "category": "pdf",
       "group": "optimize",
@@ -1160,7 +1160,7 @@
       ],
       "content": {
         "use": "PDF to PDF/A makes an archive-style copy of a PDF with a title, author and creation date set, so the file is tidier for long-term storage, and it checks the file against six local archive checks before it saves. An office worker archives old reports with a clear title and author. A student archives assignments so they are easy to find years later. A shop owner archives invoices with a proper title instead of a scanner's file name. The checklist reports whether the file has a title, an author, a creation date, embedded fonts, one page size and a text layer on every page. Your original file stays untouched.",
-        "tip": "Type a clear title that says what the file is, such as 'Sales report March 2026', because the title is what shows up in search and in PDF readers. If a checklist item fails, fix it in the program that made the PDF — for example export with fonts embedded — then run this tool again.",
+        "tip": "Type a clear title that says what the file is, such as 'Sales report March 2026', because the title is what shows up in search and in PDF readers. If a checklist item fails, fix it in the program that made the PDF (for example export with fonts embedded), then run this tool again.",
         "limit": "This is an archive-style copy with a local checklist, not a certified PDF/A validation. The tool sets the title, author, subject and keywords and re-saves the file. It checks the file for a title, an author, a creation date, embedded fonts, one page size and a text layer, and reports each check as passed or failed. It does not embed fonts, convert colours or fix a failing check, and it does not turn scanned images into text.",
         "example": "Typing 'Invoice March 2026' as the title and pressing Make Archive Copy downloads a copy of the invoice with that title stored in it, and the checklist reports 5 of 6 checks passed because the invoice has no author set.",
         "faq": [
@@ -1174,7 +1174,7 @@
           ],
           [
             "What if a checklist item fails?",
-            "The copy is still made with the title you typed. A failed item tells you what to fix in the program that made the PDF — for example export it with fonts embedded, or set the author — then run the tool again."
+            "The copy is still made with the title you typed. A failed item tells you what to fix in the program that made the PDF. For example export it with fonts embedded, or set the author, then run the tool again."
           ],
           [
             "Who is listed as the author?",
@@ -1286,13 +1286,13 @@
         "Choose the first PDF with the first file button.",
         "Choose the second PDF with the second file button.",
         "Press Compare PDFs and read the word diff: added words in green, removed words in red.",
-        "Read the two lists under it — lines only in the first PDF, and lines only in the second — and the visual view, which marks changed parts of each page in red.",
+        "Read the two lists under it (lines only in the first PDF, and lines only in the second) and the visual view, which marks changed parts of each page in red.",
         "Press Download diff report to save an HTML report with the word diff, the per-page visual results and both line lists."
       ],
       "content": {
         "use": "Compare PDF checks two versions of a document and shows you what changed, word by word, so you can spot the difference between a draft and a final copy. A teacher compares a draft and a final handout to see which questions changed. An office worker compares last month's report with this month's to find new figures. A student compares two copies of an assignment to find missing paragraphs. Added words are shown in green and removed words in red, the lines that appear in only one file are listed, and a visual view marks the changed parts of each page in red. You can also download a diff report to keep.",
         "tip": "Compare the same kind of file with the same kind of file, such as two versions of one report. If the PDFs are scans with no text layer, the tool finds no text to compare, so use OCR PDF on them first.",
-        "limit": "The tool reads the text layer of both PDFs, so scanned-image PDFs give no text to compare — run OCR PDF on them first. The visual view compares the first 10 pages at half size, and pages of different sizes are not pixel-compared. Lines that moved to a different place but stayed the same are not listed as changed.",
+        "limit": "The tool reads the text layer of both PDFs, so scanned-image PDFs give no text to compare. Run OCR PDF on them first. The visual view compares the first 10 pages at half size, and pages of different sizes are not pixel-compared. Lines that moved to a different place but stayed the same are not listed as changed.",
         "example": "Comparing a 10-page draft with the final version shows 12 words added and 5 removed in green and red, 3 lines only in the first PDF and 5 only in the second, and the first changed page marked in red.",
         "faq": [
           [
@@ -1350,7 +1350,7 @@
       "steps": [
         "Choose a PDF file with the file button.",
         "Leave 'Include embedded images' ticked if you want the pictures, or untick it for a single .md file.",
-        "Press Convert to Markdown and save the download — a .md file, or a ZIP with document.md and the images.",
+        "Press Convert to Markdown and save the download, a .md file or a ZIP with document.md and the images.",
         "Open the .md file in your notes app and tidy the headings before you publish it."
       ],
       "content": {
@@ -1416,7 +1416,7 @@
         "Choose one photo or several with the file button, or take photos with your device camera. They go into the PDF in the order you picked them.",
         "Leave the fix-up box ticked to straighten a small tilt and trim the page edges.",
         "Tick 'Add an OCR text layer' and pick a language if you want the PDF to be searchable.",
-        "Press Make PDF From Photo and wait — a batch with OCR takes a while, and Cancel stops it after the current photo.",
+        "Press Make PDF From Photo and wait. A batch with OCR takes a while, and Cancel stops it after the current photo.",
         "Save the downloaded PDF with your photos as pages."
       ],
       "content": {
@@ -1481,7 +1481,7 @@
       "meta_description": "Read scanned PDF pages as text and save a searchable PDF. English, Urdu, Arabic and Hindi, with auto detection.",
       "steps": [
         "Choose a scanned PDF file with the file button.",
-        "Pick a language — English, Urdu, Arabic, Hindi, English + Urdu or English + Arabic — or Auto to detect the script.",
+        "Pick a language (English, Urdu, Arabic, Hindi, English + Urdu or English + Arabic) or Auto to detect the script.",
         "Press OCR PDF and wait. The first run downloads the language data, and large files take time.",
         "Save the downloaded searchable PDF when the status says it is done."
       ],
@@ -1505,7 +1505,7 @@
           ],
           [
             "Can OCR read Urdu or other languages?",
-            "Yes. Pick Urdu, Arabic or Hindi from the language list, or Auto to detect the script. Urdu and Arabic share a script, so Auto may pick either one — choose the language yourself when it matters."
+            "Yes. Pick Urdu, Arabic or Hindi from the language list, or Auto to detect the script. Urdu and Arabic share a script, so Auto may pick either one. Choose the language yourself when it matters."
           ]
         ]
       },
@@ -1730,12 +1730,12 @@
       ],
       "steps": [
         "Choose a PDF file with the file button.",
-        "Press Find Tables. If the PDF is a scan, tick the OCR option first — it reads the page as text so tables can be found.",
+        "Press Find Tables. If the PDF is a scan, tick the OCR option first. It reads the page as text so tables can be found.",
         "Tick the tables you want, press Download Excel, and check a few cells before trusting a total."
       ],
       "content": {
         "use": "Converting a PDF to Excel is for getting numbers out of a PDF table: a bank statement, a price list, a stock report or a fee table that needs to be sorted, totalled or charted. Once the numbers are in a spreadsheet they are real Excel values, so you can total them, sort them and chart them. Empty cells keep their column position, so a Total row with empty quantity and price cells still puts its total in the Total column.",
-        "tip": "Tables with clear gaps between columns convert best. If a table has merged cells, the merged value spans the right number of columns in Excel. Use Find Tables first and tick only the tables you need — each one gets its own sheet. After downloading, check a total row before you trust it.",
+        "tip": "Tables with clear gaps between columns convert best. If a table has merged cells, the merged value spans the right number of columns in Excel. Use Find Tables first and tick only the tables you need. Each one gets its own sheet. After downloading, check a total row before you trust it.",
         "limit": "Tables are detected from the positions of words on the page. A table with no gaps between columns, rotated text or a complicated layout may not split cleanly, so check a few cells before you trust a total. Scanned PDFs need the OCR option, which reads English text only and is slower.",
         "example": "A price list PDF with item, quantity, price and total columns becomes a spreadsheet with those four columns, the prices stored as numbers so you can total them in Excel. A Total row at the bottom with empty quantity and price cells still exports its total in the Total column, not shifted left.",
         "faq": [
@@ -3078,8 +3078,8 @@
       ],
       "content": {
         "use": "JSON Formatter tidies, shrinks, repairs or checks JSON text, which is the data format used by most websites and apps. A student formats a messy API response so it is easy to read. A developer minifies a settings file before putting it in a project. An office worker validates a data file before sending it to a colleague. Format adds line breaks and a 2-space indent so the structure is clear. Minify removes all extra spaces so the file is as small as possible. Validate tells you whether the JSON is correct and shows the error if it is not. Repair fixes mistakes such as missing quotes or trailing commas, and Tree View shows the structure as a list.",
-        "tip": "Press Validate first when you get an error from another app. The error message names the problem, such as a missing comma or an extra bracket, so you can fix that exact spot. If the JSON is almost right but will not parse, try Repair — it fixes missing quotes, trailing commas and single quotes.",
-        "limit": "Repair fixes common mistakes, but it cannot guess what a badly broken file was meant to say — always read the repaired result before you use it. Schema validation follows JSON Schema 2020-12. JSONPath follows the jsonpath-plus syntax. The tool does not run code or call any server; everything happens in your browser, and very large files may be slow.",
+        "tip": "Press Validate first when you get an error from another app. The error message names the problem, such as a missing comma or an extra bracket, so you can fix that exact spot. If the JSON is almost right but will not parse, try Repair. It fixes missing quotes, trailing commas and single quotes.",
+        "limit": "Repair fixes common mistakes, but it cannot guess what a badly broken file was meant to say. Always read the repaired result before you use it. Schema validation follows JSON Schema 2020-12. JSONPath follows the jsonpath-plus syntax. The tool does not run code or call any server; everything happens in your browser, and very large files may be slow.",
         "example": "Pasting {\"name\":\"Ali\",\"age\":25} and pressing Format shows the same data on separate lines with a 2-space indent, easy to read. Pasting {'name': 'Ali',} and pressing Repair gives back valid JSON with double quotes and no trailing comma.",
         "faq": [
           [
@@ -3180,7 +3180,7 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Change text case four ways — upper, lower, title and sentence case — free in your browser.",
+      "meta_description": "Change text case four ways, upper, lower, title and sentence case.",
       "steps": [
         "Type or paste your text in the box.",
         "Press UPPERCASE, lowercase, Title Case or Sentence case.",
@@ -3595,7 +3595,7 @@
       ],
       "content": {
         "use": "Loan / EMI Calculator works out the monthly payment on a loan, using the standard EMI formula, so you can plan before you borrow. A family checks the monthly payment on a home loan before talking to a bank. A shop owner checks the EMI on a business loan for new stock. A student checks the EMI on a small loan for a laptop. You type the loan amount, the annual interest rate and the number of years. The tool shows the monthly EMI, the total amount you will pay and the total interest. Add an extra monthly payment or a lump sum to see how much interest you save and how many months you cut off the loan.",
-        "tip": "Try a longer loan period to see the EMI fall, and notice that the total interest rises. Compare the total interest, not just the monthly EMI, when you choose between two loans. Even a small extra payment each month can cut months off a long loan — try it and watch the interest saved.",
+        "tip": "Try a longer loan period to see the EMI fall, and notice that the total interest rises. Compare the total interest, not just the monthly EMI, when you choose between two loans. Even a small extra payment each month can cut months off a long loan. Try it and watch the interest saved.",
         "limit": "The result is a guide based on a fixed interest rate and equal monthly payments. It does not include bank fees, taxes or changing rates, and it is not financial advice. The rate must be 0 or more, and the loan amount and years must be positive.",
         "example": "A loan of Rs 1,000,000 at 12 percent for 5 years gives a monthly EMI of Rs 22,244.45, a total payment of Rs 1,334,667 and total interest of Rs 334,667. Paying Rs 5,000 extra a month on that loan saves Rs 82,391.65 in interest and finishes the loan 14 months early.",
         "faq": [
@@ -4008,7 +4008,7 @@
         "Enter your gross monthly salary in rupees.",
         "Pick the tax year. Tax Year 2027 (FY 2026-27) is the current year.",
         "Tick Compare Tax Year 2026 vs 2027 to see both years side by side, or Compare with a second salary to compare two salaries.",
-        "Press Calculate Tax. The page shows a payslip-style result — gross, tax, take-home and effective rate — plus the slab breakdown."
+        "Press Calculate Tax. The page shows a payslip-style result (gross, tax, take-home and effective rate) plus the slab breakdown."
       ],
       "content": {
         "use": "A Pakistan salary tax calculator is for checking how much income tax is taken from a monthly salary, and what the take-home pay is. It is used before accepting a job offer, at the start of a tax year, and when a salary changes. Comparing two tax years shows whether a new budget raised or lowered your tax; comparing two salaries shows what a raise is really worth after tax. Type your monthly salary, pick the tax year, and the tool shows the yearly tax, the monthly deduction and the take-home pay, with a payslip-style breakdown you can compare side by side.",
@@ -5909,13 +5909,13 @@
         "Type the loan amount in the 'Loan amount' box.",
         "Type the yearly interest rate in the 'Annual interest rate (%)' box.",
         "Type the loan length in years in the 'Loan term (years)' box.",
-        "Type your monthly property tax, insurance and HOA, if any — these are added to the monthly payment.",
+        "Type your monthly property tax, insurance and HOA, if any. These are added to the monthly payment.",
         "Add an extra monthly payment or a lump sum if you plan to pay more, and tick Compare 20-year vs 30-year to see both terms side by side. Press Calculate Monthly Payment, or just wait, because the result updates as you type. The full month-by-month schedule appears below, and Download Schedule (CSV) saves it."
       ],
       "content": {
         "use": "Mortgage Calculator works out the monthly payment on a home loan. A buyer checks whether the monthly payment fits the family budget before choosing a house. A family compares a 20 year loan with a 30 year loan to see the difference in payment and total interest. You type the loan amount, the yearly interest rate and the years, and the tool shows the monthly payment, the total paid and the total interest. Property tax, insurance and HOA are typed in as monthly amounts and added to the payment, so you see the full monthly cost.",
         "tip": "A longer loan means a smaller monthly payment but much more total interest, so compare both numbers before you choose. A small rise in the rate can add a lot to the monthly payment on a big loan. Type your real monthly property tax, insurance and HOA so the total monthly payment is the full cost, not just principal and interest.",
-        "limit": "The payment shown is principal and interest, plus the monthly property tax, insurance and HOA amounts you type in. It does not include other charges your lender may add, such as mortgage insurance or a variable rate. The rate is assumed fixed for the whole loan, so a variable rate loan will differ. Property tax, insurance and HOA are your own figures — the tool does not look them up.",
+        "limit": "The payment shown is principal and interest, plus the monthly property tax, insurance and HOA amounts you type in. It does not include other charges your lender may add, such as mortgage insurance or a variable rate. The rate is assumed fixed for the whole loan, so a variable rate loan will differ. Property tax, insurance and HOA are your own figures. The tool does not look them up.",
         "example": "A loan of 5,000,000 at 12 percent a year for 20 years gives a monthly payment of 55,054.31. With property tax 10,000, insurance 3,000 and HOA 2,000 a month, the total monthly payment is 70,054.31.",
         "faq": [
           [
@@ -5928,7 +5928,7 @@
           ],
           [
             "Does it include property tax?",
-            "Yes, if you type it in. Property tax, insurance and HOA are separate boxes, and the amounts you enter are added to the monthly payment. The tool does not look up your local tax or insurance rates — use the figures from your own bills or lender."
+            "Yes, if you type it in. Property tax, insurance and HOA are separate boxes, and the amounts you enter are added to the monthly payment. The tool does not look up your local tax or insurance rates. Use the figures from your own bills or lender."
           ],
           [
             "What happens if the rate changes?",
@@ -6435,8 +6435,7 @@
       "lastReviewed": "2026-11-25",
       "meta_description": "Generate lorem ipsum placeholder text in paragraphs, sentences or words, free in your browser.",
       "steps": [
-        "Choose Paragraphs, Sentences or Words in the 'Unit' list.",
-        "Choose how many you need in the 'Count' list.",
+        "Choose Paragraphs, Sentences or Words in the 'Unit' list and how many you need in the 'Count' list.",
         "Tick 'Shuffle the sentences' for a new order, or untick 'Start with the classic first sentence' to move it.",
         "Type a word target in the 'Word target' box if you need about that many words instead.",
         "Choose 'HTML paragraphs' in the 'Output format' list to get the text wrapped in paragraph tags.",
@@ -6505,8 +6504,7 @@
         "Paste your lines in the box, one line per row.",
         "Tick 'Case sensitive' if Apple and apple should count as different lines.",
         "Choose 'Last copy' in the 'Keep' list if the last copy should be kept instead of the first.",
-        "Tick 'Ignore punctuation-only differences' if 'hello.' and 'hello' should count as the same line.",
-        "Tick 'Treat near-duplicates as the same line' and set the similarity if almost-same lines should be removed too.",
+        "Tick 'Ignore punctuation-only differences' if 'hello.' and 'hello' should count as the same line, and tick 'Treat near-duplicates as the same line' and set the similarity if almost-same lines should be removed too.",
         "Press Remove Duplicates, then read the cleaned list and the count of removed lines, or press Copy Result."
       ],
       "content": {
@@ -6639,8 +6637,7 @@
         "Choose a voice in the 'Voice' list, if your browser offers more than one.",
         "Move the Speed and Pitch sliders if you want it faster, slower, higher or lower.",
         "Press Speak to hear the text read aloud.",
-        "Press Pause to hold it, then Resume to carry on from the same place.",
-        "Press Stop to end it early."
+        "Press Pause to hold it, then Resume to carry on from the same place, or press Stop to end it early."
       ],
       "content": {
         "use": "Text to Speech reads your text aloud in the browser, so you can listen instead of reading. A student listens to notes while walking. A writer hears how a sentence sounds before publishing it. A language learner hears the sound of English words. You type or paste the text, choose a voice if your browser offers more than one, set the speed and pitch, and press Speak. Long text is read in short pieces, so it is never cut off, and the word being spoken is highlighted as you listen. Pause and Resume let you stop and carry on. The voice comes from your device, so the voices on offer differ by device. The text never leaves your browser.",
@@ -6711,8 +6708,7 @@
         "Make a table with a header row, a row of dashes, then the rows, like | Item | Price |.",
         "Make a task list with - [ ] for an open item and - [x] for a done item, and add a footnote with [^1] in the text and [^1]: the note at the bottom.",
         "Press Copy HTML to copy the formatted result, or Download HTML to save it as a page.",
-        "Write raw HTML in the text to see safe tags rendered, such as a bold tag, while scripts and links that run code are removed.",
-        "Write a code block with three backticks and a language name, such as ```js, to see the code coloured."
+        "Write raw HTML in the text to see safe tags rendered, such as a bold tag, while scripts and links that run code are removed. For coloured code, write a code block with three backticks and a language name, such as ```js."
       ],
       "content": {
         "use": "Markdown Previewer turns Markdown text into a formatted preview as you type, using the marked library for full CommonMark plus GitHub-style tables, task lists and footnotes. A writer checks a blog post with headings, bold words, tables and a footnote before publishing. A student drafts notes with a to-do list and a table of results. Raw HTML in your text is now rendered, so a safe tag such as bold shows as bold, while scripts and unsafe links are removed first. Code blocks are coloured by language, so code is easy to read. The preview shows the word count and reading time, and you can copy or download the formatted HTML.",
@@ -6843,8 +6839,7 @@
         "Type the text to find in the 'Find' box.",
         "Type the replacement in the 'Replace with' box, or leave it empty to delete the matches.",
         "Tick 'Match case' if Cat and cat should be treated as different words, 'Regular expression' for a pattern, or 'Whole word only' to skip parts of longer words.",
-        "Read the live match count, then press 'Preview Changes' to see up to five changed lines, or 'Replace All' to apply it.",
-        "Press 'Undo' to put the text before the last replace back in the box."
+        "Read the live match count, then press 'Preview Changes' to see up to five changed lines, or 'Replace All' to apply it. Press 'Undo' to put the text before the last replace back in the box."
       ],
       "content": {
         "use": "Find and Replace changes every match of a word or phrase in your text at once, so you do not have to fix each one by hand. A writer changes a character name through a whole story. A student fixes a repeated spelling mistake in an essay. You paste the text, type what to find and what to put in its place, and press Replace All. The tool counts the replacements, so you can check that every match was changed. The new text appears below the button, ready to copy. You can also use a regular expression, match whole words only, preview the changes, or undo the last replace. The text never leaves your browser.",
@@ -6908,8 +6903,7 @@
       "steps": [
         "Paste your text in the box.",
         "Press Check Readability.",
-        "Read the Flesch Reading Ease score, the grade level, and the word, sentence and syllable counts.",
-        "Compare the score with the guide: 90 and above is Very easy, 60 to 70 is Standard, below 30 is Very difficult.",
+        "Read the Flesch Reading Ease score, the grade level, and the word, sentence and syllable counts, then compare the score with the guide: 90 and above is Very easy, 60 to 70 is Standard, below 30 is Very difficult.",
         "Read the extra scores: Gunning Fog, SMOG, Coleman-Liau, ARI and Dale-Chall, each with its own grade.",
         "Look at the highlighted text below the score: long sentences are marked, and passive phrases are underlined."
       ],
@@ -7043,8 +7037,7 @@
         "Press Start Listening and allow the microphone when your browser asks.",
         "Speak clearly into the microphone and watch the words appear in the transcript box.",
         "Press Stop when you finish speaking.",
-        "Press Copy Transcript to copy the text for use anywhere.",
-        "Press Download Transcript to save the words as a text file with a time on each line."
+        "Press Copy Transcript to copy the text for use anywhere, or press Download Transcript to save the words as a text file with a time on each line."
       ],
       "content": {
         "use": "Speech to Text turns your spoken words into written text, so you can write without typing. A student dictates notes while walking. A writer speaks a first draft and edits it later. A shop owner dictates a product note while packing an order. A person with a sore wrist writes messages by voice. You choose your language, press Start Listening, allow the microphone, and speak clearly. The words appear in the transcript box as you speak, and you can copy the text or download it as a file with a time on each line when you stop. The transcript is built in your browser from your browser's speech service, and the text stays with you.",

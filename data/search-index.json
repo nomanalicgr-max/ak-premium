@@ -161,7 +161,7 @@
   {
    "slug": "compress-pdf",
    "title": "Compress PDF",
-   "short": "Reduce PDF size — lossless, balanced or small.",
+   "short": "Reduce PDF size. Lossless, balanced or small.",
    "category": "pdf",
    "keywords": [
     "reduce pdf size",
