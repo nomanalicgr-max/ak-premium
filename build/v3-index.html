@@ -652,13 +652,22 @@
 
         <div class="workspace-tool" id="tool-base64">
           <h2>Base64</h2>
+          <label>Variant
+            <select id="base64Variant"><option value="standard" selected>Standard Base64</option><option value="url">Base64URL (web-safe, no padding)</option></select>
+          </label>
           <textarea id="base64Input" rows="5" placeholder="Type text to encode, or Base64 to decode…"></textarea>
           <div class="field-row">
             <button id="base64EncodeBtn" type="button" class="btn-primary">Encode</button>
             <button id="base64DecodeBtn" type="button" class="btn-secondary">Decode</button>
           </div>
+          <label>Or encode a file (up to 10 MB) <input id="base64File" type="file"></label>
+          <button id="base64FileBtn" type="button" class="btn-secondary">Encode File</button>
           <pre id="base64Output" class="terminal">Result will appear here.</pre>
-          <button id="base64CopyBtn" type="button" class="btn-secondary">Copy Result</button>
+          <div class="field-row">
+            <button id="base64CopyBtn" type="button" class="btn-secondary">Copy Result</button>
+            <button id="base64DownloadBtn" type="button" class="btn-secondary">Download Decoded File</button>
+          </div>
+          <label>Filename for the decoded file <input id="base64FileName" type="text" value="decoded.bin" placeholder="decoded.bin"></label>
           <p class="status" id="base64Status"></p>
         </div>
 
@@ -761,6 +770,14 @@
             <button type="button" class="btn-secondary" data-case-mode="title">Title Case</button>
             <button type="button" class="btn-secondary" data-case-mode="sentence">Sentence case</button>
           </div>
+          <div class="field-row">
+            <button type="button" class="btn-secondary" data-case-mode="camel">camelCase</button>
+            <button type="button" class="btn-secondary" data-case-mode="pascal">PascalCase</button>
+            <button type="button" class="btn-secondary" data-case-mode="snake">snake_case</button>
+            <button type="button" class="btn-secondary" data-case-mode="kebab">kebab-case</button>
+            <button type="button" class="btn-secondary" data-case-mode="constant">CONSTANT_CASE</button>
+            <button type="button" class="btn-secondary" data-case-mode="dot">dot.case</button>
+          </div>
           <pre id="caseOutput" class="terminal">Converted text will appear here.</pre>
           <button id="caseCopyBtn" type="button" class="btn-secondary">Copy Result</button>
           <p class="status" id="caseStatus"></p>
@@ -769,11 +786,25 @@
         <div class="workspace-tool" id="tool-uuid">
           <h2>UUID Generator</h2>
           <div class="field-row">
-            <button id="uuidBtn" type="button" class="btn-primary">Generate UUID</button>
-            <button id="uuidBtn5" type="button" class="btn-secondary">Generate 5</button>
+            <label>ID type
+              <select id="uuidKind"><option value="v4" selected>UUID v4 (random)</option><option value="v7">UUID v7 (time-ordered)</option><option value="v1">UUID v1 (time-based)</option><option value="v5">UUID v5 (name-based, SHA-1)</option><option value="ulid">ULID</option><option value="nanoid">Nano ID</option></select>
+            </label>
+            <label>How many (1 to 100) <input id="uuidCount" type="number" min="1" max="100" value="1"></label>
+          </div>
+          <div class="field-row" id="uuidV5Row" style="display:none">
+            <label>Namespace
+              <select id="uuidNamespace"><option value="dns" selected>DNS</option><option value="url">URL</option><option value="oid">OID</option><option value="x500">X.500</option></select>
+            </label>
+            <label>Name <input id="uuidName" type="text" placeholder="e.g. example.com"></label>
+          </div>
+          <div class="field-row">
+            <button id="uuidBtn" type="button" class="btn-primary">Generate</button>
           </div>
           <pre id="uuidOutput" class="terminal">Your UUID will appear here.</pre>
-          <button id="uuidCopyBtn" type="button" class="btn-secondary">Copy Result</button>
+          <div class="field-row">
+            <button id="uuidCopyBtn" type="button" class="btn-secondary">Copy Result</button>
+            <button id="uuidDownloadBtn" type="button" class="btn-secondary">Download .txt</button>
+          </div>
           <p class="status" id="uuidStatus"></p>
         </div>
 
@@ -1117,6 +1148,16 @@
           <input id="csvJsonFile" type="file" accept=".csv,text/csv">
           <label>Or paste CSV text (first row is the header)</label>
           <textarea id="csvJsonText" rows="4" placeholder="name,age&#10;Ali,25"></textarea>
+          <div class="field-row">
+            <label>Delimiter
+              <select id="csvJsonDelim"><option value="auto" selected>Auto-detect</option><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="&#9;">Tab</option><option value="|">Pipe (|)</option></select>
+            </label>
+            <label>Header style
+              <select id="csvJsonHeader"><option value="none" selected>Keep headers as-is</option><option value="trim">Trim spaces</option><option value="snake">snake_case</option><option value="dedupe">Make duplicates unique</option></select>
+            </label>
+          </div>
+          <label><input id="csvJsonTypes" type="checkbox" checked> Guess value types (numbers, true/false, null)</label>
+          <label><input id="csvJsonNested" type="checkbox" checked> Build nested objects from dotted headers (user.name)</label>
           <button id="csvJsonBtn" type="button" class="btn-primary">Convert CSV to JSON</button>
           <pre id="csvJsonOutput" class="terminal">JSON output will appear here.</pre>
           <div class="field-row">
@@ -1132,8 +1173,22 @@
           <textarea id="diffOriginal" rows="5" placeholder="Original text…"></textarea>
           <label>Changed text</label>
           <textarea id="diffChanged" rows="5" placeholder="Changed text…"></textarea>
+          <div class="field-row">
+            <label>Compare by
+              <select id="diffGranularity"><option value="lines" selected>Lines</option><option value="words">Words</option><option value="chars">Characters</option></select>
+            </label>
+            <label>View
+              <select id="diffView"><option value="unified" selected>Unified (one list)</option><option value="side">Side by side</option></select>
+            </label>
+          </div>
+          <label><input id="diffIgnoreWs" type="checkbox"> Ignore whitespace differences</label>
+          <label><input id="diffIgnoreCase" type="checkbox"> Ignore case differences</label>
           <button id="diffBtn" type="button" class="btn-primary">Compare Texts</button>
-          <pre id="diffOutput" class="terminal">Differences will appear here.</pre>
+          <div id="diffOutput" class="terminal">Differences will appear here.</div>
+          <div class="field-row">
+            <button id="diffTxtBtn" type="button" class="btn-secondary">Download Diff .txt</button>
+            <button id="diffHtmlBtn" type="button" class="btn-secondary">Download Diff .html</button>
+          </div>
           <p class="status" id="diffStatus"></p>
         </div>
 
@@ -1599,6 +1654,16 @@
         <div class="workspace-tool" id="tool-jsonyaml">
           <h2>JSON to YAML</h2>
           <textarea id="jyInput" rows="8" placeholder="Paste your JSON here…"></textarea>
+          <div class="field-row">
+            <label>Indent
+              <select id="jyIndent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option></select>
+            </label>
+            <label>Quote style
+              <select id="jyQuotes"><option value="auto" selected>Automatic</option><option value="single">Single quotes</option><option value="double">Double quotes</option></select>
+            </label>
+          </div>
+          <label><input id="jySortKeys" type="checkbox"> Sort keys A to Z</label>
+          <label><input id="jyMultiDoc" type="checkbox"> One document per list item (--- separators)</label>
           <button id="jyBtn" type="button" class="btn-primary">Convert to YAML</button>
           <pre id="jyOutput" class="terminal">Your YAML will appear here.</pre>
           <button id="jyCopyBtn" type="button" class="btn-secondary">Copy Result</button>
@@ -1610,6 +1675,10 @@
           <button id="yjBtn" type="button" class="btn-primary">Convert to JSON</button>
           <pre id="yjOutput" class="terminal">Your JSON will appear here.</pre>
           <button id="yjCopyBtn" type="button" class="btn-secondary">Copy Result</button>
+          <label>JSON Schema to check the result against (optional)</label>
+          <textarea id="yjSchema" rows="4" placeholder='{"type": "object", "required": ["name"]}'></textarea>
+          <button id="yjValidateBtn" type="button" class="btn-secondary">Check Against Schema</button>
+          <pre id="yjValidateOut" class="terminal">Validation will appear here.</pre>
           <p class="status" id="yjStatus"></p>
         </div>
         <div class="workspace-tool" id="tool-jsonxml">
