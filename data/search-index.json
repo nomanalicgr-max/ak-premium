@@ -1746,7 +1746,7 @@
   {
    "slug": "json-to-xml",
    "title": "JSON to XML",
-   "short": "Convert JSON data into XML format.",
+   "short": "Convert JSON data into XML with attributes and options.",
    "category": "developer",
    "keywords": [
     "json to xml",
@@ -1762,7 +1762,7 @@
   {
    "slug": "xml-to-json",
    "title": "XML to JSON",
-   "short": "Convert XML data into JSON format.",
+   "short": "Convert XML data into JSON with format options.",
    "category": "developer",
    "keywords": [
     "xml to json",
@@ -1778,7 +1778,7 @@
   {
    "slug": "json-to-csv",
    "title": "JSON to CSV",
-   "short": "Convert a JSON list into a CSV table.",
+   "short": "Convert a JSON list into a CSV table with column options.",
    "category": "developer",
    "keywords": [
     "json to csv",
@@ -1794,13 +1794,16 @@
   {
    "slug": "jwt-decoder",
    "title": "JWT Decoder",
-   "short": "Decode a JWT and verify its HMAC signature.",
+   "short": "Decode a JWT and verify HS, RS and ES signatures.",
    "category": "developer",
    "keywords": [
     "jwt decoder",
     "decode jwt",
     "jwt token decoder",
-    "read jwt token"
+    "read jwt token",
+    "jwt verify",
+    "rs256 verify",
+    "es256 verify"
    ],
    "icon": "i-key",
    "iconClass": "",
@@ -1810,13 +1813,17 @@
   {
    "slug": "hash-generator",
    "title": "Hash Generator",
-   "short": "Make MD5 and SHA hashes of text or a file.",
+   "short": "Make MD5, SHA, BLAKE and HMAC hashes of text or files.",
    "category": "developer",
    "keywords": [
     "hash generator",
     "md5 generator",
     "sha256 generator",
-    "online hash"
+    "online hash",
+    "blake3 generator",
+    "hmac generator",
+    "keccak-256",
+    "file hash checker"
    ],
    "icon": "i-hash",
    "iconClass": "",
@@ -1826,13 +1833,16 @@
   {
    "slug": "url-encode-decode",
    "title": "URL Encode Decode",
-   "short": "Encode and decode URLs and text safely.",
+   "short": "Encode and decode URLs, build query strings, check Punycode.",
    "category": "developer",
    "keywords": [
     "url encode decode",
     "url encoder",
     "url decoder",
-    "percent encoding"
+    "percent encoding",
+    "query string builder",
+    "punycode converter",
+    "form encoding"
    ],
    "icon": "i-link-2",
    "iconClass": "",
