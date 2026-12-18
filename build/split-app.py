@@ -299,6 +299,42 @@ TOOL_NAMES = {
     'dumpYamlDocuments': 'json-to-yaml',
     'yamlParseError': 'yaml-to-json',
     'parseYamlDocuments': 'yaml-to-json',
+    # v40: Developer 2 pure helpers -> their tool bundles. (All are
+    # function declarations, so each is an anchor and the entry routes its
+    # chunk. The binding chunks for the column picker, hash compare and
+    # query builder touch only their own tool's static ids, so they route
+    # by id; the row/column controls they create are dynamic and carry no
+    # ids. Old core functions jsonToXmlText, xmlToJsonText, jsonToCsvText,
+    # decodeJwt, verifyJwtHmac, hashData and urlEncodeText stay in core.)
+    'xmlCdataSection': 'json-to-xml',
+    'xmlElementFromJson': 'json-to-xml',
+    'jsonToXmlAdvanced': 'json-to-xml',
+    'xmlNodeToJsonAdvanced': 'xml-to-json',
+    'xmlToJsonAdvanced': 'xml-to-json',
+    'jcExpandRow': 'json-to-csv',
+    'jcAssembleTable': 'json-to-csv',
+    'jcBuildTable': 'json-to-csv',
+    'jcCsvCell': 'json-to-csv',
+    'jcTableToCsv': 'json-to-csv',
+    'jsonToCsvAdvanced': 'json-to-csv',
+    'jcPickerColumns': 'json-to-csv',
+    'jwtAlgInfo': 'jwt-decoder',
+    'jwtWarnings': 'jwt-decoder',
+    'jwtBase64UrlBytes': 'jwt-decoder',
+    'jwtImportPublicKey': 'jwt-decoder',
+    'verifyJwtPublicKey': 'jwt-decoder',
+    'hashWasmCreate': 'hash-generator',
+    'hmacHex': 'hash-generator',
+    'hashCompare': 'hash-generator',
+    'hashFileChunked': 'hash-generator',
+    'hashShowCompare': 'hash-generator',
+    'formEncodeText': 'url-encode-decode',
+    'formDecodeText': 'url-encode-decode',
+    'parseQueryString': 'url-encode-decode',
+    'buildQueryString': 'url-encode-decode',
+    'punycodeInfo': 'url-encode-decode',
+    'urlQsAddRow': 'url-encode-decode',
+    'urlQsReadRows': 'url-encode-decode',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but

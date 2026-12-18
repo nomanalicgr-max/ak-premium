@@ -7301,7 +7301,7 @@
         "en": "JSON to XML"
       },
       "short": {
-        "en": "Convert JSON data into XML format."
+        "en": "Convert JSON data into XML with attributes and options."
       },
       "category": "developer",
       "group": "",
@@ -7321,34 +7321,34 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Convert JSON into XML in your browser, free with no sign-up.",
+      "meta_description": "Convert JSON into XML with attributes, CDATA, namespaces and pretty indent.",
       "steps": [
         "Paste your JSON in the box.",
-        "Press Convert to XML.",
-        "Read the XML below the button, inside a root tag.",
+        "Set the root tag name and indent, and add a namespace or declaration if you need one.",
+        "Press Convert to XML and read the result below.",
         "Press Copy Result to copy the XML."
       ],
       "content": {
-        "use": "JSON to XML changes data from JSON form into XML form, so you can use it where XML is needed. A developer sends JSON data to an old system that only reads XML. A student turns a JSON sample into XML for a class task. A tester prepares XML data from a JSON file. You paste the JSON, press Convert to XML, and the tool shows the same data with tags, inside one root tag. Lists become repeated tags, and the data never leaves your browser.",
-        "tip": "Give lists a clear name in the JSON, because each item becomes a tag with that name. A list called 'items' becomes repeated 'item' tags, which is easy to read.",
-        "limit": "Keys must be valid tag names, so keys with spaces or strange signs are changed to safe names. Numbers and true or false values are shown as text, and the root tag is always called 'root'. Very large files may be slow.",
-        "example": "Pasting {\"name\": \"Ali\"} gives the XML <root><name>Ali</name></root>.",
+        "use": "JSON to XML changes data from JSON form into XML form, so you can use it where XML is needed. A developer sends JSON data to an old system that only reads XML. A tester prepares XML test data from a JSON file. Keys that start with @ become attributes, a #cdata key becomes a CDATA section, and a #text key becomes plain text inside the tag. You can set the root tag name, the indent, a namespace and an XML declaration line. The data never leaves your browser.",
+        "tip": "Use @ keys for values that belong in attributes, for example {\"user\": {\"@id\": \"7\", \"name\": \"Ali\"}} gives a user tag with an id attribute. Use #cdata for text that holds signs like < and &.",
+        "limit": "Keys must be valid tag names, so keys with spaces or strange signs are changed to safe names. Numbers and true or false values are shown as text, because XML has no number type. The encoding choice only changes the declaration line; the copied text is still UTF-8. The tool does not check the result against an XSD schema.",
+        "example": "Pasting {\"user\": {\"@id\": \"7\", \"name\": \"Ali\"}} gives <root><user id=\"7\"><name>Ali</name></user></root> with indent lines.",
         "faq": [
           [
-            "Does my JSON stay private?",
-            "Yes. The conversion runs in your browser, and the JSON is not sent to a server. Your data stays on your device."
+            "How do I make attributes from JSON?",
+            "Start a key with the @ sign. A key called @id inside an object becomes an id attribute on that tag, and the value must be a simple value like text or a number."
           ],
           [
-            "What is the root tag?",
-            "Every XML file needs one top tag, so the tool wraps all the data in a tag called 'root'. If you need a different top name, change the word 'root' in the copied XML."
+            "What does the #cdata key do?",
+            "A #cdata key puts its value inside a CDATA section, so signs like < and & stay as they are. Use it for code samples, HTML pieces or long text with special signs."
           ],
           [
-            "How are lists shown?",
-            "Each item in a list becomes its own tag. A list of two names becomes two 'item' tags inside the list tag, in the same order as the JSON."
+            "Can I change the root tag name?",
+            "Yes. Type the name you want in the Root tag name box before you convert. If the name has spaces or strange signs, the tool changes it to a safe tag name."
           ],
           [
-            "What happens to numbers?",
-            "Numbers are shown as text inside tags, because XML has no number type. When you read the XML back, turn the text into numbers again."
+            "Does the tool check against a schema?",
+            "No. The tool makes well-formed XML with matching tags, but it does not validate the result against an XSD schema. Check schema rules in the system that will read the file."
           ]
         ]
       },
@@ -7366,7 +7366,7 @@
         "en": "XML to JSON"
       },
       "short": {
-        "en": "Convert XML data into JSON format."
+        "en": "Convert XML data into JSON with format options."
       },
       "category": "developer",
       "group": "",
@@ -7386,34 +7386,34 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Convert XML into JSON in your browser, free with no sign-up.",
+      "meta_description": "Convert XML into JSON with attribute prefix, text key, list and namespace options.",
       "steps": [
         "Paste your XML in the box.",
-        "Press Convert to JSON.",
-        "Read the JSON below the button, shown with two-space indents.",
+        "Set the attribute prefix and text key, and tick list, comment or namespace options if you need them.",
+        "Press Convert to JSON and read the result below.",
         "Press Copy Result to copy the JSON."
       ],
       "content": {
-        "use": "XML to JSON changes data from XML form into JSON form, so you can use it where JSON is needed. A developer reads an XML reply from an old system and turns it into JSON for an app. A student turns an XML sample into JSON for a class task. A tester prepares JSON data from an XML file. You paste the XML, press Convert to JSON, and the tool shows the same data with braces and commas. Tags become keys, repeated tags become lists, and the data never leaves your browser.",
-        "tip": "Check that every opening tag has a matching closing tag, because one missing tag stops the tool. A single top tag must wrap all the data, which is how XML works.",
-        "limit": "The tool reads the tags and text of the XML, but it does not keep comments or processing notes. Tag details such as attributes are shown with an @ sign before the name. Very large files may be slow.",
-        "example": "Pasting <root><name>Ali</name></root> gives JSON with \"root\" holding \"name\": \"Ali\".",
+        "use": "XML to JSON changes data from XML form into JSON form, so programs that read JSON can use it. A developer reads an old XML feed in a new app. A student turns an XML sample into JSON for a class task. Attributes become keys with an @ prefix, and plain text becomes a #text key, and you can change both names. You can force child tags into lists, keep comments and processing instructions, or remove namespace prefixes. The data never leaves your browser.",
+        "tip": "Tick Always use lists for child tags when your code expects a list every time. Without it, a tag that appears once becomes a single value and only repeated tags become lists.",
+        "limit": "All values stay as text, because XML has no number or true and false types, so turn them back into numbers in your code. Repeated tags are grouped under one key, so the exact mix order of different tags cannot be kept in JSON. Mixed text and tags keep the text in the text key.",
+        "example": "Pasting <user id=\"7\"><name>Ali</name></user> gives {\"user\": {\"@id\": \"7\", \"name\": \"Ali\"}}.",
         "faq": [
           [
-            "Is my XML kept private?",
-            "Yes. The conversion runs in your browser, and the XML is not sent to a server. Your data stays on your device."
+            "How are attributes shown in the JSON?",
+            "Each attribute becomes a key with the prefix from the Attribute prefix box, which is @ by default. Clear the box if you want plain names, but a plain name can clash with a child tag of the same name."
           ],
           [
-            "Why does the tool reject my XML?",
-            "The most common cause is a tag that is not closed, or more than one top tag. XML needs one top tag and every tag closed in order, so check the tags and try again."
+            "What is the text key for?",
+            "When a tag holds both text and child tags, the text needs its own key. The tool calls it #text by default, and you can rename it in the Text key box to match your code."
           ],
           [
-            "How are repeated tags shown?",
-            "Repeated tags with the same name become a list in the JSON. Two 'item' tags become one list with two values, in the same order as the XML."
+            "Can I keep XML comments?",
+            "Yes. Tick Keep comments and processing instructions before you convert. Comments appear under a #comment key and processing instructions under a key that starts with a question mark."
           ],
           [
-            "What happens to tag attributes?",
-            "An attribute is shown as a key with an @ sign before its name, next to the text of the tag. The text itself is shown under the key '#text' when a tag has both."
+            "What does removing namespaces do?",
+            "It drops prefixes like soap: from tag and attribute names and removes xmlns declarations. Use it when the prefixes only add noise, but keep them when two namespaces use the same tag name."
           ]
         ]
       },
@@ -7431,7 +7431,7 @@
         "en": "JSON to CSV"
       },
       "short": {
-        "en": "Convert a JSON list into a CSV table."
+        "en": "Convert a JSON list into a CSV table with column options."
       },
       "category": "developer",
       "group": "",
@@ -7451,34 +7451,34 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Convert a JSON list into a CSV table in your browser, free with no sign-up.",
+      "meta_description": "Convert a JSON list into CSV with delimiter choice, list expansion, column picker and Excel BOM.",
       "steps": [
         "Paste your JSON list in the box.",
-        "Press Convert to CSV.",
-        "Read the table below the button, with one row per item.",
-        "Press Copy Result to copy the CSV, or Download CSV to save it."
+        "Choose the delimiter, and tick list expansion or the Excel BOM mark if you need them.",
+        "Press Load Columns to pick, rename or reorder columns, if you want.",
+        "Press Convert to CSV, then Copy Result or Download CSV."
       ],
       "content": {
-        "use": "JSON to CSV changes a JSON list into a table, so you can open it in a spreadsheet. A developer turns app data into a CSV file for a report. A shop owner turns an order list into a table for Excel. A student turns a JSON sample into a table for class. You paste the JSON list, press Convert to CSV, and the tool shows the first row as column names and one row per item. Nested data is flattened with dots between the names, and the data never leaves your browser.",
-        "tip": "Make sure every item in the list has the same fields, because a missing field leaves an empty cell in that row. If a value holds a comma, the tool wraps it in quotes so the table stays correct.",
-        "limit": "The tool needs a JSON list of items, so a single object on its own will not work. Nested objects are flattened with dots, and lists inside an item are kept as JSON text. Very large lists may be slow.",
-        "example": "Pasting [{\"name\": \"Ali\", \"age\": 30}, {\"name\": \"Sara\", \"age\": 25}] gives a table with 'name,age' on the first row, then 'Ali,30' and 'Sara,25'.",
+        "use": "JSON to CSV turns a JSON list of objects into a CSV table that opens in Excel and Google Sheets. A developer exports API data for a report. A shop owner turns product data into a price list. Nested objects become dotted column names like user.name. Nested lists can stay as JSON text in one cell, or expand into one row per item. You can pick the delimiter, choose and rename columns, reorder them, and add the Excel BOM mark. The data never leaves your browser.",
+        "tip": "Tick the Excel BOM mark when your data holds Urdu or other non-English text. Without it, Excel often shows that text as broken signs; with it, Excel reads the file as UTF-8.",
+        "limit": "The JSON must be a list of objects with named fields. Expanding lists makes one row per item, and several lists in one object multiply rows together, so very large results are refused with a message. Dates and numbers are written as they appear in the JSON.",
+        "example": "Pasting [{\"name\": \"Ali\", \"city\": \"Lahore\"}, {\"name\": \"Sara\", \"city\": \"Karachi\"}] gives a name,city header and two rows.",
         "faq": [
           [
-            "Does the tool send my JSON anywhere?",
-            "No. The conversion runs in your browser, and the JSON is not sent to a server. Your data stays on your device."
+            "How are nested objects handled?",
+            "A nested object becomes dotted column names. An address object with a city field becomes a column called address.city, so no data is lost and the table stays flat."
           ],
           [
-            "Why does the tool ask for a list?",
-            "A CSV table needs rows, and each item in the JSON list becomes one row. A single object has no rows, so wrap it in square brackets to make a list of one item."
+            "What does expanding nested lists do?",
+            "Each item in a nested list gets its own row, with the other fields repeated. An order with three items becomes three rows. Without expansion, the list stays as JSON text in one cell."
           ],
           [
-            "How are nested values shown?",
-            "A value inside another object is flattened with a dot, so an address with a city becomes a column called 'address.city'. A list inside an item is kept as JSON text in one cell."
+            "Can I choose which columns appear?",
+            "Yes. Press Load Columns after pasting your JSON, then untick columns you do not want, edit header names, and use Up and Down to change the order before you convert."
           ],
           [
-            "Can I open the result in Excel?",
-            "Yes. Copy the table or download it as a .csv file, then open it in Excel or Google Sheets. Values with commas are wrapped in quotes, so the columns stay in place."
+            "Which delimiter should I pick?",
+            "Comma is the normal CSV choice. Pick semicolon when your Excel uses commas for decimal numbers, tab for pasting into spreadsheets, and pipe when the data itself holds many commas."
           ]
         ]
       },
@@ -7496,7 +7496,7 @@
         "en": "JWT Decoder"
       },
       "short": {
-        "en": "Decode a JWT and verify its HMAC signature."
+        "en": "Decode a JWT and verify HS, RS and ES signatures."
       },
       "category": "developer",
       "group": "",
@@ -7505,7 +7505,10 @@
         "jwt decoder",
         "decode jwt",
         "jwt token decoder",
-        "read jwt token"
+        "read jwt token",
+        "jwt verify",
+        "rs256 verify",
+        "es256 verify"
       ],
       "libs": [],
       "engine": "tool-jwt",
@@ -7516,34 +7519,34 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Decode a JWT token to read its header and payload, and verify HS256, HS384 and HS512 signatures with a pasted secret.",
+      "meta_description": "Decode a JWT and verify HS256, RS256 and ES256 signatures with a pasted secret or public key.",
       "steps": [
-        "Paste your JWT token in the box.",
-        "Press Decode Token.",
-        "Read the header and payload below the button, shown as formatted JSON, with the expiry time explained in plain words.",
-        "To check the signature, paste the secret in the secret box and press Verify Signature. The result says VERIFIED, INVALID, or cannot verify."
+        "Paste your JWT token in the top box and press Decode Token.",
+        "Read the header, payload and any warnings below.",
+        "Paste the secret for HS tokens, or the public key for RS and ES tokens.",
+        "Press Verify Signature to check the token."
       ],
       "content": {
-        "use": "JWT Decoder reads a JSON Web Token and shows the header and payload inside it, so you can check what a token holds, and it can also verify the signature for HMAC tokens. A developer checks the user id and roles in a login token, then pastes the secret to confirm the token is real and not edited. A student learns how a JWT is built. Verification uses the WebCrypto API in your browser, and your secret never leaves your device.",
-        "tip": "Verification only works for HMAC tokens (HS256, HS384, HS512) when you paste the exact secret that signed the token. The sample token from jwt.io verifies with the secret 'your-256-bit-secret'. If the token uses RS256 or ES256, the tool says it cannot verify, because those need a public key, not a secret.",
-        "limit": "The tool only verifies HMAC signatures with a secret you paste. RS256 and ES256 tokens cannot be verified here, because they need a public key. A token with alg 'none' has no signature at all, so it is never shown as verified and always carries a warning. Your secret is used only in your browser and is never sent anywhere.",
-        "example": "Decoding the sample token from jwt.io shows the header {\"alg\": \"HS256\", \"typ\": \"JWT\"} and the payload with the name John Doe. Pasting the secret 'your-256-bit-secret' and pressing Verify Signature shows VERIFIED. Pasting a wrong secret shows INVALID.",
+        "use": "JWT Decoder reads the header and payload of a JSON Web Token, so you can see what is inside it. A developer checks why a login token was rejected. A tester reads the expiry time and user claims. The tool warns about weak points it can see, like alg none, a missing expiry, or a token that lives for more than a year. It checks HS signatures with a pasted secret and RS and ES signatures with a pasted public key. The token and key never leave your browser.",
+        "tip": "For RS and ES tokens, paste the public key as PEM text that starts with BEGIN PUBLIC KEY, or as a JWK. A verified result only proves the matching private key signed the token.",
+        "limit": "Decoding is not verifying: anyone can read a JWT payload, so never put secrets inside a token. The tool checks HS256, HS384, HS512, RS256, RS384, RS512, ES256 and ES384 only. It cannot tell you whether a public key really belongs to the issuer you expect.",
+        "example": "A token with alg RS256 and a payload with sub and exp claims decodes to readable JSON, and the public key check shows VERIFIED when the signature matches.",
         "faq": [
           [
-            "How do I verify a token's signature?",
-            "Paste the token, press Decode Token, then paste the secret that signed the token in the secret box and press Verify Signature. The tool shows VERIFIED if the signature matches, or INVALID if it does not."
+            "Is it safe to paste my token here?",
+            "Yes. Decoding and checking run in your browser, and the token, secret and key are not sent to a server. Still, treat live tokens like passwords and do not share them with people."
           ],
           [
-            "Why does my token say cannot verify?",
-            "The tool can only verify HMAC tokens (HS256, HS384, HS512) with a pasted secret. RS256 and ES256 tokens need a public key, so the tool says it cannot verify them instead of guessing."
+            "What is the difference between HS and RS?",
+            "HS tokens use one shared secret to sign and check. RS and ES tokens use a private key to sign and a public key to check, so the checking key can be shared safely."
           ],
           [
-            "What does alg none mean?",
-            "Alg 'none' means the token has no signature at all, so anyone could have written it. The tool shows a clear warning and never marks such a token as verified."
+            "Why does the tool warn about my token?",
+            "It flags weak points it can see, like alg none, no expiry claim, a very long token life, a short HMAC secret, or a kid value with attack-style characters. Fix them in the system that makes the tokens."
           ],
           [
-            "Is my secret sent anywhere?",
-            "No. Your secret is used only in your browser by the WebCrypto API to check the signature, and it is never sent to any server. Closing the page clears it."
+            "Does VERIFIED mean I can trust the token?",
+            "It means the signature matches the secret or public key you pasted. You still need to know the key is the right one and check claims like expiry, issuer and audience in your own system."
           ]
         ]
       },
@@ -7561,7 +7564,7 @@
         "en": "Hash Generator"
       },
       "short": {
-        "en": "Make MD5 and SHA hashes of text or a file."
+        "en": "Make MD5, SHA, BLAKE and HMAC hashes of text or files."
       },
       "category": "developer",
       "group": "",
@@ -7570,10 +7573,15 @@
         "hash generator",
         "md5 generator",
         "sha256 generator",
-        "online hash"
+        "online hash",
+        "blake3 generator",
+        "hmac generator",
+        "keccak-256",
+        "file hash checker"
       ],
       "libs": [
-        "md5"
+        "md5",
+        "hashwasm"
       ],
       "engine": "tool-hash",
       "maxFileMB": 10,
@@ -7583,34 +7591,34 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or a file, free in your browser.",
+      "meta_description": "Generate MD5, SHA-256, BLAKE2b, BLAKE3, Keccak-256 and HMAC hashes of text or files.",
       "steps": [
-        "Type or paste your text in the box, or choose a file with the file button.",
-        "Choose MD5, SHA-1, SHA-256, SHA-384 or SHA-512 in the 'Algorithm' list.",
-        "Press Generate Hash.",
-        "Press Copy Hash to copy the result."
+        "Type or paste your text, or choose up to 20 files.",
+        "Choose the algorithm, and type the key if you picked an HMAC choice.",
+        "Press Generate Hash and watch the progress bar for files.",
+        "Paste an expected hash to compare, or press Copy Hash."
       ],
       "content": {
-        "use": "Hash Generator makes a fingerprint of text or a file, so you can check that it has not changed. A developer checks that a downloaded file matches the hash on the download page. A student makes a SHA-256 hash of a password for a class task. A tester checks that a file sent by email arrived whole. You type text or choose a file, pick MD5, SHA-1, SHA-256, SHA-384 or SHA-512, and press Generate Hash. The hash is made in your browser, and the text or file never leaves your device.",
-        "tip": "Use SHA-256 when you check a download, because MD5 and SHA-1 are old and can be faked. Compare the whole hash, not just the first few signs, because two different files can share the start.",
-        "limit": "SHA hashes need a secure page, and they run in the browser with the built-in crypto tools. MD5 and SHA-1 are shown for old checks only and should not be used for new security. A hash cannot be turned back into the text, so keep the original.",
-        "example": "Hashing the word 'hello' with SHA-256 gives 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824, and with MD5 it gives 5d41402abc4b2a76b9719d911017c592.",
+        "use": "Hash Generator makes a fingerprint of text or files, so you can check that they have not changed. A developer checks that a downloaded file matches the hash on the download page. A tester hashes several build files at once and compares each one. You can pick MD5, SHA-1, SHA-256, SHA-384, SHA-512, BLAKE2b, BLAKE3 or Keccak-256, or make an HMAC with your own key. Files are read in pieces with a progress bar. The text and files never leave your device.",
+        "tip": "Paste the hash from the download page into the Expected hash box. The tool compares it for you and says MATCH or NO MATCH, so you do not have to read two long hashes by eye.",
+        "limit": "Each file can be up to 10 MB, and you can hash up to 20 files at once. MD5 and SHA-1 are old and can be faked, so use them only for old checks. A hash cannot be turned back into the text or file, so keep the original.",
+        "example": "Hashing the word hello with SHA-256 gives 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824, and with BLAKE3 it gives ea8f163db38682925e4491c5e58d4bb3506ef8c14eb78a86e908c5624a67200f.",
         "faq": [
           [
             "Is my text or file kept private?",
-            "Yes. The hash is made in your browser, and the text or file is not sent to a server. The MD5 library loads from a public CDN, but your data stays on your device."
+            "Yes. Hashing runs in your browser, and the text and files are not sent to a server. The MD5 and BLAKE libraries load from a public CDN, but your data stays on your device."
           ],
           [
             "Which hash should I use?",
-            "Use SHA-256 for most checks, because it is fast and safe. MD5 and SHA-1 are old and can be faked, so use them only when an old system asks for them."
+            "Use SHA-256 for most checks, because it is fast and safe. BLAKE3 is a modern fast choice, and Keccak-256 matches Ethereum tools. MD5 and SHA-1 are old and can be faked."
           ],
           [
-            "Can I get the text back from a hash?",
-            "No. A hash is one way, so the text cannot be rebuilt from it. If you lose the text, the hash alone will not bring it back."
+            "What is HMAC and when do I need it?",
+            "HMAC mixes a secret key into the hash, so only someone with the key can make the same result. APIs use it to sign requests. Pick an HMAC choice and type the key."
           ],
           [
-            "Why does the same text give the same hash?",
-            "A hash is made only from the input, so the same text always gives the same hash. One changed letter gives a very different hash, which is how a hash shows a change."
+            "Can I hash more than one file?",
+            "Yes. Choose up to 20 files and the tool hashes each one and lists the hash with the file name. Paste an expected hash and it tells you which file matches."
           ]
         ]
       },
@@ -7628,7 +7636,7 @@
         "en": "URL Encode Decode"
       },
       "short": {
-        "en": "Encode and decode URLs and text safely."
+        "en": "Encode and decode URLs, build query strings, check Punycode."
       },
       "category": "developer",
       "group": "",
@@ -7637,7 +7645,10 @@
         "url encode decode",
         "url encoder",
         "url decoder",
-        "percent encoding"
+        "percent encoding",
+        "query string builder",
+        "punycode converter",
+        "form encoding"
       ],
       "libs": [],
       "engine": "tool-urlenc",
@@ -7648,34 +7659,34 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Encode and decode URLs and text with percent encoding in your browser, free with no sign-up.",
+      "meta_description": "Encode and decode URLs, build and parse query strings, and check domain Punycode.",
       "steps": [
-        "Type or paste your URL or text in the box.",
-        "Choose 'Encode a value' for a word or name, or 'Encode a full URL' to keep the address working.",
-        "Press Encode to encode it, or Decode to decode it.",
-        "Press Copy Result to copy the result."
+        "Type or paste your text or URL in the top box.",
+        "Pick the encode mode and press Encode or Decode.",
+        "Use Parse Into Rows and Build URL for query strings.",
+        "Use the Punycode check for international domain names."
       ],
       "content": {
-        "use": "URL Encode Decode changes text so it is safe to put in a web address, and changes it back again. A developer encodes a search word with a space before adding it to a link. A student encodes a file name with brackets for a shared link. A tester decodes a long address to read what it holds. You paste the text, press Encode to change spaces and signs into percent codes, or press Decode to change the codes back. The text never leaves your browser.",
-        "tip": "Encode only the part that needs it, such as a search word, and leave the rest of the address alone. If the whole address is encoded, the slashes and colons are encoded too, and the link will not work.",
-        "limit": "The tool encodes text with the standard percent rules, so a few signs such as letters, numbers, hyphens and dots are left as they are. Decoding text that was never encoded may fail, and the tool then shows a message.",
-        "example": "Encoding 'hello world' gives 'hello%20world', and decoding 'hello%20world' gives 'hello world' back.",
+        "use": "URL Encode Decode turns text into the percent form that URLs need, and turns it back again. A developer fixes a broken link with spaces and special signs. A marketer builds a tracking link with campaign names and values. Form encoding writes spaces as plus signs, the way web forms send data. The query builder edits name and value rows and builds the full address, and it can also parse a pasted URL into rows. The Punycode check shows the ASCII form of international domains. Everything runs in your browser.",
+        "tip": "Use Encode a value for one query value, Encode a full URL when the address already has slashes and question marks, and Form encoding when the result goes into a form or query string.",
+        "limit": "Encoding does not make a bad address good: a wrong domain or path stays wrong after encoding. Decoding text with a stray percent sign fails with a message, because the tool cannot guess what was meant. The Punycode check shows the ASCII form only.",
+        "example": "Encoding data analyst jobs in value mode gives data%20analyst%20jobs, and in form mode it gives data+analyst+jobs.",
         "faq": [
           [
-            "Why encode a URL?",
-            "An address cannot hold spaces or many signs, so they are changed into percent codes. A space becomes %20, and the link then works in every browser."
+            "What is form encoding?",
+            "It is the encoding web forms use when they send data, called application/x-www-form-urlencoded. Spaces become plus signs instead of %20, and a few other signs are written differently."
           ],
           [
-            "What does 'Encode a full URL' do?",
-            "It encodes spaces and odd signs but keeps the slashes, colons and question marks that make the address work. Use it when a link has a space in it. To put an address inside another address, choose 'Encode a value' instead, which encodes every sign."
+            "How does the query builder work?",
+            "Type a base address, fill the name and value rows, and press Build URL. Or paste a full URL in the top box and press Parse Into Rows to edit its pairs as rows."
           ],
           [
-            "Can I decode any address?",
-            "Yes, if it was encoded with the same rules. If the text has a lone percent sign or a bad code, the tool shows a message instead of a wrong result."
+            "What is Punycode?",
+            "Domain names with non-English letters are stored in an ASCII form that starts with xn--, called Punycode. The check shows that form, which is what DNS and certificates actually use."
           ],
           [
-            "Is my text kept private?",
-            "Yes. The encoding runs in your browser, and the text is not sent to a server. Your text stays on your device."
+            "Why did decoding fail?",
+            "A percent sign must be followed by two hex digits. If the text has a stray percent sign or a cut-off code, decoding stops with a message instead of guessing."
           ]
         ]
       },

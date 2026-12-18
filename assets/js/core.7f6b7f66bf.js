@@ -280,7 +280,9 @@ const LIB_URLS = {
      bundle, so the cdnjs-published build is pinned (version and
      licence checked in the file itself). Both files are SRI-verified. */
   "dompurify": "https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js",
-  "highlight": "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"
+  "highlight": "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js",
+  /* hash-wasm 4.13.0 (MIT): BLAKE2b/BLAKE3/Keccak-256, global hashwasm. */
+  "hashwasm": "https://cdn.jsdelivr.net/npm/hash-wasm@4.13.0/dist/index.umd.min.js"
 };
 /* SRI hashes for the pinned libraries above (Phase 4.2); same values as
    build.py. The docx URL was corrected at the same time: docx@8.5.0
@@ -319,7 +321,8 @@ const LIB_SRI = {
   "jsqr": "sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx",
   "zxcvbn": "sha384-LXuP8lknSGBOLVn4fwVOl+rWR+zOEtZx6CF9ZLaN6gKBgLByU4D79VWWjV4/gefq",
   "dompurify": "sha384-DOUwTXbuiiQxlONuue5N42674XXDfjIJ/LTPtJMZ2ZV1Ir4NRQ3OnM/yM505YQAc",
-  "highlight": "sha384-wjfDDhOPPdjtva8vWBhWeVprSpmxisEu5aYT3q1JyACqXpdKpo3PWZTMVq24MBix"
+  "highlight": "sha384-wjfDDhOPPdjtva8vWBhWeVprSpmxisEu5aYT3q1JyACqXpdKpo3PWZTMVq24MBix",
+  "hashwasm": "sha384-WhGN/+/ryxZv/uL0o2LzefmqhzOUXhmKsvy+fqvSTAXn8BFXX8ERozHe9Kk4/Ssp"
 };
 const _libLoaded = {};
 function loadLibrary(name, statusId) {
