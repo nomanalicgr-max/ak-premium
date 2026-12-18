@@ -28,7 +28,7 @@ def is_anchor(line):
 CORE_NAMES = {
     'loadPdfLibDoc', 'sizeChangeNote', 'parsePageSelection', 'extractPdfLines',
     'splitLineIntoColumns', 'extractPdfText', 'ocrPdfPages',
-    'containsAll', 'generateFormula', 'explainFormula', 'vbaAdvancedForm',
+    'containsAll', 'generateFormula', 'vbaAdvancedForm',
     'generateVba', 'regexTool', 'generateDax',
     'extractPdfTextWithPassword', 'runQpdf', 'runQpdfInfo', 'getLastQpdfError',
     'readPdfOutline', 'buildPdfOutline', 'pdfOutlineTitleText', 'pdfDestPageRef',
@@ -335,6 +335,14 @@ TOOL_NAMES = {
     'punycodeInfo': 'url-encode-decode',
     'urlQsAddRow': 'url-encode-decode',
     'urlQsReadRows': 'url-encode-decode',
+    # v41: Formula Explainer 60-function dictionary. explainFormula is a
+    # function declaration (an anchor), so this entry routes its chunk —
+    # which also carries the functionHelp table placed after it in app.js —
+    # into the formula-explainer bundle instead of core (gzip budget).
+    # It was in CORE_NAMES until v41; the only other caller is the dead
+    # combined-Excel workspace (excelGenerateBtn is on no live page),
+    # whose explainer branch is typeof-guarded in app.js.
+    'explainFormula': 'formula-explainer',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but

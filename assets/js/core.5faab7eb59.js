@@ -3146,28 +3146,6 @@ function generateFormula(input) {
   return head + "No exact keyword rule matched.\n\nTry keywords such as: sum, average, averageif, countif, sumif, vlookup, xlookup, index match, iferror, eomonth, rank, large, small, round, let, textjoin, date, left, right, mid, trim, unique, filter, or pivot.\n\nTemplate to adapt:\n=IF(condition, value_if_true, value_if_false)\n\nReplace condition, value_if_true and value_if_false with your own test and results. AK Premium does not guess your cell addresses.";
 }
 
-const functionHelp = {
-  SUM: "SUM adds all the numbers in a range.",
-  IF: "IF tests a condition and returns one value when it is true and another when it is false.",
-  VLOOKUP: "VLOOKUP searches the first column of a table and returns a value from a column to its right.",
-  XLOOKUP: "XLOOKUP searches a range for a value and returns the matching value from another range.",
-  INDEX: "INDEX returns a value from a range at a given position.",
-  MATCH: "MATCH returns the position of a value inside a range.",
-  COUNTIF: "COUNTIF counts cells in a range that meet a condition.",
-  SUMIF: "SUMIF adds cells in a range that meet a condition."
-};
-
-function explainFormula(input) {
-  const formula = input.trim();
-  if (!formula.startsWith("=")) return "AK Premium — Formula Explainer\n\nPlease paste a formula that starts with =. Example: =IF(A1>10, SUM(B1:B5), 0)";
-  const fns = Array.from(formula.matchAll(/([A-Z][A-Z0-9.]*)\s*\(/g)).map((m) => m[1]);
-  const uniqueFns = [...new Set(fns)];
-  let out = "AK Premium — Formula Explainer\nFormula: " + formula + "\n\nFunctions found: " + (uniqueFns.join(", ") || "none") + "\n\n";
-  uniqueFns.forEach((fn) => { out += fn + ": " + (functionHelp[fn] || "This function is not in the AK Premium explanation dictionary yet. Check Excel help for its exact arguments.") + "\n"; });
-  out += "\nPlain-language reading: this formula starts with = and evaluates from the innermost function outward. Replace the cell references with your own ranges before using it, and test it on a copy of your data first.";
-  return out;
-}
-
 function vbaAdvancedForm() {
   return `' AK Premium — Advanced VBA: UserForm-style entry with validation, hidden management sheet and password protection
 ' IMPORTANT: Change the placeholder password below before using this in a real workbook.
@@ -3465,7 +3443,7 @@ function runExcelEngine() {
   if (!input) { if (status) status.textContent = "Please describe your task or paste a formula first."; return; }
   let result = "";
   if (excelModule === "generator") result = generateFormula(input);
-  else if (excelModule === "explainer") result = explainFormula(input);
+  else if (excelModule === "explainer") result = typeof explainFormula === "function" ? explainFormula(input) : "Use the Formula Explainer tool page to explain a formula.";
   else if (excelModule === "vba") result = generateVba(input);
   else if (excelModule === "regex") result = regexTool(input);
   else if (excelModule === "dax") result = generateDax(input);
