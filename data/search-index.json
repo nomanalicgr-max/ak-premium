@@ -745,11 +745,14 @@
   {
    "slug": "base64",
    "title": "Base64",
-   "short": "Encode or decode Base64 text.",
+   "short": "Encode or decode Base64 text and files.",
    "category": "developer",
    "keywords": [
     "base64 encode",
-    "base64 decode"
+    "base64 decode",
+    "base64url",
+    "file to base64",
+    "data uri"
    ],
    "icon": "i-binary",
    "iconClass": "",
@@ -759,13 +762,16 @@
   {
    "slug": "case-converter",
    "title": "Case Converter",
-   "short": "Change text case, four ways.",
+   "short": "Change text case, ten ways.",
    "category": "developer",
    "keywords": [
     "uppercase",
     "lowercase",
     "title case",
-    "text case"
+    "text case",
+    "camelcase",
+    "snake case",
+    "pascalcase"
    ],
    "icon": "i-case-sensitive",
    "iconClass": "",
@@ -775,12 +781,16 @@
   {
    "slug": "uuid-generator",
    "title": "UUID Generator",
-   "short": "Secure random UUIDs, instantly.",
+   "short": "UUIDs, ULIDs and Nano IDs, instantly.",
    "category": "developer",
    "keywords": [
     "guid",
     "unique id",
-    "random id"
+    "random id",
+    "uuid v7",
+    "ulid",
+    "nano id",
+    "uuid v5"
    ],
    "icon": "i-fingerprint",
    "iconClass": "",
@@ -793,7 +803,9 @@
    "short": "CSV rows as JSON objects.",
    "category": "developer",
    "keywords": [
-    "csv to json converter"
+    "csv to json converter",
+    "csv parser",
+    "csv delimiter"
    ],
    "icon": "i-arrow-right-left",
    "iconClass": "",
@@ -803,12 +815,14 @@
   {
    "slug": "text-diff-checker",
    "title": "Text Diff Checker",
-   "short": "Compare two texts, line by line.",
+   "short": "Compare two texts, line, word or character by character.",
    "category": "developer",
    "keywords": [
     "compare text",
     "diff checker",
-    "text difference"
+    "text difference",
+    "diff tool",
+    "compare documents"
    ],
    "icon": "i-diff",
    "iconClass": "",

@@ -4210,13 +4210,8 @@ function addWrappedTextPaginatedFrom(doc, text, startY) {
   });
 }
 
-document.querySelectorAll("[data-case-mode]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const out = convertCase($("caseInput").value, btn.dataset.caseMode);
-    if ($("caseOutput")) $("caseOutput").textContent = out;
-    setStatus("caseStatus", "Done.");
-  });
-});
+/* Words for the programmer cases: split on spaces, dashes, underscores
+   and dots, then split camelCase humps (XMLHttp -> XML, Http). */
 
 let paletteLast = null;
 
@@ -4449,8 +4444,13 @@ LIVE_CALCS.forEach((c) => {
     // wait for a file either. Resume Builder's JSON load file is the same:
     // the resume is built from typed fields, so its PDF button must not
     // wait for a file either. Both handlers guard their own required
-    // fields instead.
-    if (btn.id === "createPdfBtn" || btn.id === "formsPdfBtn" || btn.id === "htmlToPdfBtn" || btn.id === "csvExcelBtn" || btn.id === "qrBtn" || btn.id === "paletteBtn" || btn.id === "invoicePdfBtn" || btn.id === "resumeBtn" || btn.id === "receiptPdfBtn" || btn.id === "quotePdfBtn") return;
+    // fields instead. Base64's file input is optional too: encoding typed
+    // text needs no file, so its Encode button must not wait for one.
+    // CSV to JSON is the same: pasted CSV text needs no file, so its
+    // Convert button must not wait for one either (the handler guards
+    // "no file and no pasted text"). Found by the v39 harness: without
+    // this the button stayed disabled and the paste flow never ran.
+    if (btn.id === "createPdfBtn" || btn.id === "formsPdfBtn" || btn.id === "htmlToPdfBtn" || btn.id === "csvExcelBtn" || btn.id === "qrBtn" || btn.id === "paletteBtn" || btn.id === "invoicePdfBtn" || btn.id === "resumeBtn" || btn.id === "receiptPdfBtn" || btn.id === "quotePdfBtn" || btn.id === "base64EncodeBtn" || btn.id === "csvJsonBtn") return;
     const update = () => { btn.disabled = !(fileInput.files && fileInput.files.length); };
     fileInput.addEventListener("change", update);
     update();

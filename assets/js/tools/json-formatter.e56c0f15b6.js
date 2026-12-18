@@ -110,3 +110,6 @@ if (jsonPathBtn) jsonPathBtn.addEventListener("click", () => {
     setStatus("jsonStatus", "Done. " + results.length + " match" + (results.length === 1 ? "" : "es") + " for " + query + ".");
   } catch (e) { setError("jsonStatus", "Invalid query or JSON: " + e.message); }
 });
+
+/* Base64URL (RFC 4648 section 5): "-" and "_" instead of "+" and "/",
+   and no "=" padding. Decoders here accept both alphabets. */

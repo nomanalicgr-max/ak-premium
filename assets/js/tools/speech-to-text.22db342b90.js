@@ -103,3 +103,7 @@ if (sttDownloadBtn) sttDownloadBtn.addEventListener("click", () => {
   downloadText(sttSegmentsToText(segments) + "\n", "ak-premium-transcript.txt", "text/plain;charset=utf-8");
   setStatus("sttStatus", "Done. Transcript downloaded (" + segments.length + " line" + (segments.length === 1 ? "" : "s") + " with timestamps).");
 });
+/* JSON -> YAML with style options. Multi-document mode dumps each item of
+   a top-level JSON list as its own document, joined by --- separators.
+   Comments cannot be preserved: JSON has no comments to carry over, so
+   nothing the input could hold is lost. */

@@ -1,5 +1,11 @@
 # AK Premium — Changelog
 
+## v39 — 5 December 2026 (Developer 1 advanced upgrades)
+
+- Seven developer tools upgraded, no new tools: Base64 now encodes files to data URIs (10 MB limit), downloads the decoded file, and offers a web-safe Base64URL variant; Case Converter adds camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and dot.case, with smart Title Case that keeps small words lower case and well-known short forms such as NASA in capitals; UUID Generator adds time-ordered v7, v1, name-based v5 (RFC 9562), ULID and Nano ID, with batches up to 100 and a download as text; CSV to JSON now guesses numbers, booleans and null, detects the delimiter, reads multiline quoted fields and builds nested objects from dotted headers (PapaParse); Text Diff Checker now shows a real line, word or character diff with unified and side-by-side views, ignore-whitespace and ignore-case toggles, and text and HTML exports (diff-match-patch); JSON to YAML adds multi-document output with indent, quote style and sort-keys options; YAML to JSON reads multi-document files, reports errors with a line and column, and can check the result against a JSON Schema (Ajv).
+- No library was swapped: JSON to YAML and YAML to JSON still use js-yaml 4.1.0. Comment preservation was not built because it is impossible in either direction — JSON has no comments to carry into YAML, and YAML comments cannot survive into JSON, which has no comment syntax — so a heavier library would add about 100 KB for no visible benefit.
+- Bug fix found by testing: CSV to JSON's Convert button stayed disabled when text was pasted, because the button was gated on choosing a file even though the file input is optional. The button is now exempt from that gate, like Base64's Encode button, so the paste flow works again.
+
 ## v38 — 5 December 2026 (cookie banner, favourite buttons, Task 5 fixes, em-dash cleanup)
 
 - The cookie banner is now small and dismissible (an X button), and the page gets bottom padding while the banner is visible, so it can no longer cover the Merge PDFs button or any other content. Dismissing it hides the banner without recording a consent choice, and ads and analytics still only load when the visitor accepts.

@@ -262,6 +262,43 @@ TOOL_NAMES = {
     'randomNumbers': 'random-number-generator',
     'swFormat': 'stopwatch-timer',
     'swBeep': 'stopwatch-timer',
+    # v39: Developer 1 pure helpers -> their tool bundles. (All are
+    # function declarations, so each is an anchor and the entry routes its
+    # chunk. diffCurrentOptions/diffRunCurrent are anchors too: without
+    # entries they would ride in the preceding csv-json handler chunk.)
+    'base64UrlEncodeText': 'base64',
+    'base64UrlDecodeText': 'base64',
+    'base64EncodeBytes': 'base64',
+    'base64ToBytes': 'base64',
+    'splitCaseWords': 'case-converter',
+    'isAcronymWord': 'case-converter',
+    'toSmartTitleCase': 'case-converter',
+    'toSmartSentenceCase': 'case-converter',
+    'convertCaseAdvanced': 'case-converter',
+    'sha1Bytes': 'uuid-generator',
+    'sha1Hex': 'uuid-generator',
+    'randomBytes': 'uuid-generator',
+    'uuidFromBytes': 'uuid-generator',
+    'uuidV7': 'uuid-generator',
+    'uuidV1': 'uuid-generator',
+    'uuidNamespace': 'uuid-generator',
+    'uuidV5': 'uuid-generator',
+    'generateUlid': 'uuid-generator',
+    'generateNanoId': 'uuid-generator',
+    'csvInferValue': 'csv-to-json',
+    'csvNestObject': 'csv-to-json',
+    'csvToJsonAdvanced': 'csv-to-json',
+    'diffTokenize': 'text-diff-checker',
+    'diffNormalizeUnit': 'text-diff-checker',
+    'computeTextDiff': 'text-diff-checker',
+    'diffRenderHtml': 'text-diff-checker',
+    'diffToPlainText': 'text-diff-checker',
+    'diffToHtmlDoc': 'text-diff-checker',
+    'diffCurrentOptions': 'text-diff-checker',
+    'diffRunCurrent': 'text-diff-checker',
+    'dumpYamlDocuments': 'json-to-yaml',
+    'yamlParseError': 'yaml-to-json',
+    'parseYamlDocuments': 'yaml-to-json',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but
