@@ -1,5 +1,5 @@
 AK Premium — Third-party licences
-Last updated: 25 November 2026
+Last updated: 18 December 2026
 
 AK Premium is built with the open-source libraries, icons and fonts listed
 below. Each entry gives the project, its licence and where to find it.
@@ -44,6 +44,7 @@ Libraries (loaded from public CDNs, except qpdf-wasm and diff-match-patch which 
 - jsQR — Apache License 2.0 — https://github.com/cozmo/jsQR
 - zxcvbn — MIT License — https://github.com/dropbox/zxcvbn
 - qrcode-generator — MIT License — https://github.com/kazuhikoarase/qrcode-generator
+- hash-wasm — MIT License — https://github.com/Daninet/hash-wasm
 - EFF large wordlist (1,296-word sample used by Password Generator) —
   Creative Commons Attribution — https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases
 
