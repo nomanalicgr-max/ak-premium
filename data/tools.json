@@ -3108,49 +3108,53 @@
         "en": "Base64"
       },
       "short": {
-        "en": "Encode or decode Base64 text."
+        "en": "Encode or decode Base64 text and files."
       },
       "category": "developer",
       "group": "",
       "icon": "i-binary",
       "keywords": [
         "base64 encode",
-        "base64 decode"
+        "base64 decode",
+        "base64url",
+        "file to base64",
+        "data uri"
       ],
       "libs": [],
       "engine": "tool-base64",
-      "maxFileMB": null,
+      "maxFileMB": 10,
       "wave": 1,
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Encode or decode Base64 text, free in your browser. Convert text both ways instantly, with no sign-up.",
+      "meta_description": "Encode or decode Base64 text and files, with a web-safe Base64URL option.",
       "steps": [
-        "Type or paste your text in the box.",
-        "Press Encode to turn it into Base64, or Decode to turn Base64 back into text.",
-        "Press Copy Result to copy the output."
+        "Pick Standard Base64 or Base64URL, then type or paste text in the box.",
+        "Press Encode to turn text into Base64, or Decode to turn Base64 back into text.",
+        "To encode a file, choose it with the file button and press Encode File.",
+        "Press Copy Result to copy the output, or Download Decoded File to save decoded Base64 as a file."
       ],
       "content": {
-        "use": "Base64 turns text into a safe code made of letters, numbers and a few symbols, and turns that code back into text. A developer encodes a token to paste into a settings file. A student decodes a Base64 string from a class example to see the original message. An office worker encodes a short note to send through a system that only accepts plain letters. The tool handles any language, including Urdu, because it encodes the text as UTF-8 first. Encode and Decode both run in your browser, so your text is never uploaded.",
-        "tip": "Base64 is a code, not encryption. Anyone can decode it, so do not use it to hide a password or a secret. Use it only to move text safely through systems that cannot handle special characters.",
-        "limit": "Base64 is not encryption and not a password. Anyone who sees the code can decode it. Decoding only works on valid Base64 text; anything else shows an error with the reason.",
-        "example": "Typing 'hello' and pressing Encode gives 'aGVsbG8='. Pressing Decode on 'aGVsbG8=' gives back 'hello'.",
+        "use": "Base64 turns text into a safe code made of letters, numbers and a few symbols, and turns that code back into text. A developer encodes a token to paste into a settings file. A student decodes a Base64 string from a class example to see the original message. An office worker encodes a short note to send through a system that only accepts plain letters. The tool also encodes a file, up to 10 MB, into a data URI for code, and decodes pasted Base64 back into a file you can download. The Base64URL variant uses web-safe letters and no padding, which suits links and tokens. Everything runs in your browser, so your text and files are never uploaded.",
+        "tip": "Base64 is a code, not encryption. Anyone can decode it, so do not use it to hide a password or a secret. Use it only to move text safely through systems that cannot handle special characters. For links and tokens, pick Base64URL, because its letters are safe in a web address.",
+        "limit": "Base64 is not encryption and not a password. Anyone who sees the code can decode it. Files over 10 MB cannot be encoded here. Decoding only works on valid Base64 text; anything else shows an error with the reason. A decoded file is saved with the name you type, so check the name before you download it.",
+        "example": "Typing 'hello' and pressing Encode gives 'aGVsbG8='. Pressing Decode on 'aGVsbG8=' gives back 'hello'. With Base64URL picked, the same text gives 'aGVsbG8' with no equals sign at the end.",
         "faq": [
           [
             "Is Base64 a way to hide a password?",
             "No. Base64 is a code anyone can reverse. It only changes how the text looks, so never use it to protect a secret. Use a real password manager for passwords."
           ],
           [
-            "Can I encode Urdu text?",
-            "Yes. The tool encodes text as UTF-8 first, so Urdu and other languages encode and decode correctly."
+            "What is Base64URL?",
+            "Base64URL is the web-safe form of Base64. It swaps two letters that break web addresses and drops the equals padding, so the result is safe to paste into a link or a token."
           ],
           [
-            "Why does Decode show an error?",
-            "The text is not valid Base64. Check for missing characters, extra spaces or a cut-off string, then try again."
+            "Can I encode a file here?",
+            "Yes, files up to 10 MB. Choose the file and press Encode File to get a data URI you can paste into code. The file itself is read in your browser and never uploaded."
           ],
           [
-            "What is Base64 used for?",
-            "Moving text safely through systems that only accept plain letters and numbers, such as settings files, tokens and email attachments."
+            "How do I save decoded Base64 as a file?",
+            "Paste the Base64 in the box, press Decode, type a filename in the decoded file box, then press Download Decoded File. The file is built in your browser from the decoded bytes."
           ]
         ]
       }
@@ -3162,7 +3166,7 @@
         "en": "Case Converter"
       },
       "short": {
-        "en": "Change text case, four ways."
+        "en": "Change text case, ten ways."
       },
       "category": "developer",
       "group": "",
@@ -3171,7 +3175,10 @@
         "uppercase",
         "lowercase",
         "title case",
-        "text case"
+        "text case",
+        "camelcase",
+        "snake case",
+        "pascalcase"
       ],
       "libs": [],
       "engine": "tool-case",
@@ -3180,33 +3187,34 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Change text case four ways, upper, lower, title and sentence case.",
+      "meta_description": "Change text case ten ways, from UPPERCASE to camelCase, snake_case and more.",
       "steps": [
         "Type or paste your text in the box.",
-        "Press UPPERCASE, lowercase, Title Case or Sentence case.",
+        "Press a case button: UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE or dot.case.",
+        "Read the changed text in the box below.",
         "Press Copy Result to copy the changed text."
       ],
       "content": {
-        "use": "Case Converter changes the capital letters in your text, so you can fix a heading, a title or a whole paragraph in one click. A student turns a shouty heading into normal title case for an assignment. An office worker turns a lowercase notice into uppercase for a poster. A shop owner turns a product name into sentence case for a price list. The four buttons cover the common cases: all capitals, all lower case, capitals on every word, and a capital only at the start of each sentence. The changed text appears below, ready to copy.",
-        "tip": "Use Title Case for headings and names, and Sentence case for normal paragraphs. If the result looks wrong, check the original text for extra spaces, because they can split words the tool treats separately.",
-        "limit": "The tool changes letter case only. It does not fix spelling, punctuation or spacing. Title Case capitalises every word, including small words like 'and' and 'of', so you may need to fix those by hand.",
-        "example": "Pasting 'hello world' and pressing Title Case gives 'Hello World'. Pressing UPPERCASE on the same text gives 'HELLO WORLD'.",
+        "use": "Case Converter changes the capital letters in your text, so you can fix a heading, a title or a paragraph in one click. A student turns a shouty heading into normal title case for an assignment. An office worker turns a lowercase notice into uppercase for a poster. A developer turns a heading into camelCase for a variable, or into snake_case for a database field. The ten buttons cover the common cases: all capitals, all lower case, capitals on every word, a capital only at the start of each sentence, and the six programmer cases. Title Case skips small words like and and of, and keeps short capitals like NASA as typed. The changed text appears below, ready to copy.",
+        "tip": "Use Title Case for headings and names, and Sentence case for normal paragraphs. For code, use camelCase for variables, PascalCase for class names, snake_case for database fields and CONSTANT_CASE for settings that never change.",
+        "limit": "The tool changes letter case only. It does not fix spelling, punctuation or spacing. Title Case keeps small words lower case and keeps well-known short forms like NASA, VAT and FBR as typed. Any other word in capitals is cased normally, so check short forms that are not on the common list.",
+        "example": "Pasting 'hello world' and pressing Title Case gives 'Hello World'. Pressing camelCase on 'hello world' gives 'helloWorld', and snake_case gives 'hello_world'.",
         "faq": [
           [
             "What does Title Case do?",
-            "It puts a capital letter at the start of every word, so 'hello world' becomes 'Hello World'. Small words like 'and' are also capitalised, so fix those by hand if needed."
+            "It puts a capital letter at the start of every word, except small words like and, of and the, which stay lower case unless they are first or last. Well-known short forms like NASA stay as typed."
           ],
           [
-            "What does Sentence case do?",
-            "It puts a capital at the start of each sentence and lower case elsewhere, so 'HELLO. HOW ARE YOU?' becomes 'Hello. How are you?'"
+            "What is camelCase used for?",
+            "Naming things in code. The first word stays lower case and each later word starts with a capital, so user name becomes userName. It is the usual style for variable names in JavaScript."
+          ],
+          [
+            "What is the difference between snake_case and kebab-case?",
+            "Both use lower case words, but snake_case joins them with underscores and kebab-case joins them with dashes. Database fields often use snake_case, while web addresses often use kebab-case."
           ],
           [
             "Can I convert only part of my text?",
             "No. The whole text in the box is converted at once. Paste only the part you want to change, then copy the result back."
-          ],
-          [
-            "Does the tool change my original text?",
-            "No. Your pasted text stays in the top box. The changed text appears below it, so you can copy it without losing the original."
           ]
         ]
       }
@@ -3218,7 +3226,7 @@
         "en": "UUID Generator"
       },
       "short": {
-        "en": "Secure random UUIDs, instantly."
+        "en": "UUIDs, ULIDs and Nano IDs, instantly."
       },
       "category": "developer",
       "group": "",
@@ -3226,7 +3234,11 @@
       "keywords": [
         "guid",
         "unique id",
-        "random id"
+        "random id",
+        "uuid v7",
+        "ulid",
+        "nano id",
+        "uuid v5"
       ],
       "libs": [],
       "engine": "tool-uuid",
@@ -3235,32 +3247,33 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Generate secure random UUIDs instantly, free in your browser. Unique IDs created locally on your device.",
+      "meta_description": "Generate UUIDs, ULIDs and Nano IDs: random, time-ordered, name-based and more.",
       "steps": [
-        "Press Generate UUID for one ID, or Generate 5 for five at once.",
-        "Read the IDs shown in the box below.",
-        "Press Copy Result to copy the ID or IDs."
+        "Pick an ID type: UUID v4, v7, v1 or v5, ULID or Nano ID.",
+        "For UUID v5, pick a namespace and type a name.",
+        "Set how many IDs you need, from 1 to 100, then press Generate.",
+        "Press Copy Result to copy the IDs, or Download .txt to save them as a file."
       ],
       "content": {
-        "use": "UUID Generator makes secure random IDs, called UUIDs, that you can use as unique keys in a database, a file name or a test. A developer makes an ID for each new record in an app. A student makes unique file names for assignment uploads. An office worker makes reference numbers for a set of documents. Each UUID is a 36-character code in the standard 8-4-4-4-12 pattern, made with secure random numbers from your browser. Press Generate UUID for one, or Generate 5 to get five at once. The IDs never leave your browser.",
-        "tip": "Use Generate 5 when you need a batch of IDs, then copy them all at once. If two systems must never share an ID, generate fresh ones for each system instead of reusing the same ID.",
-        "limit": "The tool makes version 4 random UUIDs only. It does not make IDs based on a name, a date or a counter, and it does not check whether an ID already exists in your database. The IDs are random, so two of them will not match by chance.",
-        "example": "Pressing Generate UUID gives one 36-character ID in the standard 8-4-4-4-12 pattern, and pressing Generate 5 gives five IDs at once, one per line.",
+        "use": "UUID Generator makes unique IDs you can use as keys in a database, a file name or a test. A developer makes an ID for each new record in an app. An office worker makes reference numbers for a set of documents. Version 4 is fully random. Version 7 and ULID carry the time, so newer IDs sort after older ones. Version 1 carries the time and a random node. Version 5 is made from a namespace and a name, so the same name always gives the same ID. Nano ID is a short 21-character code that is safe in links. You can make up to 100 IDs at once, and the IDs never leave your browser.",
+        "tip": "Use version 7 or ULID when the order of creation matters, because newer IDs sort after older ones. Use version 5 when the same name must always give the same ID, for example when you rebuild a database from the same data.",
+        "limit": "Version 4, version 7, version 1, ULID and Nano ID are random, so the tool does not check whether an ID already exists in your database. Version 5 is name-based, so anyone with the same namespace and name gets the same ID. The tool makes at most 100 IDs at once.",
+        "example": "Picking UUID v7 and pressing Generate gives one 36-character ID that starts with the current time, so IDs made later sort after it. Picking Nano ID gives a short 21-character code with letters, numbers, a dash and an underscore.",
         "faq": [
           [
             "What is a UUID?",
             "A universally unique identifier: a 36-character random code in the pattern 8-4-4-4-12. It is used as a unique key when two records must never share an ID."
           ],
           [
-            "Are the UUIDs really unique?",
-            "They are random version 4 UUIDs, so the chance of two matching is so small it can be ignored. The tool does not check your database, so keep your own list if you must be certain."
+            "Which version should I pick?",
+            "Version 4 for a plain random ID. Version 7 or ULID when newer IDs must sort after older ones. Version 5 when the same name must always give the same ID."
           ],
           [
-            "Can I generate more than 5 at once?",
-            "No. The tool makes one UUID or five at a time. Press Generate 5 again for another batch."
+            "Can I generate more than 100 at once?",
+            "No. The tool makes at most 100 IDs at a time. Press Generate again for another batch, or download the first batch as a text file first."
           ],
           [
-            "Is my UUID private?",
+            "Is my ID private?",
             "Yes. The IDs are made in your browser with secure random numbers. Nothing is sent to a server or stored anywhere."
           ]
         ]
@@ -3279,42 +3292,47 @@
       "group": "",
       "icon": "i-arrow-right-left",
       "keywords": [
-        "csv to json converter"
+        "csv to json converter",
+        "csv parser",
+        "csv delimiter"
       ],
-      "libs": [],
+      "libs": [
+        "papaparse"
+      ],
       "engine": "tool-csvjson",
       "maxFileMB": 50,
       "wave": 1,
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Convert CSV rows into JSON objects, free in your browser. Paste CSV and get clean JSON instantly.",
+      "meta_description": "Convert CSV rows into JSON objects with type guessing, nested fields and more.",
       "steps": [
         "Choose a .csv file with the file button, or paste CSV text in the box. The first row must be the header.",
+        "Pick a delimiter or leave Auto-detect, pick a header style, and set the type and nesting options.",
         "Press Convert CSV to JSON.",
         "Press Copy JSON to copy the result, or Download .json to save it as a file."
       ],
       "content": {
-        "use": "CSV to JSON turns rows of comma-separated data into a JSON list of objects, which is the format most apps and websites read. A developer turns a spreadsheet export into JSON for an app. A student turns survey results into JSON for a class project. An office worker turns a contact list into JSON to send to a developer. The first row of the CSV becomes the field names, and each row after it becomes one object with those names. The result is shown as tidy JSON with a 2-space indent, ready to copy or download.",
-        "tip": "Make sure the first row holds your column names, because they become the JSON field names. If a row has a different number of values than the header, the tool stops and tells you which row is wrong.",
-        "limit": "The CSV needs a header row and at least one data row. Every data row must have the same number of fields as the header, or the tool shows an error naming the row. All values stay as text; numbers are not converted to JSON numbers.",
-        "example": "Pasting 'name,age' then 'Ali,25' and pressing Convert CSV to JSON gives a JSON list with one object, name Ali and age 25, shown with a 2-space indent.",
+        "use": "CSV to JSON turns rows of comma-separated data into a JSON list of objects, which is the format most apps and websites read. A developer turns a spreadsheet export into JSON for an app. An office worker turns a contact list into JSON to send to a developer. The first row becomes the field names, and each row after it becomes one object with those names. Quoted fields can span several lines, and the delimiter is detected for you. With type guessing on, numbers, true and false and empty cells become real JSON values. Dotted headers like user.name build nested objects. The result is shown as tidy JSON with a 2-space indent, ready to copy or download.",
+        "tip": "Make sure the first row holds your column names, because they become the JSON field names. If your numbers look like codes, such as 007 or a long card number, turn type guessing off so they stay as text.",
+        "limit": "The CSV needs a header row and at least one data row. Every data row must have the same number of fields as the header, or the tool shows an error naming the row. A header that is empty after trimming is an error. Type guessing turns empty cells into null, and long digit strings stay as text to avoid rounding.",
+        "example": "Pasting 'name,age' then 'Ali,25' and pressing Convert CSV to JSON gives a JSON list with one object, name Ali and age 25 as a real number when type guessing is on. With it off, age stays as the text '25'.",
         "faq": [
           [
             "What does the first row become?",
-            "The field names of each object. 'name,age' as the first row makes objects with 'name' and 'age' fields."
-          ],
-          [
-            "Why did the tool say a row has the wrong number of fields?",
-            "That row has more or fewer values than the header row. Count the commas in that row and fix it, then convert again."
+            "The field names of each object. 'name,age' as the first row makes objects with 'name' and 'age' fields. Each row after it becomes one object with those fields."
           ],
           [
             "Are numbers kept as numbers?",
-            "No. All values stay as text in the JSON, so age 25 becomes \"25\" in quotes. Change the types in your app if you need real numbers."
+            "Only when type guessing is on. Then 25 becomes a real JSON number, true and false become real values, and an empty cell becomes null. Turn it off to keep every value as text."
           ],
           [
-            "Can I download the JSON as a file?",
-            "Yes. Press Download .json to save it, or press Copy JSON to copy the text into your own editor."
+            "What do dotted headers do?",
+            "They build nested objects. A header like user.name makes an object with a user field that holds a name field. Turn the nesting option off to keep dotted headers flat."
+          ],
+          [
+            "Why did the tool name a row as wrong?",
+            "That row has more or fewer values than the header row. Count the values in that row and fix it, then convert again. Quoted values with commas inside them are fine."
           ]
         ]
       }
@@ -3326,7 +3344,7 @@
         "en": "Text Diff Checker"
       },
       "short": {
-        "en": "Compare two texts, line by line."
+        "en": "Compare two texts, line, word or character by character."
       },
       "category": "developer",
       "group": "",
@@ -3334,42 +3352,47 @@
       "keywords": [
         "compare text",
         "diff checker",
-        "text difference"
+        "text difference",
+        "diff tool",
+        "compare documents"
       ],
-      "libs": [],
+      "libs": [
+        "diff-match-patch"
+      ],
       "engine": "tool-diff",
       "maxFileMB": null,
       "wave": 1,
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Compare two texts line by line and see what changed, free in your browser. Added and removed lines shown clearly.",
+      "meta_description": "Compare two texts by line, word or character and see exactly what changed.",
       "steps": [
-        "Paste the original text in the 'Original text' box.",
-        "Paste the changed text in the 'Changed text' box.",
-        "Press Compare Texts and read the Removed, Added and Unchanged lines shown below."
+        "Paste the original text in the 'Original text' box and the changed text in the 'Changed text' box.",
+        "Pick line, word or character comparison, pick unified or side-by-side view, and set the ignore options.",
+        "Press Compare Texts to see added parts in green and removed parts in red.",
+        "Press Download Diff .txt or Download Diff .html to save the result."
       ],
       "content": {
-        "use": "Text Diff Checker compares two versions of a text and lists the lines that were added, removed or kept, so you can see exactly what changed. A student compares a draft essay with the final version to check the edits. A teacher compares two versions of a worksheet to find new questions. An office worker compares an old price list with a new one to spot changed prices. The tool splits both texts into lines, matches them, and shows the lines that appear in only one version, plus a count of the lines that stayed the same.",
-        "tip": "Paste the two versions in the right boxes: the older text first, the newer text second. If the result says 'No differences found', the two texts are identical line for line.",
-        "limit": "The tool compares whole lines, not single words, and it matches lines by their text. A line that moved to another place but stayed the same is not listed as changed. The result is shown on the page and is not downloaded as a file.",
-        "example": "Comparing a price list with 10 lines against a new list with 11 lines shows 1 line Added, 0 lines Removed, and 10 Unchanged lines.",
+        "use": "Text Diff Checker compares two texts and shows exactly what changed between them. A student compares two drafts of an essay to find what was rewritten. An office worker compares two versions of a notice to see which lines changed. A developer compares two settings files to find the one line that broke the app. You can compare by lines, by words or by single characters, and view the result as one list or side by side. Added parts show in green and removed parts in red with a line through them. The ignore options hide whitespace or case differences, so only real changes show. The result can be downloaded as text or as a page you can share.",
+        "tip": "Start with line comparison for long texts, then switch to word comparison to find the exact changed words inside a line. Use the ignore options when spacing or capital letters changed but the meaning did not.",
+        "limit": "The tool compares text only, not files, formatting or pictures. Word mode compares words only, so spacing differences never show there. Very long texts can be slow to compare, so compare one section at a time if the page feels slow.",
+        "example": "Pasting 'Hello world' as the original and 'Hello there world' as the changed text, then pressing Compare Texts, shows 'there' added in green. Switching to word comparison shows the same change inside the line.",
         "faq": [
           [
-            "Does the tool show changed words inside a line?",
-            "No. It compares whole lines. If one word in a line changed, the whole old line is listed as Removed and the whole new line as Added."
+            "What do the green and red marks mean?",
+            "Green marks text that was added in the changed version. Red with a line through it marks text that was in the original and is gone now. Unchanged text has no mark."
           ],
           [
-            "What does 'Unchanged lines' mean?",
-            "The number of lines from the original text that also appear in the changed text. A line that moved to another place still counts as unchanged."
+            "When should I compare by words?",
+            "When only a few words changed inside long lines. Line comparison would mark the whole line as changed, while word comparison shows the exact words that changed."
           ],
           [
-            "Can I compare two files instead of pasted text?",
-            "No. Paste the text into the two boxes. Copy the text from each file into the boxes first."
+            "What does ignore whitespace do?",
+            "It hides changes that are only spacing, such as extra spaces or a moved line break. The text still shows as you typed it, but spacing alone never counts as a change."
           ],
           [
-            "What happens if the two texts are identical?",
-            "The result says 'No differences found.' Nothing is listed as added or removed."
+            "Can I save the comparison?",
+            "Yes. Download Diff .txt saves a plain text version with plus and minus markers, and Download Diff .html saves a page with the same green and red marks that you can share."
           ]
         ]
       }
@@ -7165,34 +7188,34 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Convert JSON into clean YAML in your browser, free with no sign-up.",
+      "meta_description": "Convert JSON into clean YAML with indent, quote and multi-document options.",
       "steps": [
         "Paste your JSON in the box.",
+        "Pick an indent of 2 or 4 spaces, a quote style, and set sort keys or multi-document if you need them.",
         "Press Convert to YAML.",
-        "Read the YAML below the button.",
         "Press Copy Result to copy the YAML."
       ],
       "content": {
-        "use": "JSON to YAML changes data from JSON form into YAML form, so you can use it where YAML is needed. A developer moves settings from a JSON file into a YAML config file. A student turns a JSON sample from class into YAML for a project. A writer prepares data for a site that reads YAML files. You paste the JSON, press Convert to YAML, and the tool shows the same data with YAML indents instead of braces and commas. Lists and nested data are kept in order, and the data never leaves your browser.",
-        "tip": "Check that your JSON is valid before you convert, because one missing comma or bracket stops the tool. JSON Formatter on this site can format and check the JSON first.",
-        "limit": "The tool reads standard JSON only, so comments and trailing commas are not allowed. Very large files may be slow, and the YAML output uses the js-yaml library in your browser. Dates and other special values are treated as plain text or numbers.",
-        "example": "Pasting {\"name\": \"Ali\", \"age\": 30} gives YAML with 'name: Ali' on the first line and 'age: 30' on the second.",
+        "use": "JSON to YAML turns JSON data into YAML, the plain text format used in settings files for apps, servers and tools. A developer turns an app config from JSON into YAML for a server. A student turns a class data file into YAML for a project. An office worker turns a data export into YAML to hand to a developer. You can set the indent to 2 or 4 spaces, pick single or double quotes for values that need them, and sort the keys from A to Z. If your JSON is a list, multi-document mode writes each item as its own document with --- between them. The result is shown as tidy YAML, ready to copy.",
+        "tip": "Use multi-document mode only when your JSON is a list and the tool reading it expects several documents in one file. For a single settings file, leave it off so you get one plain document. Pick single or double quotes to quote every text value in the YAML.",
+        "limit": "JSON has no comments, so comments cannot be carried into the YAML. With single or double quotes picked, every text value is quoted, while numbers stay unquoted. Leave the style on Automatic to quote only values that need it. Very deeply nested data can be hard to read, so check the result before you save it.",
+        "example": "Pasting {\"name\": \"Ali\", \"age\": 25} and pressing Convert to YAML gives two lines, name: Ali and age: 25. With sort keys on, the keys come out in A to Z order.",
         "faq": [
           [
-            "Is my JSON kept private?",
-            "Yes. The conversion runs in your browser, and the JSON is not sent to a server. The YAML library loads from a public CDN, but your data stays on your device."
-          ],
-          [
-            "Why does the tool reject my JSON?",
-            "The most common cause is a missing comma, an extra comma at the end, or quotes that do not match. Paste the JSON into JSON Formatter first, which points out the mistake."
-          ],
-          [
-            "Does it keep the order of my data?",
-            "Yes. Keys stay in the order they appear in the JSON, and lists stay in order too. Nested objects are shown with deeper indents."
-          ],
-          [
             "What is YAML used for?",
-            "YAML is a plain text format for settings and config files, used by many tools and services. It uses indents instead of braces, so it is easy to read and edit by hand."
+            "Settings files for apps, servers and tools. It is plain text with indents instead of brackets, so it is easy to read and edit by hand."
+          ],
+          [
+            "Can I convert several documents at once?",
+            "Yes, when your JSON is a list. Turn on multi-document mode and each item becomes its own document, with --- between them."
+          ],
+          [
+            "What does the quote style do?",
+            "It puts single or double quotes around every text value in the YAML. Numbers and true or false stay unquoted. Leave it on Automatic to let the tool quote only values that need it."
+          ],
+          [
+            "Do comments survive the conversion?",
+            "No. JSON has no comments, so there is nothing to carry over. Add your notes to the YAML by hand after you copy it."
           ]
         ]
       },
@@ -7222,7 +7245,8 @@
         "yaml parser"
       ],
       "libs": [
-        "js-yaml"
+        "js-yaml",
+        "ajv2020"
       ],
       "engine": "tool-yamljson",
       "maxFileMB": null,
@@ -7232,34 +7256,34 @@
         "global"
       ],
       "lastReviewed": "2026-11-19",
-      "meta_description": "Convert YAML into JSON in your browser, free with no sign-up.",
+      "meta_description": "Convert YAML into JSON, including multi-document files, with schema checks.",
       "steps": [
         "Paste your YAML in the box.",
-        "Press Convert to JSON.",
-        "Read the JSON below the button, shown with two-space indents.",
-        "Press Copy Result to copy the JSON."
+        "Press Convert to JSON. Files with --- separators become a JSON list.",
+        "Press Copy Result to copy the JSON.",
+        "To check the result, paste a JSON Schema in the schema box and press Check Against Schema."
       ],
       "content": {
-        "use": "YAML to JSON changes data from YAML form into JSON form, so you can use it where JSON is needed. A developer reads a YAML config file and turns it into JSON for an app. A student turns a YAML sample from a tutorial into JSON for a class task. A tester prepares JSON data from a YAML file. You paste the YAML, press Convert to JSON, and the tool shows the same data with braces and commas, using two-space indents. Lists and nested data are kept in order, and the data never leaves your browser.",
-        "tip": "YAML cares about indents, so check that each level uses the same number of spaces. Mixed tabs and spaces are the most common cause of a YAML error.",
-        "limit": "The tool reads standard YAML only, and it does not run YAML tags or custom types. Very large files may be slow, and the YAML output uses the js-yaml library in your browser. A YAML file with tabs for indents may fail, so use spaces.",
-        "example": "Pasting 'name: Ali' on one line and 'age: 30' on the next gives JSON with \"name\": \"Ali\" and \"age\": 30.",
+        "use": "YAML to JSON turns YAML data into JSON, the format most apps and websites read. A developer turns a server settings file into JSON for an app. An office worker turns a YAML export into JSON to hand to a developer. If your file holds several documents split by ---, the result is a JSON list with one item per document. When the YAML cannot be read, the tool shows the exact line and column of the problem plus the line itself, so you can fix it fast. You can also paste a JSON Schema to check that the result has the fields and types you expect. The result is shown as tidy JSON with a 2-space indent.",
+        "tip": "When the tool reports an error, look at the line and column it names first. Most YAML errors are a wrong indent or a tab where spaces belong, because YAML never accepts tabs for indents.",
+        "limit": "YAML comments do not survive, because JSON has no comments. Tabs are not allowed for indents in YAML, so the tool reports them as an error. Very large files can be slow to convert, so convert one section at a time if the page feels slow.",
+        "example": "Pasting 'name: Ali' and 'age: 25' on two lines and pressing Convert to JSON gives an object with name Ali and age 25 as a real number. Pasting two documents split by --- gives a list with two objects.",
         "faq": [
           [
-            "Is my YAML kept private?",
-            "Yes. The conversion runs in your browser, and the YAML is not sent to a server. The YAML library loads from a public CDN, but your data stays on your device."
+            "What happens with several YAML documents?",
+            "They become a JSON list. Each document split by --- becomes one item in the list, in the same order as the file."
           ],
           [
-            "Why does the tool reject my YAML?",
-            "The most common cause is mixed tabs and spaces, or a wrong indent. YAML needs the same spaces at each level, so check the indents and try again."
+            "Why does the tool show a line and column?",
+            "YAML errors name the exact spot that failed. The tool shows the line and column plus the line itself, so you can find and fix the wrong indent fast."
           ],
           [
-            "Does it keep my lists in order?",
-            "Yes. Keys stay in the order they appear in the YAML, and lists stay in order too. Nested data is shown with deeper indents in the JSON."
+            "How do I check the result against a schema?",
+            "Paste a JSON Schema in the schema box and press Check Against Schema. The tool lists every field that is missing or has the wrong type."
           ],
           [
-            "Can it read more than one document?",
-            "No. The tool reads a single YAML document. If your file has more than one document split by three dashes, convert each one on its own."
+            "Are YAML comments kept?",
+            "No. JSON has no comments, so they are dropped in the conversion. Copy any notes you need into your own file before you convert."
           ]
         ]
       },
