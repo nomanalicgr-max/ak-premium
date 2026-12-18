@@ -1684,6 +1684,19 @@
         <div class="workspace-tool" id="tool-jsonxml">
           <h2>JSON to XML</h2>
           <textarea id="jxInput" rows="8" placeholder="Paste your JSON here…"></textarea>
+          <div class="field-row">
+            <label>Root tag name <input id="jxRoot" type="text" value="root"></label>
+            <label>Indent
+              <select id="jxIndent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option><option value="none">No indent (one line)</option></select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Namespace (optional, URI or prefix=URI) <input id="jxNs" type="text" placeholder="https://example.com/ns"></label>
+            <label>Declaration encoding
+              <select id="jxEncoding"><option value="UTF-8" selected>UTF-8</option><option value="UTF-16">UTF-16</option></select>
+            </label>
+          </div>
+          <label><input id="jxDecl" type="checkbox"> Add XML declaration line</label>
           <button id="jxBtn" type="button" class="btn-primary">Convert to XML</button>
           <pre id="jxOutput" class="terminal">Your XML will appear here.</pre>
           <button id="jxCopyBtn" type="button" class="btn-secondary">Copy Result</button>
@@ -1692,6 +1705,13 @@
         <div class="workspace-tool" id="tool-xmljson">
           <h2>XML to JSON</h2>
           <textarea id="xjInput" rows="8" placeholder="Paste your XML here…"></textarea>
+          <div class="field-row">
+            <label>Attribute prefix <input id="xjAttrPrefix" type="text" value="@"></label>
+            <label>Text key <input id="xjTextKey" type="text" value="#text"></label>
+          </div>
+          <label><input id="xjForceArrays" type="checkbox"> Always use lists for child tags</label>
+          <label><input id="xjKeepComments" type="checkbox"> Keep comments and processing instructions</label>
+          <label><input id="xjStripNs" type="checkbox"> Remove namespace prefixes</label>
           <button id="xjBtn" type="button" class="btn-primary">Convert to JSON</button>
           <pre id="xjOutput" class="terminal">Your JSON will appear here.</pre>
           <button id="xjCopyBtn" type="button" class="btn-secondary">Copy Result</button>
@@ -1700,6 +1720,15 @@
         <div class="workspace-tool" id="tool-jsoncsv">
           <h2>JSON to CSV</h2>
           <textarea id="jcInput" rows="8" placeholder="Paste your JSON list here…"></textarea>
+          <div class="field-row">
+            <label>Delimiter
+              <select id="jcDelimiter"><option value="," selected>Comma (,)</option><option value=";">Semicolon (;)</option><option value="&#9;">Tab</option><option value="|">Pipe (|)</option></select>
+            </label>
+          </div>
+          <label><input id="jcExpand" type="checkbox"> Expand nested lists into one row per item</label>
+          <label><input id="jcBom" type="checkbox"> Add Excel BOM mark (helps Excel read Urdu and other scripts)</label>
+          <button id="jcColumnsBtn" type="button" class="btn-secondary">Load Columns to Pick, Rename or Reorder</button>
+          <div id="jcColumns"></div>
           <button id="jcBtn" type="button" class="btn-primary">Convert to CSV</button>
           <pre id="jcOutput" class="terminal">Your CSV will appear here.</pre>
           <button id="jcCopyBtn" type="button" class="btn-secondary">Copy Result</button>
@@ -1712,8 +1741,8 @@
           <button id="jwtBtn" type="button" class="btn-primary">Decode Token</button>
           <pre id="jwtOutput" class="terminal">The decoded header and payload will appear here.</pre>
           <button id="jwtCopyBtn" type="button" class="btn-secondary">Copy Result</button>
-          <label>Secret for the signature check (stays in your browser)
-            <input id="jwtSecret" type="password" placeholder="Paste the HMAC secret…" autocomplete="off">
+          <label>Secret (HS tokens) or public key (RS and ES tokens) for the signature check (stays in your browser)
+            <textarea id="jwtSecret" rows="4" placeholder="Paste the HMAC secret, or a PEM public key, or a JWK…" autocomplete="off"></textarea>
           </label>
           <button id="jwtVerifyBtn" type="button" class="btn-primary">Verify Signature</button>
           <pre id="jwtVerifyOut" class="terminal">The signature check will appear here.</pre>
@@ -1722,25 +1751,56 @@
         <div class="workspace-tool" id="tool-hash">
           <h2>Hash Generator</h2>
           <textarea id="hashInput" rows="4" placeholder="Type or paste your text here…"></textarea>
-          <label>Or choose a file <input id="hashFile" type="file"></label>
+          <label>Or choose files (up to 20, each 10 MB or less) <input id="hashFile" type="file" multiple></label>
           <label>Algorithm
-            <select id="hashAlgo"><option value="MD5">MD5</option><option value="SHA-1">SHA-1</option><option value="SHA-256" selected>SHA-256</option><option value="SHA-384">SHA-384</option><option value="SHA-512">SHA-512</option></select>
+            <select id="hashAlgo"><option value="MD5">MD5</option><option value="SHA-1">SHA-1</option><option value="SHA-256" selected>SHA-256</option><option value="SHA-384">SHA-384</option><option value="SHA-512">SHA-512</option><option value="BLAKE2b">BLAKE2b-512</option><option value="BLAKE3">BLAKE3</option><option value="Keccak-256">Keccak-256</option><option value="HMAC-SHA-256">HMAC-SHA-256 (needs a key)</option><option value="HMAC-SHA-512">HMAC-SHA-512 (needs a key)</option></select>
+          </label>
+          <label>HMAC key (only for the HMAC choices, stays in your browser)
+            <input id="hashHmacKey" type="password" placeholder="Type the HMAC key…" autocomplete="off">
           </label>
           <button id="hashBtn" type="button" class="btn-primary">Generate Hash</button>
+          <div class="progress" id="hashProgressWrap" hidden><span id="hashProgressBar"></span></div>
           <pre id="hashOutput" class="terminal">Your hash will appear here.</pre>
           <button id="hashCopyBtn" type="button" class="btn-secondary">Copy Hash</button>
+          <label>Expected hash to compare (optional)
+            <input id="hashExpected" type="text" placeholder="Paste the hash from the download page…">
+          </label>
+          <pre id="hashCompareOut" class="terminal">Paste an expected hash above to compare it with the result.</pre>
           <p class="status" id="hashStatus"></p>
         </div>
         <div class="workspace-tool" id="tool-urlenc">
           <h2>URL Encode Decode</h2>
           <textarea id="urlInput" rows="4" placeholder="Type or paste your URL or text here…"></textarea>
           <label>Encode mode
-            <select id="urlMode"><option value="value" selected>Encode a value</option><option value="full">Encode a full URL</option></select>
+            <select id="urlMode"><option value="value" selected>Encode a value</option><option value="full">Encode a full URL</option><option value="form">Form encoding (spaces as +)</option></select>
           </label>
           <button id="urlEncodeBtn" type="button" class="btn-primary">Encode</button>
           <button id="urlDecodeBtn" type="button" class="btn-secondary">Decode</button>
           <pre id="urlOutput" class="terminal">Your result will appear here.</pre>
           <button id="urlCopyBtn" type="button" class="btn-secondary">Copy Result</button>
+          <label>Query string builder: base address (optional) <input id="urlQsBase" type="text" placeholder="https://example.com/search"></label>
+          <div id="urlQsRows">
+            <div class="field-row url-qs-row">
+              <input type="text" class="url-qs-key" placeholder="Name, for example q" aria-label="Query name">
+              <input type="text" class="url-qs-val" placeholder="Value, for example data analyst" aria-label="Query value">
+              <button type="button" class="btn-secondary url-qs-remove">Remove</button>
+            </div>
+            <div class="field-row url-qs-row">
+              <input type="text" class="url-qs-key" placeholder="Name, for example city" aria-label="Query name">
+              <input type="text" class="url-qs-val" placeholder="Value, for example Lahore" aria-label="Query value">
+              <button type="button" class="btn-secondary url-qs-remove">Remove</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <button id="urlQsAddBtn" type="button" class="btn-secondary">Add Row</button>
+            <button id="urlQsParseBtn" type="button" class="btn-secondary">Parse Top Box Into Rows</button>
+            <button id="urlQsBuildBtn" type="button" class="btn-secondary">Build URL</button>
+          </div>
+          <pre id="urlQsOutput" class="terminal">Your built URL will appear here.</pre>
+          <button id="urlQsCopyBtn" type="button" class="btn-secondary">Copy Built URL</button>
+          <label>Domain Punycode check <input id="urlDomain" type="text" placeholder="Type a domain, for example münchen.de"></label>
+          <button id="urlDomainBtn" type="button" class="btn-secondary">Show Punycode Form</button>
+          <pre id="urlDomainOut" class="terminal">The Punycode form will appear here.</pre>
           <p class="status" id="urlStatus"></p>
         </div>
 
