@@ -1578,15 +1578,18 @@
       "slug": "local-summarizer",
       "workspace": "tool-summary",
       "title": {
-        "en": "Local Summarizer"
+        "en": "Text Summarizer"
       },
       "short": {
-        "en": "Key sentences, in your browser."
+        "en": "AI summary for pasted text, PDF summary offline."
       },
       "category": "pdf",
       "group": "intelligence",
       "icon": "i-text-quote",
       "keywords": [
+        "summarize text online",
+        "ai summarizer",
+        "text summarizer",
         "summarize pdf",
         "summary",
         "tldr"
@@ -1600,33 +1603,34 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Summarize a PDF in your browser with key sentences picked locally. No file is sent to an external AI service.",
+      "meta_description": "Summarize pasted text with AI, or summarize a PDF in your browser with the offline mode.",
       "steps": [
-        "Choose a PDF file with the file button.",
-        "Move the Sentences slider to set how many key sentences you want, and pick Key points or Paragraph style.",
-        "Press Summarize PDF, read the summary, and press Download Summary (.txt) to keep it."
+        "Paste your text in the Text to summarize box and pick Short, Medium or Bullet points.",
+        "Press Summarize with AI, read the summary, and press Copy Summary to keep it.",
+        "For a PDF instead, choose the file in the offline section and set the Sentences slider and style.",
+        "Press Summarize PDF, read the key sentences, and press Download Summary (.txt) to keep them."
       ],
       "content": {
-        "use": "Local Summarizer picks the most important sentences from a PDF and shows them as a short summary, so you can grasp a long document in a minute. A student reads the key sentences of a chapter before an exam. An office worker skims a long report to find what matters. A researcher checks whether a paper is worth reading in full. The tool scores sentences with TF-IDF, which favours words that matter in this document, gives earlier sentences a small boost, and drops near-duplicates. No AI server is used, and the text never leaves your browser.",
-        "tip": "Start with 5 sentences for a quick overview, and raise the slider to 10 for a longer document. Use Key points to scan quickly, or Paragraph to read the summary as flowing text. The summary is a guide; open the full PDF for the details.",
-        "limit": "The summary is extractive: it picks sentences from your document, it does not rewrite them in its own words. It only uses sentences longer than 30 characters, and it works on PDFs with a text layer only; scanned PDFs give no text to summarise. Very short documents may give fewer sentences than the slider asks for.",
-        "example": "Summarising a 20-page report with the slider at 5 in Key points style shows the 5 most important sentences as bullets, with near-duplicates removed.",
+        "use": "Text Summarizer turns long text into a short summary you can read in a minute. Paste an article, lesson or report text, pick Short, Medium or Bullet points, and press Summarize with AI for a summary written in its own words. A student revises a chapter before an exam. An office worker skims a long report to find what matters. If you have a PDF instead, the offline mode below picks the most important sentences with TF-IDF scoring in your browser, with no upload at all. Both modes are free and need no account.",
+        "tip": "Use Bullet points to scan quickly and Medium when you want flowing sentences. For the offline PDF mode, start with 5 sentences and raise the slider to 10 for a longer document. Always check an AI summary against the original before quoting it.",
+        "limit": "AI mode takes up to 3,000 characters at a time and sends that pasted text to Google Gemini, so do not paste private or secret text. It runs on a free daily limit, so late in the day it may ask you to try again tomorrow. The offline PDF mode is extractive: it picks sentences from your document, it does not rewrite them, and it needs a PDF with a text layer.",
+        "example": "Pasting a 2,500-character news article and picking Bullet points returns the main points as a short bullet list you can copy. Running the offline mode on a 20-page PDF report with the slider at 5 shows its 5 most important sentences.",
         "faq": [
           [
-            "Is this an AI summary?",
-            "No. No AI server is used. The tool scores sentences with TF-IDF, which counts how distinctive each word is in this document, and picks the highest-scoring sentences, all in your browser."
+            "Where does my text go in AI mode?",
+            "Text you paste and send with the Summarize with AI button goes to Google Gemini, which writes the summary. The offline PDF mode is different: your file stays in your browser and nothing is uploaded. Do not paste private or secret text into AI mode."
           ],
           [
-            "What is the difference between Key points and Paragraph?",
-            "Key points shows the top sentences as a bullet list in order of importance. Paragraph shows the same sentences in the order they appear in the document, joined as one paragraph."
+            "How much text can I summarize at once?",
+            "AI mode accepts up to 3,000 characters in one go, about 450 words. For longer material, summarize it in parts, or use the offline PDF mode below, which reads the whole PDF in your browser."
           ],
           [
-            "Why did I get fewer sentences than I asked for?",
-            "Near-duplicate sentences are dropped, and very short documents may not have enough long sentences. The tool shows what it found rather than repeating the same sentence twice."
+            "What is the difference between the two modes?",
+            "AI mode rewrites pasted text as a new short summary. The offline PDF mode picks the most important sentences from your document with TF-IDF scoring and does not rewrite them. AI mode needs the internet, offline mode does not upload anything."
           ],
           [
-            "Can I download the summary?",
-            "Yes. After the summary appears, press Download Summary (.txt) to save it as ak-premium-summary.txt."
+            "Why does AI mode say the limit is finished?",
+            "AI mode runs on a free daily limit shared by all visitors. When it is used up, the tool asks you to try again tomorrow. The offline PDF mode below keeps working at all times, with no limit."
           ]
         ]
       }
@@ -1635,17 +1639,20 @@
       "slug": "translate-helper",
       "workspace": "tool-translate",
       "title": {
-        "en": "Translate Helper"
+        "en": "English to Urdu Translator"
       },
       "short": {
-        "en": "Extract text ready to translate."
+        "en": "Translate text with AI, check PDF words offline."
       },
       "category": "pdf",
       "group": "intelligence",
       "icon": "i-languages",
       "keywords": [
-        "translate pdf",
-        "translation"
+        "english to urdu translation",
+        "urdu translator",
+        "english to urdu translator",
+        "urdu to english translation",
+        "translate pdf"
       ],
       "libs": [
         "pdfjs"
@@ -1656,33 +1663,34 @@
       "status": "published",
       "regions": [],
       "lastReviewed": "2026-11-18",
-      "meta_description": "Extract PDF text ready to translate, free in your browser. It prepares the text; translation itself happens elsewhere.",
+      "meta_description": "Translate English to Urdu or Urdu to English with AI, or check document words in a PDF offline.",
       "steps": [
-        "Choose a PDF file with the file button.",
-        "Pick English to Urdu or Urdu to English, then press Find Glossary Terms.",
-        "Read the matched terms in the table, or press Download Extracted Text (.txt) to translate the full text elsewhere."
+        "Type or paste your text in the Text to translate box.",
+        "Pick English to Urdu or Urdu to English, or press Swap direction to flip it.",
+        "Press Translate with AI, read the translation, and press Copy Translation to keep it.",
+        "For a PDF instead, choose the file in the offline section and press Find Glossary Terms."
       ],
       "content": {
-        "use": "Translate Helper matches common document words in a PDF against a fixed glossary of 77 English-Urdu terms, in your browser. A student checks the Urdu words for invoice, total, date and payment in a bill. An office worker checks the English words for a Urdu notice. A shop owner looks up the Urdu for discount, tax and balance on a receipt. The matched terms appear in a table in the order they appear in the document. You can also download the full extracted text to translate elsewhere. No text is sent to a translation service.",
-        "tip": "The glossary covers everyday document words such as invoice, bill, receipt, total, tax, amount, customer and delivery. For words outside the list, download the extracted text and translate it in a service you trust.",
-        "limit": "This is glossary matching only, not full translation. Sentences, grammar and words outside the 77-term list are left as they are, and the tool cannot re-lay the translated text into a new PDF. It only reads PDFs with a text layer; scanned PDFs give no text.",
-        "example": "Running Find Glossary Terms on a 1-page bill finds invoice, total, payment and due, and shows each with its Urdu translation in a table.",
+        "use": "English to Urdu Translator translates pasted text between English and Urdu in both directions. Type or paste a sentence, paragraph or message, pick the direction, and press Translate with AI for a natural translation you can copy. A student translates a lesson paragraph. An office worker translates a notice for staff. A shop owner translates a customer message. If you have a PDF instead, the offline mode below matches common document words against a fixed glossary of 77 English-Urdu terms in your browser, with no upload at all.",
+        "tip": "Short, clear sentences translate best. Press Swap direction to translate the result back and check the meaning. For document words like invoice, total and payment, the offline PDF glossary below is quick and needs no internet.",
+        "limit": "AI mode takes up to 2,000 characters at a time and sends that pasted text to Google Gemini, so do not paste private or secret text. It runs on a free daily limit, so late in the day it may ask you to try again tomorrow. The offline PDF mode is glossary matching only: sentences and words outside the 77-term list are left as they are.",
+        "example": "Pasting \"Your order will be delivered tomorrow\" and pressing Translate with AI returns the same sentence in natural Urdu script, ready to copy. Running the offline mode on a 1-page bill finds invoice, total, payment and due with their Urdu meanings.",
         "faq": [
           [
-            "Does this tool translate my whole PDF?",
-            "No. It matches common document words against a fixed glossary of 77 English-Urdu terms and shows the ones found. For a full translation, download the extracted text and use a translation service."
-          ],
-          [
-            "Which words are in the glossary?",
-            "Everyday document words: invoice, bill, receipt, total, subtotal, discount, tax, amount, price, quantity, date, name, address, phone, email, customer, order, delivery, payment, balance, signature and similar."
+            "Where does my pasted text go when translating?",
+            "Text you paste and send with the Translate with AI button goes to Google Gemini, which translates it. The offline PDF glossary mode is different: your file stays in your browser and nothing is uploaded. Do not paste private or secret text into AI mode."
           ],
           [
             "Can I translate from Urdu to English?",
-            "Yes. Pick Urdu to English in the Direction list and the tool finds Urdu glossary words in the PDF and shows their English meanings."
+            "Yes. Pick Urdu to English in the Direction list, paste your Urdu text, and press Translate with AI. The Swap direction button flips the direction and puts the last translation back in the box so you can check it."
           ],
           [
-            "Can I use it on a scanned PDF?",
-            "No. A scanned PDF has no text layer, so the tool finds nothing to match. Use OCR PDF first to make a text PDF, then run Translate Helper on the new file."
+            "How much text can I translate at once?",
+            "AI mode accepts up to 2,000 characters in one go, about 300 words. For longer text, translate it in parts. For common document words in a PDF, the offline glossary mode below has no character limit."
+          ],
+          [
+            "What if the free AI limit is finished?",
+            "AI mode runs on a free daily limit shared by all visitors. When it is used up, the tool asks you to try again tomorrow. The offline PDF glossary mode below keeps working at all times, with no limit."
           ]
         ]
       }
