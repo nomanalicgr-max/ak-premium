@@ -169,9 +169,13 @@ async function handler(req, res) {
   try {
     googleRes = await callGoogle(model);
     /* If the configured model name is not available to this key, Google
-       answers 404. Retry once with a widely available free-tier model. */
-    if (googleRes.status === 404 && model !== "gemini-2.0-flash") {
-      googleRes = await callGoogle("gemini-2.0-flash");
+       answers 404. Walk a short fallback list of free-tier flash models
+       (the -latest alias tracks whatever flash model is current). */
+    const fallbacks = ["gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+    for (const fallback of fallbacks) {
+      if (googleRes.status !== 404) break;
+      if (fallback === model) continue;
+      googleRes = await callGoogle(fallback);
     }
   } catch (e) {
     if (e && e.name === "AbortError") {
