@@ -343,6 +343,15 @@ TOOL_NAMES = {
     # combined-Excel workspace (excelGenerateBtn is on no live page),
     # whose explainer branch is typeof-guarded in app.js.
     'explainFormula': 'formula-explainer',
+    # v42: AI starter paste-text modes. The request/error helpers have no
+    # $("...") ids of their own, so without these entries they would fall
+    # through to core (gzip budget). Each tool has its own copy so each
+    # routes to its own bundle; the button/counter chunks route by their
+    # static summaryAi*/translateAi* ids once dump-id2slug picks them up.
+    'summaryAiErrorMessage': 'local-summarizer',
+    'summaryAiRequest': 'local-summarizer',
+    'translateAiErrorMessage': 'translate-helper',
+    'translateAiRequest': 'translate-helper',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but

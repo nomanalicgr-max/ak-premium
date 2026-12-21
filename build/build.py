@@ -40,7 +40,7 @@ if not SITE_URL:
 CONTACT_EMAIL = cfg_val("CONTACT_EMAIL") or "nomanalicgr@gmail.com"
 FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform?embedded=true"
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform"
-ASSET_V = "41"  # v41 (2026-12-18): Formula Explainer 60-function dictionary (was 8), moved from core into the formula-explainer bundle; no new tools.
+ASSET_V = "42"  # v42 (2026-12-21): AI starter — Gemini paste-text mode on Text Summarizer + English to Urdu Translator via /api/ai proxy; offline PDF modes unchanged; no new tools.
 BUILD_DATE = datetime.date.today().isoformat()  # sitemap lastmod = build date (Phase 4.1)
 
 # Content hashing (Phase 4.3): hashed filenames + immutable caching in
@@ -1020,8 +1020,20 @@ ws_replace("tool-forms", '''<div class="workspace-tool" id="tool-forms">
 </div>''')
 
 ws_replace("tool-summary", '''<div class="workspace-tool" id="tool-summary">
-<h2>Local Summarizer</h2>
-<p>No AI server is used. This picks the most important sentences from the extracted text with TF-IDF scoring, in your browser. It selects sentences, it does not rewrite them.</p>
+<h2>Text Summarizer</h2>
+<p>Paste text and get a short AI summary, or summarize a PDF in your browser with the offline mode below.</p>
+<h3>Summarize pasted text with AI</h3>
+<label>Text to summarize <textarea id="summaryAiText" rows="8" placeholder="Paste your text here"></textarea></label>
+<p class="file-limit-note" id="summaryAiCount">0 / 3,000 characters</p>
+<label>Summary length <select id="summaryAiLength"><option value="short">Short, 2 to 3 sentences</option><option value="medium" selected>Medium</option><option value="points">Bullet points</option></select></label>
+<button id="summaryAiBtn" type="button" class="btn-primary">Summarize with AI</button>
+<button id="summaryAiClearBtn" type="button" class="btn-secondary">Clear</button>
+<p class="file-limit-note">AI mode sends your pasted text to Google Gemini to write the summary, so do not paste private or secret text. The PDF mode below works fully in your browser and uploads nothing.</p>
+<p class="status" id="summaryAiStatus" aria-live="polite"></p>
+<pre id="summaryAiOutput" class="output-box"></pre>
+<button id="summaryAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Summary</button>
+<h3>Summarize a PDF in your browser (offline)</h3>
+<p>No AI server is used in this mode. It picks the most important sentences from the extracted text with TF-IDF scoring, in your browser. It selects sentences, it does not rewrite them.</p>
 <input id="summaryInput" type="file" accept="application/pdf">
 <label>Sentences <input id="summaryCount" type="range" min="1" max="10" value="5"> <span id="summaryCountLabel">5</span></label>
 <label>Style <select id="summaryMode"><option value="points" selected>Key points — bullet list</option><option value="paragraph">Paragraph — sentences in order</option></select></label>
@@ -1032,7 +1044,20 @@ ws_replace("tool-summary", '''<div class="workspace-tool" id="tool-summary">
 </div>''')
 
 ws_replace("tool-translate", '''<div class="workspace-tool" id="tool-translate">
-<h2>Translate Helper</h2>
+<h2>English to Urdu Translator</h2>
+<p>Translate pasted text between English and Urdu with AI, or check common document words in a PDF with the offline glossary below.</p>
+<h3>Translate pasted text with AI</h3>
+<label>Text to translate <textarea id="translateAiText" rows="6" dir="auto" placeholder="Type or paste your text here"></textarea></label>
+<p class="file-limit-note" id="translateAiCount">0 / 2,000 characters</p>
+<label>Direction <select id="translateAiDir"><option value="en-ur" selected>English to Urdu</option><option value="ur-en">Urdu to English</option></select></label>
+<button id="translateAiSwapBtn" type="button" class="btn-secondary">Swap direction</button>
+<button id="translateAiBtn" type="button" class="btn-primary">Translate with AI</button>
+<button id="translateAiClearBtn" type="button" class="btn-secondary">Clear</button>
+<p class="file-limit-note">AI mode sends your pasted text to Google Gemini to translate it, so do not paste private or secret text. The PDF glossary mode below works fully in your browser and uploads nothing.</p>
+<p class="status" id="translateAiStatus" aria-live="polite"></p>
+<pre id="translateAiOutput" class="output-box" dir="auto"></pre>
+<button id="translateAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Translation</button>
+<h3>Check document words in a PDF (offline)</h3>
 <p>Matches common document words (invoice, total, date, payment and similar) against a fixed glossary of 77 English–Urdu terms, in your browser. This is glossary matching only, not full translation: sentences and words outside the list are left as they are, and no text is sent to a translation service.</p>
 <input id="translateInput" type="file" accept="application/pdf">
 <label>Direction <select id="translateDir"><option value="en-ur" selected>English to Urdu</option><option value="ur-en">Urdu to English</option></select></label>
@@ -1912,6 +1937,8 @@ def page_scripts(libs, slug=None):
 # blanket "not uploaded" claim. Every other tool keeps the standard callout.
 PRIVACY_CALLOUT_OVERRIDE = {
     "speech-to-text": "Speech to Text listens through your browser's speech recognition, and your browser may send the audio to its own speech service to turn it into text, so do not dictate private or secret words. You do not need an account.",
+    "local-summarizer": "The PDF mode of Text Summarizer runs in your browser and your file is not uploaded. The AI mode is different: text you paste and send with the Summarize with AI button goes to Google Gemini to write the summary, so do not paste private or secret text. You do not need an account.",
+    "translate-helper": "The PDF glossary mode of English to Urdu Translator runs in your browser and your file is not uploaded. The AI mode is different: text you paste and send with the Translate with AI button goes to Google Gemini to translate it, so do not paste private or secret text. You do not need an account.",
 }
 
 def tool_page(t):
@@ -2490,7 +2517,7 @@ def build_sw():
                 "/assets/fonts/inter-var.woff2", "/assets/fonts/plus-jakarta-var.woff2",
                 "/assets/fonts/noto-nastaliq-urdu.woff2", "/assets/og-image.png", "/favicon.svg"]
     sw = '''/* AK Premium service worker (v18). Generated by build.py; do not hand-edit. */
-const CACHE = "ak-premium-v41";
+const CACHE = "ak-premium-v42";
 const PRECACHE = %s;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
