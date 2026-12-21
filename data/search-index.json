@@ -385,10 +385,13 @@
   },
   {
    "slug": "local-summarizer",
-   "title": "Local Summarizer",
-   "short": "Key sentences, in your browser.",
+   "title": "Text Summarizer",
+   "short": "AI summary for pasted text, PDF summary offline.",
    "category": "pdf",
    "keywords": [
+    "summarize text online",
+    "ai summarizer",
+    "text summarizer",
     "summarize pdf",
     "summary",
     "tldr"
@@ -400,12 +403,15 @@
   },
   {
    "slug": "translate-helper",
-   "title": "Translate Helper",
-   "short": "Extract text ready to translate.",
+   "title": "English to Urdu Translator",
+   "short": "Translate text with AI, check PDF words offline.",
    "category": "pdf",
    "keywords": [
-    "translate pdf",
-    "translation"
+    "english to urdu translation",
+    "urdu translator",
+    "english to urdu translator",
+    "urdu to english translation",
+    "translate pdf"
    ],
    "icon": "i-languages",
    "iconClass": "",
