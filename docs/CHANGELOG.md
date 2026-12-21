@@ -1,5 +1,9 @@
 # AK Premium — Changelog
 
+## v43 — 21 December 2026 (homepage search finds every tool)
+
+- The homepage search box now finds all 125 tools. Before this fix it only searched the cards visible on the homepage, and each category section shows just its top 8 tools, so tools further down a category list (for example the Text Summarizer and the English to Urdu Translator) returned no results even though they exist. The homepage now also carries the remaining tools in a section that stays hidden until a search matches one of them, so the page looks exactly the same when you are not searching.
+
 ## v42 — 21 December 2026 (AI starter: Text Summarizer + English to Urdu Translator)
 
 - Two tools gain an optional AI mode, powered by Google Gemini through a small server proxy, so no API key is needed and there are no extra steps: the Text Summarizer can now write a real summary of pasted text (up to 3,000 characters), and the English to Urdu Translator can now translate pasted text both ways, English to Urdu and Urdu to English (up to 2,000 characters), with a swap button and correct right-to-left display for Urdu.
