@@ -120,7 +120,7 @@ async function handler(req, res) {
   const direction = DIRECTIONS.includes(body.direction) ? body.direction : "en-ur";
   const length = LENGTHS.includes(body.length) ? body.length : "medium";
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = String(process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return send(res, 503, {
       error: "not_configured",
@@ -137,30 +137,43 @@ async function handler(req, res) {
     });
   }
 
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  const url =
-    "https://generativelanguage.googleapis.com/v1beta/models/" +
-    encodeURIComponent(model) + ":generateContent";
+  const model = String(process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
+  const requestBody = JSON.stringify({
+    systemInstruction: { parts: [{ text: systemInstruction(tool, { direction, length }) }] },
+    contents: [{ role: "user", parts: [{ text: "<<<TEXT>>>\n" + text + "\n<<<END TEXT>>>" }] }],
+    generationConfig: { temperature: 0.3, maxOutputTokens: 2048 }
+  });
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25000);
+  async function callGoogle(modelName) {
+    const url =
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+      encodeURIComponent(modelName) + ":generateContent";
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    try {
+      return await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: requestBody,
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   let googleRes;
   try {
-    googleRes = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemInstruction(tool, { direction, length }) }] },
-        contents: [{ role: "user", parts: [{ text: "<<<TEXT>>>\n" + text + "\n<<<END TEXT>>>" }] }],
-        generationConfig: { temperature: 0.3, maxOutputTokens: 800 }
-      }),
-      signal: controller.signal
-    });
+    googleRes = await callGoogle(model);
+    /* If the configured model name is not available to this key, Google
+       answers 404. Retry once with a widely available free-tier model. */
+    if (googleRes.status === 404 && model !== "gemini-2.0-flash") {
+      googleRes = await callGoogle("gemini-2.0-flash");
+    }
   } catch (e) {
-    clearTimeout(timer);
     if (e && e.name === "AbortError") {
       return send(res, 504, {
         error: "timeout",
@@ -172,7 +185,6 @@ async function handler(req, res) {
       message: "The AI service could not be reached. Please try again, or use the offline mode below."
     });
   }
-  clearTimeout(timer);
 
   if (googleRes.status === 429) {
     return send(res, 429, {
@@ -181,8 +193,20 @@ async function handler(req, res) {
     });
   }
   if (!googleRes.ok) {
+    /* Safe diagnostic only: Google's HTTP status and error status enum
+       (for example PERMISSION_DENIED). Never the key, never user text. */
+    let detail = "google_" + googleRes.status;
+    try {
+      const errData = await googleRes.json();
+      const status = errData && errData.error && errData.error.status;
+      if (typeof status === "string" && /^[A-Z_]+$/.test(status)) {
+        detail += "_" + status;
+      }
+    } catch (e) { /* keep the status-only detail */ }
+    console.error("ai proxy: google error " + detail);
     return send(res, 502, {
       error: "ai_unavailable",
+      detail: detail,
       message: "The AI service returned an error. Please try again, or use the offline mode below."
     });
   }
