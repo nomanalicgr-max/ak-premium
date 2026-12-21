@@ -511,6 +511,8 @@ function filterCards() {
     // search count uses distinct tools, not card elements.
     if (show) { visible++; const slug = card.dataset.slug || card.dataset.target; if (slug) seenSlugs.add(slug); const sec = card.closest(".tool-section"); if (sec) sectionsWithVisible.add(sec.id); }
   });
+  const searchAll = $("section-search-all");
+  if (searchAll) searchAll.hidden = !(query && sectionsWithVisible.has("section-search-all"));
   if (searchStatus) {
     // Search status from the UI strings (Global shell, locales/en.json).
     const tpl = (window.AK_STRINGS && window.AK_STRINGS.search && window.AK_STRINGS.search.found) || "Found {n} tool(s) matching \"{q}\".";
