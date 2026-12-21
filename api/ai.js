@@ -149,7 +149,7 @@ async function handler(req, res) {
       "https://generativelanguage.googleapis.com/v1beta/models/" +
       encodeURIComponent(modelName) + ":generateContent";
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 25000);
+    const timer = setTimeout(() => controller.abort(), 50000);
     try {
       return await fetch(url, {
         method: "POST",
@@ -171,7 +171,7 @@ async function handler(req, res) {
     /* If the configured model name is not available to this key, Google
        answers 404. Walk a short fallback list of free-tier flash models
        (the -latest alias tracks whatever flash model is current). */
-    const fallbacks = ["gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+    const fallbacks = ["gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.0-flash"];
     for (const fallback of fallbacks) {
       if (googleRes.status !== 404) break;
       if (fallback === model) continue;
