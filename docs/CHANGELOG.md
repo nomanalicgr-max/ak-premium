@@ -1,5 +1,11 @@
 # AK Premium — Changelog
 
+## v42 — 21 December 2026 (AI starter: Text Summarizer + English to Urdu Translator)
+
+- Two tools gain an optional AI mode, powered by Google Gemini through a small server proxy, so no API key is needed and there are no extra steps: the Text Summarizer can now write a real summary of pasted text (up to 3,000 characters), and the English to Urdu Translator can now translate pasted text both ways, English to Urdu and Urdu to English (up to 2,000 characters), with a swap button and correct right-to-left display for Urdu.
+- The existing offline modes are unchanged: summarising a PDF and translating a PDF still run fully in the browser with no upload, exactly as before. Only text pasted into the AI box is sent, and it goes to Google Gemini, so private or secret text should not be pasted there. Each tool page now says this plainly.
+- Honest limits kept: AI mode runs on a free daily limit with a per-visitor hourly cap, so late in the day it may ask you to try again tomorrow while the offline modes keep working. AI summaries and translations can still make mistakes, so important text should be checked.
+
 ## v41 — 18 December 2026 (Formula Explainer 60-function dictionary)
 
 - The Formula Explainer now explains 60 Excel functions in plain words, up from 8: maths and stats (SUM, SUMIF, SUMIFS, AVERAGE, AVERAGEIF, COUNT, COUNTA, COUNTIF, COUNTIFS, MAX, MIN, ROUND), lookup and reference (VLOOKUP, XLOOKUP, INDEX, MATCH, XMATCH, CHOOSE, INDIRECT, OFFSET), text (TEXT, LEN, LEFT, RIGHT, MID, FIND, SEARCH, CONCAT, TEXTJOIN, TRIM), date and time (TODAY, DATE, YEAR, MONTH, DAY, EOMONTH, DATEDIF, NETWORKDAYS), logical (IF, IFS, AND, OR, IFERROR, IFNA, SWITCH), dynamic arrays (FILTER, SORT, UNIQUE, SEQUENCE, LET, LAMBDA, TAKE, DROP) and financial (PMT, FV, PV, NPV, IRR, RATE, NPER). Each function gets a one-line explanation and a small example, and function names are now recognised in lower case too, so =sum(a1:a10) explains SUM.

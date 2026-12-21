@@ -89,6 +89,95 @@ if (translateDownloadBtn) translateDownloadBtn.addEventListener("click", () => {
   downloadText(translateLastText, "ak-premium-for-translation.txt");
   setStatus("translatePdfStatus", "Done. Extracted text downloaded, ready to translate elsewhere.");
 });
+/* v42 AI starter: paste-text English <-> Urdu translation via /api/ai
+   (Gemini proxy). Only pasted text is sent, and only when the AI button
+   is pressed. The PDF glossary mode above stays fully in the browser.
+   The request helper is duplicated per AI tool so each copy routes to
+   its own tool bundle and core does not grow. */
+
+function translateAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline mode below still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again tomorrow, or use the offline mode below.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode below.";
+  if (code === "too_long") return "This text is too long for the free AI mode (limit 2,000 characters). Please shorten it, or use the offline PDF mode below.";
+  if (code === "too_short") return "Please type or paste some text to translate.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode below.";
+}
+
+async function translateAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const translateAiText = $("translateAiText");
+if (translateAiText) translateAiText.addEventListener("input", () => {
+  const count = $("translateAiCount");
+  if (count) count.textContent = translateAiText.value.length.toLocaleString("en-US") + " / 2,000 characters";
+});
+
+const translateAiBtn = $("translateAiBtn");
+let translateAiLastText = "";
+if (translateAiBtn) translateAiBtn.addEventListener("click", async () => {
+  const text = (($("translateAiText") || {}).value || "").trim();
+  if (text.length < 2) { setError("translateAiStatus", "Please type or paste some text to translate."); return; }
+  if (text.length > 2000) { setError("translateAiStatus", translateAiErrorMessage("too_long")); return; }
+  const direction = $("translateAiDir") ? $("translateAiDir").value : "en-ur";
+  translateAiBtn.disabled = true;
+  setStatus("translateAiStatus", "Translating with AI...");
+  try {
+    const out = await translateAiRequest({ tool: "translate", text, direction });
+    if (out.error) { setError("translateAiStatus", translateAiErrorMessage(out.error)); return; }
+    translateAiLastText = out.result;
+    const box = $("translateAiOutput");
+    box.textContent = translateAiLastText;
+    box.setAttribute("dir", direction === "en-ur" ? "rtl" : "ltr");
+    box.setAttribute("lang", direction === "en-ur" ? "ur" : "en");
+    if ($("translateAiCopyBtn")) $("translateAiCopyBtn").style.display = "";
+    setStatus("translateAiStatus", "Done. AI translation shown above. Check important wording before using it.");
+  } finally { translateAiBtn.disabled = false; }
+});
+
+const translateAiSwapBtn = $("translateAiSwapBtn");
+if (translateAiSwapBtn) translateAiSwapBtn.addEventListener("click", () => {
+  const dir = $("translateAiDir");
+  if (dir) dir.value = dir.value === "en-ur" ? "ur-en" : "en-ur";
+  if (translateAiLastText && $("translateAiText")) {
+    $("translateAiText").value = translateAiLastText;
+    const count = $("translateAiCount");
+    if (count) count.textContent = translateAiLastText.length.toLocaleString("en-US") + " / 2,000 characters";
+    if ($("translateAiOutput")) $("translateAiOutput").textContent = "";
+    if ($("translateAiCopyBtn")) $("translateAiCopyBtn").style.display = "none";
+    translateAiLastText = "";
+  }
+  setStatus("translateAiStatus", "");
+});
+
+const translateAiCopyBtn = $("translateAiCopyBtn");
+if (translateAiCopyBtn) translateAiCopyBtn.addEventListener("click", () => {
+  if (!translateAiLastText) { setError("translateAiStatus", "Translate some text first, then copy the translation."); return; }
+  copyTextToClipboard(translateAiLastText, "translateAiStatus", "Done. Translation copied to clipboard.");
+});
+
+const translateAiClearBtn = $("translateAiClearBtn");
+if (translateAiClearBtn) translateAiClearBtn.addEventListener("click", () => {
+  if ($("translateAiText")) $("translateAiText").value = "";
+  if ($("translateAiCount")) $("translateAiCount").textContent = "0 / 2,000 characters";
+  if ($("translateAiOutput")) $("translateAiOutput").textContent = "";
+  if ($("translateAiCopyBtn")) $("translateAiCopyBtn").style.display = "none";
+  translateAiLastText = "";
+  setStatus("translateAiStatus", "");
+});
 
 
 /* More dropdown: horizontal panel, closes on selection or outside click */

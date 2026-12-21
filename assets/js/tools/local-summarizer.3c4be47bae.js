@@ -67,6 +67,77 @@ if (summaryDownloadBtn) summaryDownloadBtn.addEventListener("click", () => {
   downloadText(summaryLastText, "ak-premium-summary.txt");
   setStatus("summaryPdfStatus", "Done. Summary downloaded as ak-premium-summary.txt.");
 });
+/* v42 AI starter: paste-text summarizer via /api/ai (Gemini proxy).
+   Only pasted text is sent, and only when the AI button is pressed.
+   The PDF mode above stays fully in the browser. The request helper is
+   duplicated per AI tool so each copy routes to its own tool bundle
+   and core does not grow. */
+
+function summaryAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline mode below still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again tomorrow, or use the offline mode below.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode below.";
+  if (code === "too_long") return "This text is too long for the free AI mode (limit 3,000 characters). Please shorten it, or use the offline PDF mode below.";
+  if (code === "too_short") return "Please paste a longer text to summarize.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode below.";
+}
+
+async function summaryAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const summaryAiText = $("summaryAiText");
+if (summaryAiText) summaryAiText.addEventListener("input", () => {
+  const count = $("summaryAiCount");
+  if (count) count.textContent = summaryAiText.value.length.toLocaleString("en-US") + " / 3,000 characters";
+});
+
+const summaryAiBtn = $("summaryAiBtn");
+let summaryAiLastText = "";
+if (summaryAiBtn) summaryAiBtn.addEventListener("click", async () => {
+  const text = (($("summaryAiText") || {}).value || "").trim();
+  if (text.length < 20) { setError("summaryAiStatus", "Please paste a longer text to summarize."); return; }
+  if (text.length > 3000) { setError("summaryAiStatus", summaryAiErrorMessage("too_long")); return; }
+  const length = $("summaryAiLength") ? $("summaryAiLength").value : "medium";
+  summaryAiBtn.disabled = true;
+  setStatus("summaryAiStatus", "Summarizing with AI...");
+  try {
+    const out = await summaryAiRequest({ tool: "summarize", text, length });
+    if (out.error) { setError("summaryAiStatus", summaryAiErrorMessage(out.error)); return; }
+    summaryAiLastText = out.result;
+    $("summaryAiOutput").textContent = summaryAiLastText;
+    if ($("summaryAiCopyBtn")) $("summaryAiCopyBtn").style.display = "";
+    setStatus("summaryAiStatus", "Done. AI summary shown above. Check it against your original text before using it.");
+  } finally { summaryAiBtn.disabled = false; }
+});
+
+const summaryAiCopyBtn = $("summaryAiCopyBtn");
+if (summaryAiCopyBtn) summaryAiCopyBtn.addEventListener("click", () => {
+  if (!summaryAiLastText) { setError("summaryAiStatus", "Summarize some text first, then copy the summary."); return; }
+  copyTextToClipboard(summaryAiLastText, "summaryAiStatus", "Done. Summary copied to clipboard.");
+});
+
+const summaryAiClearBtn = $("summaryAiClearBtn");
+if (summaryAiClearBtn) summaryAiClearBtn.addEventListener("click", () => {
+  if ($("summaryAiText")) $("summaryAiText").value = "";
+  if ($("summaryAiCount")) $("summaryAiCount").textContent = "0 / 3,000 characters";
+  if ($("summaryAiOutput")) $("summaryAiOutput").textContent = "";
+  if ($("summaryAiCopyBtn")) $("summaryAiCopyBtn").style.display = "none";
+  summaryAiLastText = "";
+  setStatus("summaryAiStatus", "");
+});
 /* Glossary-based translation of common document terms. Fixed word list
    only: terms found in the extracted text are matched (English by word,
    Urdu by substring) and returned in first-appearance order. This is NOT

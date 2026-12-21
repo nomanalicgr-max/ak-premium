@@ -1,8 +1,8 @@
-/* AK Premium v4 - client-side application logic.
-   AK Premium runs entirely in the browser. No file is uploaded by AK Premium.
-   Site settings live in /config.js (SITE_NAME, SITE_URL, CONTACT_EMAIL,
-   ADSENSE_CLIENT_ID, GA_MEASUREMENT_ID). Ads and analytics stay disabled
-   while their IDs are empty, and consent-gated by common.js. */
+/* AK Premium v4 - client-side application logic. Runs in the browser;
+   no file is uploaded. Exception (v42): AI buttons send pasted text to
+   /api/ai -> Google Gemini, only when pressed. Settings: /config.js
+   (SITE_NAME, SITE_URL, CONTACT_EMAIL, ADSENSE_CLIENT_ID,
+   GA_MEASUREMENT_ID). Ads/analytics disabled while IDs empty. */
 const AK_CFG = window.AK_CONFIG || {};
 
 /* ---------- helpers ---------- */
@@ -4431,7 +4431,11 @@ LIVE_CALCS.forEach((c) => {
     // Convert button must not wait for one either (the handler guards
     // "no file and no pasted text"). Found by the v39 harness: without
     // this the button stayed disabled and the paste flow never ran.
-    if (btn.id === "createPdfBtn" || btn.id === "formsPdfBtn" || btn.id === "htmlToPdfBtn" || btn.id === "csvExcelBtn" || btn.id === "qrBtn" || btn.id === "paletteBtn" || btn.id === "invoicePdfBtn" || btn.id === "resumeBtn" || btn.id === "receiptPdfBtn" || btn.id === "quotePdfBtn" || btn.id === "base64EncodeBtn" || btn.id === "csvJsonBtn") return;
+    // Text Summarizer and English to Urdu Translator (v42): the first
+    // primary button is the paste-text AI button, which needs no file.
+    // Their PDF buttons below stay clickable and their handlers guard
+    // "please select a PDF file first" instead.
+    if (btn.id === "createPdfBtn" || btn.id === "formsPdfBtn" || btn.id === "htmlToPdfBtn" || btn.id === "csvExcelBtn" || btn.id === "qrBtn" || btn.id === "paletteBtn" || btn.id === "invoicePdfBtn" || btn.id === "resumeBtn" || btn.id === "receiptPdfBtn" || btn.id === "quotePdfBtn" || btn.id === "base64EncodeBtn" || btn.id === "csvJsonBtn" || btn.id === "summaryAiBtn" || btn.id === "translateAiBtn") return;
     const update = () => { btn.disabled = !(fileInput.files && fileInput.files.length); };
     fileInput.addEventListener("change", update);
     update();

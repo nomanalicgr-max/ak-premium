@@ -279,6 +279,8 @@ body.tool-page .workspace{max-width:760px;margin-inline:auto}
 .workspace-tool.active{display:block}
 body.tool-page .workspace-tool{display:block}
 .workspace-tool h2{margin:0 0 var(--s-3);font-size:1.125rem;line-height:1.35}
+.workspace-tool h3{margin:var(--s-4) 0 var(--s-2);font-size:1rem;line-height:1.35}
+.workspace-tool h2 + h3{margin-top:0}
 .workspace-empty{color:var(--muted);text-align:center;padding:var(--s-3) 0}
 .status{color:var(--muted);min-height:1.4em;word-break:break-word;font-size:.875rem}
 .file-limit-note{font-size:.875rem;color:var(--muted)}
