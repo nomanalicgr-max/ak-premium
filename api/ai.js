@@ -138,31 +138,45 @@ async function handler(req, res) {
   }
 
   const model = String(process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
-  const requestBody = JSON.stringify({
-    systemInstruction: { parts: [{ text: systemInstruction(tool, { direction, length }) }] },
-    contents: [{ role: "user", parts: [{ text: "<<<TEXT>>>\n" + text + "\n<<<END TEXT>>>" }] }],
-    generationConfig: { temperature: 0.3, maxOutputTokens: 2048 }
-  });
+  function requestBody(thinkingOff) {
+    const generationConfig = { temperature: 0.3, maxOutputTokens: 2048 };
+    /* These are simple jobs; a thinking model can spend a minute
+       reasoning before answering. Ask it not to. Some models reject
+       this option, so the caller retries without it on a 400. */
+    if (thinkingOff) generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    return JSON.stringify({
+      systemInstruction: { parts: [{ text: systemInstruction(tool, { direction, length }) }] },
+      contents: [{ role: "user", parts: [{ text: "<<<TEXT>>>\n" + text + "\n<<<END TEXT>>>" }] }],
+      generationConfig: generationConfig
+    });
+  }
 
+  let lastModel = model;
   async function callGoogle(modelName) {
+    lastModel = modelName;
     const url =
       "https://generativelanguage.googleapis.com/v1beta/models/" +
       encodeURIComponent(modelName) + ":generateContent";
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 50000);
-    try {
-      return await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        },
-        body: requestBody,
-        signal: controller.signal
-      });
-    } finally {
-      clearTimeout(timer);
+    async function attempt(thinkingOff) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 50000);
+      try {
+        return await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: requestBody(thinkingOff),
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(timer);
+      }
     }
+    const res = await attempt(true);
+    if (res.status === 400) return attempt(false);
+    return res;
   }
 
   let googleRes;
@@ -179,8 +193,10 @@ async function handler(req, res) {
     }
   } catch (e) {
     if (e && e.name === "AbortError") {
+      console.error("ai proxy: timeout on model " + lastModel);
       return send(res, 504, {
         error: "timeout",
+        detail: "timeout_" + lastModel,
         message: "The AI service took too long to answer. Please try again."
       });
     }
