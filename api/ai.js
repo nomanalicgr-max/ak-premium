@@ -138,12 +138,14 @@ async function handler(req, res) {
   }
 
   const model = String(process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
-  function requestBody(thinkingOff) {
+  function requestBody(thinking) {
     const generationConfig = { temperature: 0.3, maxOutputTokens: 2048 };
     /* These are simple jobs; a thinking model can spend a minute
-       reasoning before answering. Ask it not to. Some models reject
-       this option, so the caller retries without it on a 400. */
-    if (thinkingOff) generationConfig.thinkingConfig = { thinkingBudget: 0 };
+       reasoning before answering. Ask it not to. Newer models take
+       thinkingLevel, older ones thinkingBudget; some reject both, so
+       the caller walks these variants on a 400. */
+    if (thinking === "level") generationConfig.thinkingConfig = { thinkingLevel: "minimal" };
+    if (thinking === "budget") generationConfig.thinkingConfig = { thinkingBudget: 0 };
     return JSON.stringify({
       systemInstruction: { parts: [{ text: systemInstruction(tool, { direction, length }) }] },
       contents: [{ role: "user", parts: [{ text: "<<<TEXT>>>\n" + text + "\n<<<END TEXT>>>" }] }],
@@ -151,58 +153,76 @@ async function handler(req, res) {
     });
   }
 
+  /* Model names available to a key change over time: a name the key
+     cannot use answers 404, and a heavy model can answer too slowly.
+     Walk this list until one answers; lite models first because they
+     are fast, the -latest alias last because it tracks the current
+     (possibly heavy) flash model. */
+  const models = [model, "gemini-3-flash-lite", "gemini-flash-lite-latest",
+    "gemini-2.5-flash-lite", "gemini-3-flash", "gemini-flash-latest"]
+    .filter((name, i, all) => all.indexOf(name) === i);
+  const deadline = Date.now() + 55000;
   let lastModel = model;
-  async function callGoogle(modelName) {
+  let googleRes = null;
+  let timedOut = false;
+
+  for (const modelName of models) {
     lastModel = modelName;
     const url =
       "https://generativelanguage.googleapis.com/v1beta/models/" +
       encodeURIComponent(modelName) + ":generateContent";
-    async function attempt(thinkingOff) {
+    let gRes = null;
+    for (const thinking of ["level", "budget", "none"]) {
+      const remaining = deadline - Date.now();
+      if (remaining < 3000) break;
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 50000);
+      const timer = setTimeout(() => controller.abort(), Math.min(18000, remaining));
       try {
-        return await fetch(url, {
+        gRes = await fetch(url, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "x-goog-api-key": apiKey
           },
-          body: requestBody(thinkingOff),
+          body: requestBody(thinking),
           signal: controller.signal
         });
-      } finally {
+      } catch (e) {
         clearTimeout(timer);
+        if (e && e.name === "AbortError") {
+          timedOut = true;
+          gRes = null;
+          break; /* too slow: try the next model */
+        }
+        return send(res, 502, {
+          error: "ai_unavailable",
+          message: "The AI service could not be reached. Please try again, or use the offline mode below."
+        });
       }
+      clearTimeout(timer);
+      if (gRes.status !== 400) break;
+      /* 400: this model rejects that thinking option; try the next. */
     }
-    const res = await attempt(true);
-    if (res.status === 400) return attempt(false);
-    return res;
+    if (!gRes) continue;
+    googleRes = gRes;
+    if (gRes.status !== 404) break;
+    googleRes = null; /* 404: name not available to this key; next model */
   }
 
-  let googleRes;
-  try {
-    googleRes = await callGoogle(model);
-    /* If the configured model name is not available to this key, Google
-       answers 404. Walk a short fallback list of free-tier flash models
-       (the -latest alias tracks whatever flash model is current). */
-    const fallbacks = ["gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.0-flash"];
-    for (const fallback of fallbacks) {
-      if (googleRes.status !== 404) break;
-      if (fallback === model) continue;
-      googleRes = await callGoogle(fallback);
-    }
-  } catch (e) {
-    if (e && e.name === "AbortError") {
-      console.error("ai proxy: timeout on model " + lastModel);
+  if (!googleRes) {
+    if (timedOut) {
+      console.error("ai proxy: timeout, last model " + lastModel);
       return send(res, 504, {
         error: "timeout",
         detail: "timeout_" + lastModel,
         message: "The AI service took too long to answer. Please try again."
       });
     }
+    console.error("ai proxy: no model available, last tried " + lastModel);
     return send(res, 502, {
       error: "ai_unavailable",
-      message: "The AI service could not be reached. Please try again, or use the offline mode below."
+      detail: "google_404_NOT_FOUND",
+      message: "The AI service returned an error. Please try again, or use the offline mode below."
     });
   }
 
