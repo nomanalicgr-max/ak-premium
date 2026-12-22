@@ -1,11 +1,35 @@
 {
   "hubs": [
     {
+      "category": "ai",
+      "title": "AI Tools",
+      "url": "/ai-tools",
+      "intro": "AK Premium has 3 free AI tools: a Text Summarizer, an English to Urdu Translator and a Paraphrasing Tool. Paste your text, press one button, and the AI does the work, with no sign-up and no API key to add. In AI mode the pasted text is sent to Google Gemini, so private or secret text should not be pasted there. Each tool also has an offline mode that runs fully in your browser: summarising a PDF, translating a PDF, and a basic synonym rephrase. AI mode runs on a free daily limit, so late in the day it may ask you to try again tomorrow while the offline modes keep working.",
+      "faqs": [
+        [
+          "Are the AI tools free?",
+          "Yes. All 3 AI tools are free to use, with no sign-up, no account and no API key to add."
+        ],
+        [
+          "Does my text leave my browser?",
+          "In AI mode, yes. Text pasted into the AI box is sent to Google Gemini when you press the AI button. The offline modes in all three tools run fully in your browser and upload nothing."
+        ],
+        [
+          "What happens when the daily AI limit ends?",
+          "AI mode runs on a free daily limit. When it is finished for the day, the tool says so plainly and you can try again tomorrow. The offline modes keep working at any time."
+        ],
+        [
+          "Which AI tool should I start with?",
+          "Text Summarizer for a short version of long text, English to Urdu Translator for translation both ways, and Paraphrasing Tool to rewrite text in fresh words."
+        ]
+      ]
+    },
+    {
       "category": "pdf",
       "faqs": [
         [
           "Are the PDF tools free?",
-          "Yes. All 37 PDF tools are free to use in your browser, with no sign-up and no account."
+          "Yes. All 35 PDF tools are free to use in your browser, with no sign-up and no account."
         ],
         [
           "Do my PDF files get uploaded?",
@@ -20,7 +44,7 @@
           "Each file can be up to 50 MB. Very large files, and Strong compression or Redact, work best on a desktop because they use more memory."
         ]
       ],
-      "intro": "AK Premium has 37 free PDF tools that run entirely in your browser. Merge several PDFs into one, split a PDF into separate pages, compress a large file, or convert a PDF to text, images or Markdown. For Word, Excel and PowerPoint conversions, use the Convert tools hub (/convert-tools). You can also protect a PDF with a password, unlock one you own, sign it, redact text, rotate or crop pages, add page numbers and watermarks, repair a damaged file, compare two PDFs, and extract text with OCR. Nothing is uploaded to a server and there is no sign-up; files are processed on your device, up to 50 MB each. Two honest limits: the Word, Excel and PowerPoint conversions on the Convert tools hub extract text only, and files converted back to PDF there are basic conversions that do not preserve exact layout.",
+      "intro": "AK Premium has 35 free PDF tools that run entirely in your browser. Merge several PDFs into one, split a PDF into separate pages, compress a large file, or convert a PDF to text, images or Markdown. For Word, Excel and PowerPoint conversions, use the Convert tools hub (/convert-tools). You can also protect a PDF with a password, unlock one you own, sign it, redact text, rotate or crop pages, add page numbers and watermarks, repair a damaged file, compare two PDFs, and extract text with OCR. Nothing is uploaded to a server and there is no sign-up; files are processed on your device, up to 50 MB each. Two honest limits: the Word, Excel and PowerPoint conversions on the Convert tools hub extract text only, and files converted back to PDF there are basic conversions that do not preserve exact layout.",
       "title": "PDF Tools",
       "url": "/pdf-tools"
     },
@@ -76,15 +100,15 @@
       "category": "text",
       "title": "Text Tools",
       "url": "/text-tools",
-      "intro": "AK Premium has 13 free text tools. Most run entirely in your browser; the Paraphrasing Tool AI mode sends pasted text to Google Gemini, and its basic offline rephrase stays in your browser. Count characters and words, check readability, see which words you use most, sort lines, remove duplicates, find and replace, make placeholder text, preview Markdown, style text with Unicode letters, or hear text read aloud. Paste your text in the box and the result appears at once; there is no sign-up, and apart from that AI mode nothing is uploaded to a server. The tools take text, not files, so there is no file size limit. Two honest limits: the readability score is an estimate from a rule, not a dictionary, and styled Unicode text may show as boxes on old devices that lack the right fonts.",
+      "intro": "AK Premium has 12 free text tools that run entirely in your browser. Count characters and words, check readability, see which words you use most, sort lines, remove duplicates, find and replace, make placeholder text, preview Markdown, style text with Unicode letters, or hear text read aloud. Paste your text in the box and the result appears at once; there is no sign-up and nothing is uploaded to a server. The tools take text, not files, so there is no file size limit. Two honest limits: the readability score is an estimate from a rule, not a dictionary, and styled Unicode text may show as boxes on old devices that lack the right fonts.",
       "faqs": [
         [
           "Are the text tools free?",
-          "Yes. All 13 text tools are free to use, with no sign-up and no account."
+          "Yes. All 12 text tools are free to use, with no sign-up and no account."
         ],
         [
           "Do my texts leave my browser?",
-          "Almost never. Every text tool processes your words on your device, except the Paraphrasing Tool AI mode, which sends pasted text to Google Gemini when you press its AI button. Its basic offline rephrase stays in your browser."
+          "No. Every text tool processes your words on your device. Nothing is uploaded to a server."
         ],
         [
           "Can I use the text tools on my phone?",

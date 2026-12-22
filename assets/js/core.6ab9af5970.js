@@ -377,6 +377,7 @@ function addWrappedTextPaginated(doc, text) {
    #pdf, #convert, #excel, #image, #everyday, #developer, #calculators,
    #business, #design, #faq. "All Tools" shows everything, no hash. */
 const CATEGORY_SECTIONS = {
+  ai: ["section-ai"],
   pdf: ["section-pdf"],
   convert: ["section-convert"],
   excel: ["section-excel"],
@@ -391,7 +392,7 @@ const CATEGORY_SECTIONS = {
   design: ["section-more"],
   faq: ["section-faq"]
 };
-const ALL_SECTION_IDS = ["section-popular", "section-pakistan", "section-pdf", "section-convert", "section-image", "section-excel", "section-calculators", "section-more", "section-faq"];
+const ALL_SECTION_IDS = ["section-popular", "section-ai", "section-pakistan", "section-pdf", "section-convert", "section-image", "section-excel", "section-calculators", "section-more", "section-faq"];
 function categoryFromHash(hash) {
   const name = String(hash || "").replace(/^#/, "");
   return CATEGORY_SECTIONS[name] ? name : null;
