@@ -2167,10 +2167,10 @@
       "slug": "formula-generator",
       "workspace": "tool-excel-formula",
       "title": {
-        "en": "Formula Generator"
+        "en": "Excel Formula Generator"
       },
       "short": {
-        "en": "Describe it, get a formula."
+        "en": "AI formula from plain words, offline template wizard too."
       },
       "category": "excel",
       "group": "",
@@ -2179,7 +2179,10 @@
         "excel formula",
         "sumif",
         "vlookup",
-        "xlookup"
+        "xlookup",
+        "excel formula ai",
+        "ai formula generator",
+        "formula generator ai"
       ],
       "libs": [
         "formula-parser"
@@ -2189,7 +2192,7 @@
       "wave": 1,
       "status": "published",
       "regions": [],
-      "lastReviewed": "2026-11-24",
+      "lastReviewed": "2026-12-22",
       "related": [
         "formula-explainer",
         "vba-macro-writer",
@@ -2197,36 +2200,36 @@
         "excel-to-csv"
       ],
       "steps": [
-        "Pick the task from the list, for example AVERAGEIF, EOMONTH, RANK, LARGE, ROUND, VLOOKUP with IFERROR, multi-criteria XLOOKUP, or LET.",
-        "Fill in the labelled fields with your own ranges and values.",
-        "Press Generate, copy the formula and paste it into Excel, then read the validation line. To check any formula, paste it in the Check a formula box and press Check Formula.",
-        "Test the formula on a copy of your data first, so a mistake cannot change your real workbook."
+        "Describe what you want the formula to do in the AI box, naming your columns if you know them.",
+        "Press Create Formula with AI, read the formula and the How it works lines, then press Copy Result.",
+        "No AI needed, use the offline wizard below instead: pick a task, fill in the labelled fields and press Generate.",
+        "Paste the formula into Excel and test it on sample data first, so a mistake cannot change your real workbook."
       ],
       "content": {
-        "use": "An Excel formula generator is for the spreadsheet jobs that are easy to describe but hard to write from memory: averaging sales for one city, finding the last day of a month, ranking a list, rounding a price, or looking up a price with a blank cell when there is no match. Pick the task, fill in the labelled fields, and the tool builds the exact formula with a plain-language explanation and an example. Every generated formula is checked before it is shown: brackets must balance, every function name must be a real Excel function, and a formula parser runs over it when it loads.",
-        "tip": "Fill in the fields with your own ranges and values, then read the validation line under the example. If it says a function is not implemented in the in-browser parser, the formula can still be right: LET, XLOOKUP and RANK are real Excel functions that the parser does not run.",
-        "limit": "The tool builds formulas from fixed templates, not from AI. It does not read your workbook and cannot guess your cell addresses. Validation checks brackets, function names and parser errors; it cannot tell whether your ranges hold the data you expect. Always test a formula on a copy of your data first.",
-        "example": "Choosing VLOOKUP with IFERROR, entering A2 as the value, Sheet2!A:B as the table and 2 as the column gives =IFERROR(VLOOKUP(A2, Sheet2!A:B, 2, FALSE), \"\") which shows a blank cell instead of #N/A when there is no match.",
+        "use": "Excel Formula Generator writes the formula for spreadsheet jobs that are easy to describe but hard to write from memory, like total sales for one branch, a price lookup with no error showing, or the last day of a month. Describe what you want in plain words, press Create Formula with AI, and read the formula with short lines explaining each part and where to paste it. If you would rather not use AI, the offline template wizard below builds twenty common formulas from labelled fields, fully in your browser, and checks brackets and function names before showing the result. Both modes are free and need no account.",
+        "tip": "Name your columns in the description, for example sales in column D and branch in column B, so the AI formula uses your real ranges instead of example ones. In the offline wizard, read the validation line under the result before pasting the formula into your workbook.",
+        "limit": "AI mode takes 10 to 600 characters at a time and sends that description to Google Gemini, so do not paste private or secret data. It runs on a free daily limit, so late in the day it may ask you to try again tomorrow. Always test an AI formula on sample data first, because it can use the wrong range or function. The offline wizard builds fixed templates only and cannot guess your cell addresses.",
+        "example": "Describing \"Total sales for Lahore branch only, sales in column D, branch in column B\" returns =SUMIF(B:B, \"Lahore\", D:D) with lines explaining the branch column, the match word and the sales column. The offline wizard with the SUMIF task and the same ranges builds the same formula without AI.",
         "faq": [
           [
-            "Does it write formulas by itself?",
-            "No. The tool uses fixed, parameterized templates. You pick the task and fill in the fields, and it builds the exact formula from those values. It does not guess or learn from your data."
+            "Where does my description go in AI mode?",
+            "The description you type and send with the Create Formula with AI button goes to Google Gemini, which writes the formula. The offline template wizard below is different: it runs in your browser and nothing is uploaded. Do not paste private or secret data into AI mode."
           ],
           [
-            "Why does my formula show an error in Excel?",
-            "The most common reason is a range that does not exist in your sheet, or a sheet name that needs quotes. Check the ranges, and test on a copy of your data."
+            "How much can I describe at once?",
+            "AI mode accepts 10 to 600 characters in one go, and the counter under the box shows your length as you type. One formula per description works best. Name the columns and the condition, and leave out anything the formula does not need."
           ],
           [
-            "Which formulas can it build?",
-            "Twenty. SUMIF, SUMIFS, COUNTIFS, VLOOKUP, XLOOKUP, INDEX plus MATCH, IF, Nested IF, TEXT, DATEDIF, UNIQUE, AVERAGEIF, EOMONTH, RANK, LARGE, SMALL, ROUND, VLOOKUP with IFERROR, XLOOKUP with several criteria, and LET. Pick one from the Task list."
+            "Should I test the AI formula first?",
+            "Yes. Paste it into a copy of your sheet or a few sample rows and check the result by hand before trusting it. AI can pick the wrong range, sheet name or function, and only your own data can show whether the answer is right."
           ],
           [
-            "Does it explain the formula too?",
-            "Yes. The result shows the formula, a plain-language explanation of what each part does, and an example you can follow."
+            "Can I build a formula without AI?",
+            "Yes. The offline wizard below builds twenty formulas, including SUMIF, SUMIFS, COUNTIFS, VLOOKUP, XLOOKUP, INDEX plus MATCH, IF, TEXT, DATEDIF, UNIQUE, AVERAGEIF, EOMONTH, RANK and LET, from labelled fields in your browser. It also checks brackets and function names."
           ]
         ]
       },
-      "meta_description": "Generate Excel formulas from a plain-words description, free in your browser. Describe the task, get the formula."
+      "meta_description": "Describe the Excel formula you need and let AI write it, or build one offline with the template wizard."
     },
     {
       "slug": "formula-explainer",
