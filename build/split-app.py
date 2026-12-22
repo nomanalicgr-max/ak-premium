@@ -352,6 +352,12 @@ TOOL_NAMES = {
     'summaryAiRequest': 'local-summarizer',
     'translateAiErrorMessage': 'translate-helper',
     'translateAiRequest': 'translate-helper',
+    # v44: Paraphrasing Tool. Same pattern as v42: helpers and the
+    # synonym table have no $("...") ids of their own, so route them
+    # (and the offline rephrase) to the paraphrasing-tool bundle.
+    'paraphraseAiErrorMessage': 'paraphrasing-tool',
+    'paraphraseAiRequest': 'paraphrasing-tool',
+    'paraphraseOffline': 'paraphrasing-tool',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but

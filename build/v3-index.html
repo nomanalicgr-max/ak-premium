@@ -1320,6 +1320,21 @@
           <button id="translatePdfBtn" type="button" class="btn-primary">Extract Text for Translation</button>
           <p class="status" id="translatePdfStatus"></p>
         </div>
+        <div class="workspace-tool" id="tool-paraphrase">
+          <h2>Paraphrasing Tool</h2>
+          <p>Paste text and rewrite it in fresh words with AI, or use the basic offline rephrase in your browser.</p>
+          <h3>Paraphrase pasted text with AI</h3>
+          <label>Text to paraphrase <textarea id="paraphraseText" rows="8" placeholder="Paste your text here"></textarea></label>
+          <p class="file-limit-note" id="paraphraseCount">0 / 2,000 characters</p>
+          <label>Mode <select id="paraphraseMode"><option value="standard" selected>Standard, clear and neutral</option><option value="fluent">Fluent, smooth and natural</option><option value="formal">Formal, office and academic</option><option value="simple">Simple, easy words</option><option value="creative">Creative, fresh wording</option></select></label>
+          <button id="paraphraseAiBtn" type="button" class="btn-primary">Paraphrase with AI</button>
+          <button id="paraphraseOfflineBtn" type="button" class="btn-secondary">Basic offline rephrase</button>
+          <button id="paraphraseClearBtn" type="button" class="btn-secondary">Clear</button>
+          <p class="file-limit-note">AI mode sends your pasted text to Google Gemini to rewrite it, so do not paste private or secret text. The basic offline rephrase works fully in your browser and uploads nothing, but it only swaps common words for synonyms.</p>
+          <p class="status" id="paraphraseStatus" aria-live="polite"></p>
+          <pre id="paraphraseOutput" class="output-box"></pre>
+          <button id="paraphraseCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+        </div>
         <div class="workspace-tool" id="tool-jpgtopdf">
           <h2>JPG to PDF</h2>
           <p>Turns JPG images into one PDF, one photo per page.</p>
