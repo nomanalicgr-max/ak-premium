@@ -169,6 +169,8 @@ TOOL_NAMES = {
     'buildResumePdf': 'resume-builder',
     'renderResumePreview': 'resume-builder',
     'resumeAtsCheck': 'resume-builder',
+    'resumeAiErrorMessage': 'resume-builder',
+    'resumeAiRequest': 'resume-builder',
     'passphraseWords': 'password-generator',
     'generatePassword': 'password-generator',
     'generatePassphrase': 'password-generator',
