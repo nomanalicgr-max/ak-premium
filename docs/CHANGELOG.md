@@ -1,5 +1,10 @@
 # AK Premium — Changelog
 
+## v47 — 22 December 2026 (Excel Formula Generator AI mode)
+
+- Excel Formula Generator gains an AI mode: describe the formula you need in plain words, press Create Formula with AI, and read the formula with short How it works lines explaining each part and where to paste it. The offline template wizard below is unchanged and still builds twenty formulas in your browser. The site still has 127 tools.
+- Honest limits kept: in AI mode the description goes to Google Gemini and runs on a free daily limit, so private data should not be pasted there. AI formulas should be tested on sample data first, because a range or function can be wrong.
+
 ## v46 — 22 December 2026 (new Grammar Checker)
 
 - Grammar Checker is the fourth AI tool, in the AI Tools category at the front of the homepage and on the /ai-tools hub. Paste text, press Check Grammar with AI, and read the corrected text with a short list of the main changes. A basic offline check finds double spaces, missing capitals, repeated words and space before punctuation in your browser. The site now has 127 tools.
