@@ -1719,6 +1719,25 @@
    "format": ""
   },
   {
+   "slug": "paraphrasing-tool",
+   "title": "Paraphrasing Tool",
+   "short": "AI rephrasing in five modes, basic offline rephrase too.",
+   "category": "text",
+   "keywords": [
+    "paraphrasing tool",
+    "paraphrase online",
+    "rephrase text",
+    "sentence rewriter",
+    "ai paraphraser",
+    "paraphrase text",
+    "rewrite sentences"
+   ],
+   "icon": "i-replace",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
+  },
+  {
    "slug": "json-to-yaml",
    "title": "JSON to YAML",
    "short": "Convert JSON data into YAML format.",
