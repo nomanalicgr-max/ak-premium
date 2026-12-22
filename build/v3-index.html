@@ -1349,6 +1349,24 @@
         <pre id="grammarOutput" class="output-box"></pre>
         <button id="grammarCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
         </div>
+        <div class="workspace-tool" id="tool-cover-letter">
+        <h2>Cover Letter Generator</h2>
+        <p>Write a cover letter for a job application with AI, or fill a basic offline template letter in your browser.</p>
+        <h3>Write your cover letter with AI</h3>
+        <div class="field-row">
+        <label>Your name <input id="coverName" type="text" placeholder="Your name"></label>
+        <label>Job title <input id="coverTitle" type="text" placeholder="Data Analyst"></label>
+        </div>
+        <label>Company name <input id="coverCompany" type="text" placeholder="Company name"></label>
+        <label>Your experience and key points <textarea id="coverPoints" rows="6" placeholder="Two years of daily sales reports in Excel. Tracked branch stock for 40 branches."></textarea></label>
+        <button id="coverAiBtn" type="button" class="btn-primary">Write Cover Letter with AI</button>
+        <button id="coverOfflineBtn" type="button" class="btn-secondary">Basic offline letter</button>
+        <button id="coverClearBtn" type="button" class="btn-secondary">Clear</button>
+        <p class="file-limit-note">AI mode sends your name, job title, company name and experience points to Google Gemini to write the letter, so do not paste private or secret details. It runs on a free daily limit that can run out. The basic offline letter works fully in your browser and uploads nothing, but it only fills a simple template.</p>
+        <p class="status" id="coverStatus" aria-live="polite"></p>
+        <pre id="coverOutput" class="output-box"></pre>
+        <button id="coverCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+        </div>
         <div class="workspace-tool" id="tool-excel-formula">
         <h2>Excel Formula Generator</h2>
         <p>Describe the formula you need in plain words and let AI write it, or build one offline with the template wizard below.</p>
