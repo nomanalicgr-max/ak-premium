@@ -208,3 +208,73 @@ if (resumeLoadFile) resumeLoadFile.addEventListener("change", () => {
   if (el) el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" || el.type === "color" ? "change" : "input", () => renderResumePreview(resumeFormData()));
 });
 renderResumePreview(resumeFormData());
+/* v48 Resume Builder AI: job title, skills and experience text go to
+   /api/ai (Gemini proxy) only when the AI button is pressed. Name,
+   email and phone are never sent. The request copy is duplicated per
+   AI tool so it routes to this bundle and core does not grow. The AI
+   button is secondary so Download Resume PDF stays the primary and
+   sticky button, and the file-button gate never applies to it. */
+
+function resumeAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The resume builder on this page still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again tomorrow, or write the summary yourself in the Experience box.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while and try again.";
+  if (code === "too_long") return "Your experience text is too long for the free AI mode (limit 2,000 characters). Please shorten it and try again.";
+  if (code === "too_short") return "Please write a little about your experience first, then press the AI button.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again.";
+  return "The AI service could not answer just now. Please try again.";
+}
+
+async function resumeAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+let resumeAiLastText = "";
+
+const resumeAiBtn = $("resumeAiBtn");
+if (resumeAiBtn) resumeAiBtn.addEventListener("click", async () => {
+  const title = (($("resumeTitle") || {}).value || "").trim();
+  const skills = (($("resumeSkills") || {}).value || "").trim();
+  const experience = (($("resumeExperience") || {}).value || "").trim();
+  if (experience.length < 20) { setError("resumeAiStatus", resumeAiErrorMessage("too_short")); return; }
+  const text = "Job title: " + (title || "Not given") + "\nSkills: " + (skills || "Not given") + "\nExperience:\n" + experience;
+  if (text.length > 2000) { setError("resumeAiStatus", resumeAiErrorMessage("too_long")); return; }
+  resumeAiBtn.disabled = true;
+  setStatus("resumeAiStatus", "Writing your summary with AI...");
+  try {
+    const out = await resumeAiRequest({ tool: "resume", text });
+    if (out.error) { setError("resumeAiStatus", resumeAiErrorMessage(out.error)); return; }
+    resumeAiLastText = out.result;
+    $("resumeAiOutput").textContent = resumeAiLastText;
+    if ($("resumeAiCopyBtn")) $("resumeAiCopyBtn").style.display = "";
+    if ($("resumeAiUseBtn")) $("resumeAiUseBtn").style.display = "";
+    setStatus("resumeAiStatus", "Done. Summary and bullet points shown above. Check every line is true before you use it.");
+  } finally { resumeAiBtn.disabled = false; }
+});
+
+const resumeAiCopyBtn = $("resumeAiCopyBtn");
+if (resumeAiCopyBtn) resumeAiCopyBtn.addEventListener("click", () => {
+  if (!resumeAiLastText) { setError("resumeAiStatus", "Write a summary first, then copy the result."); return; }
+  copyTextToClipboard(resumeAiLastText, "resumeAiStatus", "Done. Result copied to clipboard.");
+});
+
+const resumeAiUseBtn = $("resumeAiUseBtn");
+if (resumeAiUseBtn) resumeAiUseBtn.addEventListener("click", () => {
+  if (!resumeAiLastText) { setError("resumeAiStatus", "Write a summary first, then use it in the Experience box."); return; }
+  const box = $("resumeExperience");
+  if (box) {
+    box.value = resumeAiLastText;
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  setStatus("resumeAiStatus", "Done. The AI text is now in the Experience box. Edit it, then download your resume.");
+});
