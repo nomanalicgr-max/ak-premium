@@ -1349,6 +1349,30 @@
         <pre id="grammarOutput" class="output-box"></pre>
         <button id="grammarCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
         </div>
+        <div class="workspace-tool" id="tool-excel-formula">
+        <h2>Excel Formula Generator</h2>
+        <p>Describe the formula you need in plain words and let AI write it, or build one offline with the template wizard below.</p>
+        <h3>Create a formula with AI</h3>
+        <label>Describe what you want the formula to do <textarea id="formulaAiText" rows="4" placeholder="Total sales for Lahore branch only, sales in column D, branch in column B"></textarea></label>
+        <p class="file-limit-note" id="formulaAiCount">0 / 600 characters</p>
+        <button id="formulaAiBtn" type="button" class="btn-primary">Create Formula with AI</button>
+        <button id="formulaAiClearBtn" type="button" class="btn-secondary">Clear</button>
+        <p class="file-limit-note">AI mode sends your description to Google Gemini to write the formula, so do not paste private or secret data. It runs on a free daily limit that can run out. The offline wizard below works fully in your browser and uploads nothing.</p>
+        <p class="status" id="formulaAiStatus" aria-live="polite"></p>
+        <pre id="formulaAiOutput" class="output-box"></pre>
+        <button id="formulaAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+        <h3>Build a formula offline (template wizard)</h3>
+        <label>Task <select id="formulaTask"><option value="sumif">SUMIF</option><option value="sumifs">SUMIFS</option><option value="countifs">COUNTIFS</option><option value="vlookup">VLOOKUP</option><option value="xlookup">XLOOKUP</option><option value="indexmatch">INDEX + MATCH</option><option value="ifformula">IF</option><option value="nestedif">Nested IF</option><option value="textformula">TEXT</option><option value="datedif">DATEDIF</option><option value="unique">UNIQUE (remove duplicates)</option><option value="averageif">AVERAGEIF</option><option value="eomonth">EOMONTH</option><option value="rank">RANK</option><option value="large">LARGE</option><option value="small">SMALL</option><option value="round">ROUND</option><option value="vlookupIferror">VLOOKUP + IFERROR</option><option value="xlookupMulti">XLOOKUP with several criteria</option><option value="letformula">LET</option></select></label>
+        <div id="formulaFields"></div>
+        <p class="file-limit-note">Pick a task, fill in the labelled fields, and get the exact formula with a plain-language explanation and an example. This offline template builder uploads nothing. Every generated formula is checked: brackets, function names, and the formula parser.</p>
+        <button id="formulaBtn" type="button" class="btn-primary">Generate</button>
+        <pre id="formulaOutput" class="terminal" aria-live="polite">Your result will appear here.</pre>
+        <p class="status" id="formulaStatus" aria-live="polite"></p>
+        <h2>Check a formula</h2>
+        <label>Formula to check <textarea id="formulaCheckInput" rows="3" placeholder="Paste a formula here, for example: =SUMIF(A2:A20, &quot;Lahore&quot;, B2:B20)"></textarea></label>
+        <button id="formulaCheckBtn" type="button" class="btn-secondary">Check Formula</button>
+        <pre id="formulaCheckOutput" class="terminal" aria-live="polite">The check result will appear here.</pre>
+        </div>
         <div class="workspace-tool" id="tool-jpgtopdf">
           <h2>JPG to PDF</h2>
           <p>Turns JPG images into one PDF, one photo per page.</p>
