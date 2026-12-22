@@ -76,15 +76,15 @@
       "category": "text",
       "title": "Text Tools",
       "url": "/text-tools",
-      "intro": "AK Premium has 12 free text tools that run entirely in your browser. Count characters and words, check readability, see which words you use most, sort lines, remove duplicates, find and replace, make placeholder text, preview Markdown, style text with Unicode letters, or hear text read aloud. Paste your text in the box and the result appears at once; nothing is uploaded to a server and there is no sign-up. The tools take text, not files, so there is no file size limit. Two honest limits: the readability score is an estimate from a rule, not a dictionary, and styled Unicode text may show as boxes on old devices that lack the right fonts.",
+      "intro": "AK Premium has 13 free text tools. Most run entirely in your browser; the Paraphrasing Tool AI mode sends pasted text to Google Gemini, and its basic offline rephrase stays in your browser. Count characters and words, check readability, see which words you use most, sort lines, remove duplicates, find and replace, make placeholder text, preview Markdown, style text with Unicode letters, or hear text read aloud. Paste your text in the box and the result appears at once; there is no sign-up, and apart from that AI mode nothing is uploaded to a server. The tools take text, not files, so there is no file size limit. Two honest limits: the readability score is an estimate from a rule, not a dictionary, and styled Unicode text may show as boxes on old devices that lack the right fonts.",
       "faqs": [
         [
           "Are the text tools free?",
-          "Yes. All 12 text tools are free to use in your browser, with no sign-up and no account."
+          "Yes. All 13 text tools are free to use, with no sign-up and no account."
         ],
         [
           "Do my texts leave my browser?",
-          "No. Every text tool processes your words on your device using client-side JavaScript. Nothing is uploaded to an AK Premium server."
+          "Almost never. Every text tool processes your words on your device, except the Paraphrasing Tool AI mode, which sends pasted text to Google Gemini when you press its AI button. Its basic offline rephrase stays in your browser."
         ],
         [
           "Can I use the text tools on my phone?",

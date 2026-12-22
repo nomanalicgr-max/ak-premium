@@ -1,5 +1,11 @@
 # AK Premium — Changelog
 
+## v44 — 22 December 2026 (new Paraphrasing Tool)
+
+- New tool number 126: Paraphrasing Tool, in the Text Tools hub. Paste up to 2,000 characters, pick Standard, Fluent, Formal, Simple or Creative, and press Paraphrase with AI for a rewrite in fresh words with the same meaning, powered by Google Gemini through the same small server proxy as the Summarizer and Translator, so no API key is needed and there are no extra steps.
+- A basic offline rephrase is built in too: it swaps common words for synonyms from a small list, fully in your browser with no upload. It is basic help only, because grammar and sentence structure do not change, and the page says so plainly.
+- Honest limits kept: only text pasted into the AI box is sent, and it goes to Google Gemini, so private or secret text should not be pasted there. AI mode runs on a free daily limit with a per-visitor hourly cap, so late in the day it may ask you to try again tomorrow while the offline rephrase keeps working. AI rewrites can still change a detail, so names, numbers and meaning should be checked.
+
 ## v43 — 21 December 2026 (homepage search finds every tool)
 
 - The homepage search box now finds all 125 tools. Before this fix it only searched the cards visible on the homepage, and each category section shows just its top 8 tools, so tools further down a category list (for example the Text Summarizer and the English to Urdu Translator) returned no results even though they exist. The homepage now also carries the remaining tools in a section that stays hidden until a search matches one of them, so the page looks exactly the same when you are not searching.

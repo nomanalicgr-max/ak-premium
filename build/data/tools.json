@@ -7170,6 +7170,74 @@
       ]
     },
     {
+      "slug": "paraphrasing-tool",
+      "workspace": "tool-paraphrase",
+      "title": {
+        "en": "Paraphrasing Tool"
+      },
+      "short": {
+        "en": "AI rephrasing in five modes, basic offline rephrase too."
+      },
+      "category": "text",
+      "group": "",
+      "icon": "i-replace",
+      "keywords": [
+        "paraphrasing tool",
+        "paraphrase online",
+        "rephrase text",
+        "sentence rewriter",
+        "ai paraphraser",
+        "paraphrase text",
+        "rewrite sentences"
+      ],
+      "libs": [],
+      "engine": "tool-paraphrase",
+      "maxFileMB": null,
+      "wave": 1,
+      "status": "published",
+      "regions": [
+        "global"
+      ],
+      "lastReviewed": "2026-12-22",
+      "related": [
+        "local-summarizer",
+        "translate-helper",
+        "readability-checker",
+        "word-counter"
+      ],
+      "meta_description": "Paraphrase pasted text with AI in five modes, or use the basic offline rephrase in your browser.",
+      "steps": [
+        "Paste your text in the Text to paraphrase box and watch the character counter.",
+        "Pick a mode, Standard, Fluent, Formal, Simple or Creative, from the Mode list.",
+        "Press Paraphrase with AI, read the rewritten text, and press Copy Result to keep it.",
+        "No AI needed, press Basic offline rephrase instead for a simple synonym swap in your browser."
+      ],
+      "content": {
+        "use": "Paraphrasing Tool rewrites your text in fresh words while keeping the meaning the same. Paste a paragraph, pick Standard, Fluent, Formal, Simple or Creative, and press Paraphrase with AI for a clean rewrite you can copy. A student puts a lesson point into their own words. An office worker turns a rough draft into a formal email. A writer fixes a sentence that sounds awkward. If you would rather not use AI, the basic offline rephrase swaps common words for synonyms in your browser, with no upload at all. Both modes are free and need no account.",
+        "tip": "Use Formal for office email and assignments, Simple when the reader is not a native English speaker, and Creative when the same words keep repeating. Read the result once before using it, because names, numbers and dates must stay exactly as you wrote them.",
+        "limit": "AI mode takes 20 to 2,000 characters at a time and sends that pasted text to Google Gemini, so do not paste private or secret text. It runs on a free daily limit, so late in the day it may ask you to try again tomorrow. The offline rephrase is basic: it only swaps words from a small built-in synonym list, so grammar and sentence structure stay the same and some swaps may read oddly.",
+        "example": "Pasting \"The company wants to buy new machines because the old ones are very slow\" and picking Formal returns a polished sentence with the same meaning in professional words. The offline button on the same text swaps a few common words, such as buy to purchase and very to extremely, and leaves the rest untouched.",
+        "faq": [
+          [
+            "Where does my paraphrased text go?",
+            "Text you paste and send with the Paraphrase with AI button goes to Google Gemini, which writes the rewrite. The basic offline rephrase is different: it runs in your browser and nothing is uploaded. Do not paste private or secret text into AI mode."
+          ],
+          [
+            "How much text can I paraphrase at once?",
+            "AI mode accepts 20 to 2,000 characters in one go, about 300 words, and the counter under the box shows your length as you type. For longer material, paraphrase it paragraph by paragraph so each rewrite stays close to the original meaning."
+          ],
+          [
+            "What is the difference between the five modes?",
+            "Standard is clear and neutral. Fluent smooths awkward wording. Formal suits office and academic writing. Simple uses easy words and short sentences. Creative changes wording and sentence structure the most. All five keep your meaning, facts and names the same."
+          ],
+          [
+            "Can I use it without AI?",
+            "Yes. Press Basic offline rephrase and the tool swaps common words for synonyms from a small built-in list, fully in your browser with no upload. It is basic help only, since grammar and sentence structure do not change, so check the result before using it."
+          ]
+        ]
+      }
+    },
+    {
       "slug": "json-to-yaml",
       "workspace": "tool-jsonyaml",
       "title": {

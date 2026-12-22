@@ -180,4 +180,9 @@ if (translateAiClearBtn) translateAiClearBtn.addEventListener("click", () => {
 });
 
 
-/* More dropdown: horizontal panel, closes on selection or outside click */
+
+/* v44 Paraphrasing Tool: AI mode via /api/ai (Gemini proxy), plus a
+   basic offline synonym rephrase that runs fully in the browser.
+   Only pasted text is sent, and only when the AI button is pressed.
+   The request helper is duplicated per AI tool so each copy routes
+   to its own tool bundle and core does not grow. */
