@@ -1,5 +1,10 @@
 # AK Premium — Changelog
 
+## v45 — 22 December 2026 (new AI Tools category at the front)
+
+- The three AI tools now have their own category, AI Tools, with its own hub page at /ai-tools, listed first in the menu, the footer and the homepage sections, right after Popular tools. The Text Summarizer and English to Urdu Translator moved out of PDF Tools (now 35 tools) and the Paraphrasing Tool moved out of Text Tools (now 12 tools). The total stays 126 tools and no tool page address changed.
+- Honest limits kept: in AI mode pasted text goes to Google Gemini and runs on a free daily limit, so private text should not be pasted there. The offline modes in all three tools still run fully in your browser.
+
 ## v44 — 22 December 2026 (new Paraphrasing Tool)
 
 - New tool number 126: Paraphrasing Tool, in the Text Tools hub. Paste up to 2,000 characters, pick Standard, Fluent, Formal, Simple or Creative, and press Paraphrase with AI for a rewrite in fresh words with the same meaning, powered by Google Gemini through the same small server proxy as the Summarizer and Translator, so no API key is needed and there are no extra steps.
