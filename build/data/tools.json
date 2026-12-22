@@ -8353,6 +8353,74 @@
     "age-calculator",
     "word-counter"
    ]
+  },
+  {
+   "slug": "cover-letter-generator",
+   "workspace": "tool-cover-letter",
+   "title": {
+    "en": "Cover Letter Generator"
+   },
+   "short": {
+    "en": "AI cover letter for your job application, basic offline letter too."
+   },
+   "category": "ai",
+   "group": "",
+   "icon": "i-file-pen",
+   "keywords": [
+    "cover letter generator",
+    "cover letter maker",
+    "ai cover letter",
+    "write cover letter",
+    "cover letter for job",
+    "job application letter"
+   ],
+   "libs": [],
+   "engine": "tool-cover-letter",
+   "maxFileMB": null,
+   "wave": 1,
+   "status": "published",
+   "regions": [
+    "global"
+   ],
+   "lastReviewed": "2026-12-22",
+   "related": [
+    "resume-builder",
+    "grammar-checker",
+    "paraphrasing-tool",
+    "local-summarizer"
+   ],
+   "meta_description": "Write a cover letter with AI from your name, job title, company and experience points, then copy it.",
+   "steps": [
+    "Type your name, the job title and the company name.",
+    "Write your experience and key points in the box, one point per line if you can.",
+    "Press Write Cover Letter with AI and wait a few seconds for the letter.",
+    "Read the letter, check every line is true, then press Copy Result to keep it.",
+    "No AI needed, press Basic offline letter instead for a simple template letter in your browser."
+   ],
+   "content": {
+    "use": "Cover Letter Generator writes a complete cover letter for a job application from a few details: your name, the job title, the company name and your experience points. Press Write Cover Letter with AI and read a ready letter with a greeting, an opening paragraph, your strongest experience and a polite closing that asks for an interview. A fresh graduate writes a first application letter. An office worker applies for a better role without staring at a blank page. If you would rather not use AI, the basic offline letter fills a simple template in your browser. Both modes are free and need no account.",
+    "tip": "Give real points, not general words: years of experience, tools you use, and one result with a number if you have it. The letter can only use what you type, so three or four honest points make a stronger letter than one long paragraph.",
+    "limit": "AI mode takes up to 2,000 characters of details and sends them to Google Gemini, so do not paste private or secret details. It runs on a free daily limit, so late in the day it may ask you to try again tomorrow. AI can still sound general, so read the letter and check every line is true before sending it. The offline letter is a basic template only and does not write new sentences for you.",
+    "example": "Typing a name, Data Analyst as the job title, a retail company name, and points about daily Excel reports and stock tracking returns a full letter that opens with the role, explains the reporting experience in two paragraphs, and closes by asking for an interview, signed with the name given.",
+    "faq": [
+     [
+      "Where do my details go?",
+      "Your name, job title, company name and experience points go to Google Gemini when you press Write Cover Letter with AI, and the letter comes back to this page. The basic offline letter is different: it fills a template in your browser and uploads nothing."
+     ],
+     [
+      "What should I write in the points box?",
+      "Your experience in short points: how long you have worked, the tools you use, and your best results. For example, two years of daily sales reports in Excel and branch stock tracking. The letter uses only these points."
+     ],
+     [
+      "Can I edit the letter after copying it?",
+      "Yes. Press Copy Result and paste the letter into Word, Google Docs or your email, then change any line. Check the company name, job title and your own name are correct before you send the application."
+     ],
+     [
+      "How long is the cover letter?",
+      "The AI letter is about 250 to 320 words, which fits one page with normal spacing. That is long enough to explain your experience and short enough for a hiring manager to read quickly. The offline template letter is shorter."
+     ]
+    ]
+   }
   }
  ]
 }

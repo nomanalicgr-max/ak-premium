@@ -38,8 +38,8 @@
  },
  "headerSearch": {
   "empty": "No tools match your search.",
-  "hint": "Type to search all 127 tools.",
-  "placeholder": "Search all 127 tools…"
+  "hint": "Type to search all 128 tools.",
+  "placeholder": "Search all 128 tools…"
  },
  "hub": {
   "gridView": "Grid view",

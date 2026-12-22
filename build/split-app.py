@@ -365,6 +365,9 @@ TOOL_NAMES = {
     'grammarAiErrorMessage': 'grammar-checker',
     'grammarAiRequest': 'grammar-checker',
     'grammarOfflineCheck': 'grammar-checker',
+    'coverAiErrorMessage': 'cover-letter-generator',
+    'coverAiRequest': 'cover-letter-generator',
+    'coverOfflineLetter': 'cover-letter-generator',
     # v47: Excel Formula Generator AI mode. Same pattern: the request
     # and error copies have no ids of their own, route to its bundle.
     'formulaAiErrorMessage': 'formula-generator',

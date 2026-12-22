@@ -40,7 +40,7 @@ if not SITE_URL:
 CONTACT_EMAIL = cfg_val("CONTACT_EMAIL") or "nomanalicgr@gmail.com"
 FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform?embedded=true"
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform"
-ASSET_V = "48"  # v48 (2026-12-22): Resume Builder AI summary mode.
+ASSET_V = "49"  # v49 (2026-12-22): new Cover Letter Generator AI tool.
 BUILD_DATE = datetime.date.today().isoformat()  # sitemap lastmod = build date (Phase 4.1)
 
 # Content hashing (Phase 4.3): hashed filenames + immutable caching in
@@ -1107,6 +1107,25 @@ ws_replace("tool-grammar", '''<div class="workspace-tool" id="tool-grammar">
 <button id="grammarCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
 </div>''')
 
+ws_replace("tool-cover-letter", '''<div class="workspace-tool" id="tool-cover-letter">
+<h2>Cover Letter Generator</h2>
+<p>Write a cover letter for a job application with AI, or fill a basic offline template letter in your browser.</p>
+<h3>Write your cover letter with AI</h3>
+<div class="field-row">
+<label>Your name <input id="coverName" type="text" placeholder="Your name"></label>
+<label>Job title <input id="coverTitle" type="text" placeholder="Data Analyst"></label>
+</div>
+<label>Company name <input id="coverCompany" type="text" placeholder="Company name"></label>
+<label>Your experience and key points <textarea id="coverPoints" rows="6" placeholder="Two years of daily sales reports in Excel. Tracked branch stock for 40 branches."></textarea></label>
+<button id="coverAiBtn" type="button" class="btn-primary">Write Cover Letter with AI</button>
+<button id="coverOfflineBtn" type="button" class="btn-secondary">Basic offline letter</button>
+<button id="coverClearBtn" type="button" class="btn-secondary">Clear</button>
+<p class="file-limit-note">AI mode sends your name, job title, company name and experience points to Google Gemini to write the letter, so do not paste private or secret details. It runs on a free daily limit that can run out. The basic offline letter works fully in your browser and uploads nothing, but it only fills a simple template.</p>
+<p class="status" id="coverStatus" aria-live="polite"></p>
+<pre id="coverOutput" class="output-box"></pre>
+<button id="coverCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+</div>''')
+
 ws_replace("tool-jpgtopdf", '''<div class="workspace-tool" id="tool-jpgtopdf">
 <h2>JPG to PDF</h2>
 <p>Turns JPG images into one PDF. Phone photos are rotated upright from their EXIF data when that option is on.</p>
@@ -1873,7 +1892,7 @@ def related_tools(t):
 
 # Mega-menu top tools per category (Global shell, design brief 2.4).
 MEGA_TOP = {
-    "ai": ["local-summarizer", "translate-helper", "paraphrasing-tool", "grammar-checker"],
+    "ai": ["local-summarizer", "translate-helper", "paraphrasing-tool", "grammar-checker", "cover-letter-generator"],
     "pdf": ["merge-pdf", "compress-pdf", "split-pdf"],
     "image": ["image-compressor", "image-resizer", "image-converter"],
     "convert": ["pdf-to-word", "pdf-to-excel", "word-to-pdf"],
@@ -1994,6 +2013,7 @@ PRIVACY_CALLOUT_OVERRIDE = {
     "grammar-checker": "The basic offline check in Grammar Checker runs in your browser and your text is not uploaded. The AI mode is different: text you paste and send with the Check Grammar with AI button goes to Google Gemini to check it, so do not paste private or secret text. You do not need an account.",
     "formula-generator": "The offline template wizard in Excel Formula Generator runs in your browser and your description is not uploaded there. The AI mode is different: the description you type and send with the Create Formula with AI button goes to Google Gemini to write the formula, so do not paste private or secret data. You do not need an account.",
     "resume-builder": "The resume form, templates and downloads in Resume Builder run in your browser and your details are not uploaded. The AI mode is different: your job title, skills and experience text go to Google Gemini to write the summary when you press the Write My Summary with AI button, so do not paste private or secret details. Your name, email and phone are not sent. You do not need an account.",
+    "cover-letter-generator": "The basic offline letter in Cover Letter Generator fills a template in your browser and your details are not uploaded. The AI mode is different: your name, job title, company name and experience points go to Google Gemini to write the letter when you press the Write Cover Letter with AI button, so do not paste private or secret details. You do not need an account.",
     "translate-helper": "The PDF glossary mode of English to Urdu Translator runs in your browser and your file is not uploaded. The AI mode is different: text you paste and send with the Translate with AI button goes to Google Gemini to translate it, so do not paste private or secret text. You do not need an account.",
 }
 
@@ -2586,7 +2606,7 @@ def build_sw():
                 "/assets/fonts/inter-var.woff2", "/assets/fonts/plus-jakarta-var.woff2",
                 "/assets/fonts/noto-nastaliq-urdu.woff2", "/assets/og-image.png", "/favicon.svg"]
     sw = '''/* AK Premium service worker (v18). Generated by build.py; do not hand-edit. */
-const CACHE = "ak-premium-v48";
+const CACHE = "ak-premium-v49";
 const PRECACHE = %s;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

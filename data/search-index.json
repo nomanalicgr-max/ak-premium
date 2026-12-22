@@ -2019,6 +2019,24 @@
    "iconClass": "",
    "badges": [],
    "format": ""
+  },
+  {
+   "slug": "cover-letter-generator",
+   "title": "Cover Letter Generator",
+   "short": "AI cover letter for your job application, basic offline letter too.",
+   "category": "ai",
+   "keywords": [
+    "cover letter generator",
+    "cover letter maker",
+    "ai cover letter",
+    "write cover letter",
+    "cover letter for job",
+    "job application letter"
+   ],
+   "icon": "i-file-pen",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
   }
  ]
 }

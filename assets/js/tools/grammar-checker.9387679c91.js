@@ -100,4 +100,9 @@ if (grammarClearBtn) grammarClearBtn.addEventListener("click", () => {
   setStatus("grammarStatus", "");
 });
 
-/* More dropdown: horizontal panel, closes on selection or outside click */
+/* v49 Cover Letter Generator: name, job title, company and experience
+   points go to /api/ai (Gemini proxy) only when the AI button is
+   pressed. The basic offline letter fills a template in the browser.
+   The request copy is duplicated per AI tool so it routes to this
+   bundle and core does not grow. No file input, so the file-button
+   gate never applies here. */

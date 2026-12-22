@@ -1,5 +1,10 @@
 # AK Premium — Changelog
 
+## v49 — 22 December 2026 (new Cover Letter Generator)
+
+- Cover Letter Generator is the fifth AI tool, in the AI Tools category at the front of the homepage and on the /ai-tools hub. Type your name, the job title, the company name and your experience points, press Write Cover Letter with AI, and read a complete letter ready to copy. A basic offline template letter also works in your browser. The site now has 128 tools.
+- Honest limits kept: in AI mode the details you type go to Google Gemini and run on a free daily limit, so private details should not be pasted there. The AI uses only what you type, so check every line is true before sending. The offline letter is a basic template only.
+
 ## v48 — 22 December 2026 (Resume Builder AI summary)
 
 - Resume Builder gains an AI mode: fill in your job title, skills and experience, press Write My Summary with AI, and read a professional summary with strong experience bullet points. Copy the result, or press Use in Experience Box to put it straight into the form before downloading. The templates, PDF and Word downloads and keyword check are unchanged. The site still has 127 tools.
