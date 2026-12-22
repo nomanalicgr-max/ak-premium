@@ -1,5 +1,10 @@
 # AK Premium — Changelog
 
+## v48 — 22 December 2026 (Resume Builder AI summary)
+
+- Resume Builder gains an AI mode: fill in your job title, skills and experience, press Write My Summary with AI, and read a professional summary with strong experience bullet points. Copy the result, or press Use in Experience Box to put it straight into the form before downloading. The templates, PDF and Word downloads and keyword check are unchanged. The site still has 127 tools.
+- Honest limits kept: in AI mode only the job title, skills and experience text go to Google Gemini on a free daily limit. Name, email and phone are not sent. The AI uses only what you type, so check every line is true before you use it.
+
 ## v47 — 22 December 2026 (Excel Formula Generator AI mode)
 
 - Excel Formula Generator gains an AI mode: describe the formula you need in plain words, press Create Formula with AI, and read the formula with short How it works lines explaining each part and where to paste it. The offline template wizard below is unchanged and still builds twenty formulas in your browser. The site still has 127 tools.
