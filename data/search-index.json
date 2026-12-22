@@ -387,7 +387,7 @@
    "slug": "local-summarizer",
    "title": "Text Summarizer",
    "short": "AI summary for pasted text, PDF summary offline.",
-   "category": "pdf",
+   "category": "ai",
    "keywords": [
     "summarize text online",
     "ai summarizer",
@@ -405,7 +405,7 @@
    "slug": "translate-helper",
    "title": "English to Urdu Translator",
    "short": "Translate text with AI, check PDF words offline.",
-   "category": "pdf",
+   "category": "ai",
    "keywords": [
     "english to urdu translation",
     "urdu translator",
@@ -1722,7 +1722,7 @@
    "slug": "paraphrasing-tool",
    "title": "Paraphrasing Tool",
    "short": "AI rephrasing in five modes, basic offline rephrase too.",
-   "category": "text",
+   "category": "ai",
    "keywords": [
     "paraphrasing tool",
     "paraphrase online",

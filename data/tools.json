@@ -1583,8 +1583,8 @@
       "short": {
         "en": "AI summary for pasted text, PDF summary offline."
       },
-      "category": "pdf",
-      "group": "intelligence",
+      "category": "ai",
+      "group": "",
       "icon": "i-text-quote",
       "keywords": [
         "summarize text online",
@@ -1644,8 +1644,8 @@
       "short": {
         "en": "Translate text with AI, check PDF words offline."
       },
-      "category": "pdf",
-      "group": "intelligence",
+      "category": "ai",
+      "group": "",
       "icon": "i-languages",
       "keywords": [
         "english to urdu translation",
@@ -7178,7 +7178,7 @@
       "short": {
         "en": "AI rephrasing in five modes, basic offline rephrase too."
       },
-      "category": "text",
+      "category": "ai",
       "group": "",
       "icon": "i-replace",
       "keywords": [
