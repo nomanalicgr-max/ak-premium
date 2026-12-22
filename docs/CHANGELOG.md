@@ -1,5 +1,10 @@
 # AK Premium — Changelog
 
+## v46 — 22 December 2026 (new Grammar Checker)
+
+- Grammar Checker is the fourth AI tool, in the AI Tools category at the front of the homepage and on the /ai-tools hub. Paste text, press Check Grammar with AI, and read the corrected text with a short list of the main changes. A basic offline check finds double spaces, missing capitals, repeated words and space before punctuation in your browser. The site now has 127 tools.
+- Honest limits kept: in AI mode pasted text goes to Google Gemini and runs on a free daily limit, so private text should not be pasted there. The offline check is basic only and does not fix grammar or spelling.
+
 ## v45 — 22 December 2026 (new AI Tools category at the front)
 
 - The three AI tools now have their own category, AI Tools, with its own hub page at /ai-tools, listed first in the menu, the footer and the homepage sections, right after Popular tools. The Text Summarizer and English to Urdu Translator moved out of PDF Tools (now 35 tools) and the Paraphrasing Tool moved out of Text Tools (now 12 tools). The total stays 126 tools and no tool page address changed.
