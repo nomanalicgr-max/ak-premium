@@ -526,14 +526,17 @@
   },
   {
    "slug": "formula-generator",
-   "title": "Formula Generator",
-   "short": "Describe it, get a formula.",
+   "title": "Excel Formula Generator",
+   "short": "AI formula from plain words, offline template wizard too.",
    "category": "excel",
    "keywords": [
     "excel formula",
     "sumif",
     "vlookup",
-    "xlookup"
+    "xlookup",
+    "excel formula ai",
+    "ai formula generator",
+    "formula generator ai"
    ],
    "icon": "i-sigma",
    "iconClass": "icon-excel",

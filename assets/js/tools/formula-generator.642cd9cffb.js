@@ -138,3 +138,75 @@ initWizard("formula", FORMULA_TASKS, "formulaOutput", "formulaStatus", { validat
     setStatus("formulaStatus", "Done. Check result above.");
   });
 })();
+
+/* v47 Excel Formula AI: describe a formula in plain words via /api/ai
+   (Gemini proxy). Only the description is sent, and only when the AI
+   button is pressed. The offline template wizard stays in the browser.
+   The request copy is duplicated per AI tool so it routes to this
+   bundle and core does not grow. This workspace has no file input, so
+   the file-button gate never applies here. */
+
+function formulaAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline wizard below still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again tomorrow, or use the offline wizard below.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline wizard below.";
+  if (code === "too_long") return "This description is too long for the free AI mode (limit 600 characters). Please shorten it, or use the offline wizard below.";
+  if (code === "too_short") return "Please describe the formula you need in a few more words.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again, or use the offline wizard below.";
+  return "The AI service could not answer just now. Please try again, or use the offline wizard below.";
+}
+
+async function formulaAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const formulaAiText = $("formulaAiText");
+if (formulaAiText) formulaAiText.addEventListener("input", () => {
+  const count = $("formulaAiCount");
+  if (count) count.textContent = formulaAiText.value.length.toLocaleString("en-US") + " / 600 characters";
+});
+let formulaAiLastText = "";
+
+const formulaAiBtn = $("formulaAiBtn");
+if (formulaAiBtn) formulaAiBtn.addEventListener("click", async () => {
+  const text = (($("formulaAiText") || {}).value || "").trim();
+  if (text.length < 10) { setError("formulaAiStatus", "Please describe the formula you need in a few more words."); return; }
+  if (text.length > 600) { setError("formulaAiStatus", formulaAiErrorMessage("too_long")); return; }
+  formulaAiBtn.disabled = true;
+  setStatus("formulaAiStatus", "Creating your formula with AI...");
+  try {
+    const out = await formulaAiRequest({ tool: "excel-formula", text });
+    if (out.error) { setError("formulaAiStatus", formulaAiErrorMessage(out.error)); return; }
+    formulaAiLastText = out.result;
+    $("formulaAiOutput").textContent = formulaAiLastText;
+    if ($("formulaAiCopyBtn")) $("formulaAiCopyBtn").style.display = "";
+    setStatus("formulaAiStatus", "Done. Formula and explanation shown above. Test it on sample data before using it in your real workbook.");
+  } finally { formulaAiBtn.disabled = false; }
+});
+
+const formulaAiCopyBtn = $("formulaAiCopyBtn");
+if (formulaAiCopyBtn) formulaAiCopyBtn.addEventListener("click", () => {
+  if (!formulaAiLastText) { setError("formulaAiStatus", "Create a formula first, then copy the result."); return; }
+  copyTextToClipboard(formulaAiLastText, "formulaAiStatus", "Done. Result copied to clipboard.");
+});
+
+const formulaAiClearBtn = $("formulaAiClearBtn");
+if (formulaAiClearBtn) formulaAiClearBtn.addEventListener("click", () => {
+  if ($("formulaAiText")) $("formulaAiText").value = "";
+  if ($("formulaAiCount")) $("formulaAiCount").textContent = "0 / 600 characters";
+  if ($("formulaAiOutput")) $("formulaAiOutput").textContent = "";
+  if ($("formulaAiCopyBtn")) $("formulaAiCopyBtn").style.display = "none";
+  formulaAiLastText = "";
+  setStatus("formulaAiStatus", "");
+});

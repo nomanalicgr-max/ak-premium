@@ -40,7 +40,7 @@ if not SITE_URL:
 CONTACT_EMAIL = cfg_val("CONTACT_EMAIL") or "nomanalicgr@gmail.com"
 FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform?embedded=true"
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform"
-ASSET_V = "46"  # v46 (2026-12-22): Grammar Checker, fourth AI tool.
+ASSET_V = "47"  # v47 (2026-12-22): Excel Formula Generator AI mode.
 BUILD_DATE = datetime.date.today().isoformat()  # sitemap lastmod = build date (Phase 4.1)
 
 # Content hashing (Phase 4.3): hashed filenames + immutable caching in
@@ -1338,23 +1338,34 @@ ws_replace("tool-imgrotateflip", '''<div class="workspace-tool" id="tool-imgrota
 </div>''')
 
 # Excel wizards: replace the shared tool-excel workspace with 5 standalone workspaces
-def wizard_ws(wid, title, task_id, task_options, btn_id, out_id, status_id, fields_hint, extra=""):
+def wizard_ws(wid, title, task_id, task_options, btn_id, out_id, status_id, fields_hint, extra="", intro=""):
     opts = "".join('<option value="%s">%s</option>' % (v, n) for v, n in task_options)
-    return ('<div class="workspace-tool" id="%s">\n<h2>%s</h2>\n'
+    return ('<div class="workspace-tool" id="%s">\n<h2>%s</h2>\n%s'
             '<label>Task <select id="%s">%s</select></label>\n'
             '<div id="%s"></div>\n'
             '<p class="file-limit-note">%s</p>\n'
             '<button id="%s" type="button" class="btn-primary">Generate</button>\n'
             '<pre id="%s" class="terminal" aria-live="polite">Your result will appear here.</pre>\n'
             '<p class="status" id="%s" aria-live="polite"></p>\n%s</div>' % (
-        wid, title, task_id, opts, task_id.replace("Task", "Fields"), fields_hint, btn_id, out_id, status_id, extra))
+        wid, title, intro, task_id, opts, task_id.replace("Task", "Fields"), fields_hint, btn_id, out_id, status_id, extra))
 
 EXCEL_WS = {
 "tool-excel-formula": wizard_ws("tool-excel-formula", "Excel Formula Generator",
     "formulaTask", [("sumif","SUMIF"),("sumifs","SUMIFS"),("countifs","COUNTIFS"),("vlookup","VLOOKUP"),("xlookup","XLOOKUP"),("indexmatch","INDEX + MATCH"),("ifformula","IF"),("nestedif","Nested IF"),("textformula","TEXT"),("datedif","DATEDIF"),("unique","UNIQUE (remove duplicates)"),("averageif","AVERAGEIF"),("eomonth","EOMONTH"),("rank","RANK"),("large","LARGE"),("small","SMALL"),("round","ROUND"),("vlookupIferror","VLOOKUP + IFERROR"),("xlookupMulti","XLOOKUP with several criteria"),("letformula","LET")],
     "formulaBtn", "formulaOutput", "formulaStatus",
-    "Pick a task, fill in the labelled fields, and get the exact formula with a plain-language explanation and an example. This is a template builder, not AI. Every generated formula is checked: brackets, function names, and the formula parser.",
-    '\n<h2>Check a formula</h2>\n<label>Formula to check <textarea id="formulaCheckInput" rows="3" placeholder="Paste a formula here, for example: =SUMIF(A2:A20, &quot;Lahore&quot;, B2:B20)"></textarea></label>\n<button id="formulaCheckBtn" type="button" class="btn-secondary">Check Formula</button>\n<pre id="formulaCheckOutput" class="terminal" aria-live="polite">The check result will appear here.</pre>'),
+    "Pick a task, fill in the labelled fields, and get the exact formula with a plain-language explanation and an example. This offline template builder uploads nothing. Every generated formula is checked: brackets, function names, and the formula parser.",
+    '\n<h2>Check a formula</h2>\n<label>Formula to check <textarea id="formulaCheckInput" rows="3" placeholder="Paste a formula here, for example: =SUMIF(A2:A20, &quot;Lahore&quot;, B2:B20)"></textarea></label>\n<button id="formulaCheckBtn" type="button" class="btn-secondary">Check Formula</button>\n<pre id="formulaCheckOutput" class="terminal" aria-live="polite">The check result will appear here.</pre>', intro='''<p>Describe the formula you need in plain words and let AI write it, or build one offline with the template wizard below.</p>
+<h3>Create a formula with AI</h3>
+<label>Describe what you want the formula to do <textarea id="formulaAiText" rows="4" placeholder="Total sales for Lahore branch only, sales in column D, branch in column B"></textarea></label>
+<p class="file-limit-note" id="formulaAiCount">0 / 600 characters</p>
+<button id="formulaAiBtn" type="button" class="btn-primary">Create Formula with AI</button>
+<button id="formulaAiClearBtn" type="button" class="btn-secondary">Clear</button>
+<p class="file-limit-note">AI mode sends your description to Google Gemini to write the formula, so do not paste private or secret data. It runs on a free daily limit that can run out. The offline wizard below works fully in your browser and uploads nothing.</p>
+<p class="status" id="formulaAiStatus" aria-live="polite"></p>
+<pre id="formulaAiOutput" class="output-box"></pre>
+<button id="formulaAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+<h3>Build a formula offline (template wizard)</h3>
+'''),
 "tool-excel-explainer": '''<div class="workspace-tool" id="tool-excel-explainer">
 <h2>Formula Explainer</h2>
 <label>Formula <textarea id="explainerInput" rows="4" placeholder="Paste a formula here, for example: =VLOOKUP(A2, Sheet2!A:B, 2, FALSE)"></textarea></label>
@@ -1973,6 +1984,7 @@ PRIVACY_CALLOUT_OVERRIDE = {
     "local-summarizer": "The PDF mode of Text Summarizer runs in your browser and your file is not uploaded. The AI mode is different: text you paste and send with the Summarize with AI button goes to Google Gemini to write the summary, so do not paste private or secret text. You do not need an account.",
     "paraphrasing-tool": "The basic offline rephrase in Paraphrasing Tool runs in your browser and your text is not uploaded. The AI mode is different: text you paste and send with the Paraphrase with AI button goes to Google Gemini to rewrite it, so do not paste private or secret text. You do not need an account.",
     "grammar-checker": "The basic offline check in Grammar Checker runs in your browser and your text is not uploaded. The AI mode is different: text you paste and send with the Check Grammar with AI button goes to Google Gemini to check it, so do not paste private or secret text. You do not need an account.",
+    "formula-generator": "The offline template wizard in Excel Formula Generator runs in your browser and your description is not uploaded there. The AI mode is different: the description you type and send with the Create Formula with AI button goes to Google Gemini to write the formula, so do not paste private or secret data. You do not need an account.",
     "translate-helper": "The PDF glossary mode of English to Urdu Translator runs in your browser and your file is not uploaded. The AI mode is different: text you paste and send with the Translate with AI button goes to Google Gemini to translate it, so do not paste private or secret text. You do not need an account.",
 }
 
@@ -2565,7 +2577,7 @@ def build_sw():
                 "/assets/fonts/inter-var.woff2", "/assets/fonts/plus-jakarta-var.woff2",
                 "/assets/fonts/noto-nastaliq-urdu.woff2", "/assets/og-image.png", "/favicon.svg"]
     sw = '''/* AK Premium service worker (v18). Generated by build.py; do not hand-edit. */
-const CACHE = "ak-premium-v46";
+const CACHE = "ak-premium-v47";
 const PRECACHE = %s;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

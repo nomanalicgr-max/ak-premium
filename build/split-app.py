@@ -363,6 +363,10 @@ TOOL_NAMES = {
     'grammarAiErrorMessage': 'grammar-checker',
     'grammarAiRequest': 'grammar-checker',
     'grammarOfflineCheck': 'grammar-checker',
+    # v47: Excel Formula Generator AI mode. Same pattern: the request
+    # and error copies have no ids of their own, route to its bundle.
+    'formulaAiErrorMessage': 'formula-generator',
+    'formulaAiRequest': 'formula-generator',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but
