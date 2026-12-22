@@ -1738,6 +1738,25 @@
    "format": ""
   },
   {
+   "slug": "grammar-checker",
+   "title": "Grammar Checker",
+   "short": "AI grammar, spelling and punctuation check, basic offline check too.",
+   "category": "ai",
+   "keywords": [
+    "grammar checker",
+    "grammar checker online",
+    "check grammar",
+    "spelling checker",
+    "punctuation checker",
+    "grammar check",
+    "ai grammar checker"
+   ],
+   "icon": "i-check",
+   "iconClass": "",
+   "badges": [],
+   "format": ""
+  },
+  {
    "slug": "json-to-yaml",
    "title": "JSON to YAML",
    "short": "Convert JSON data into YAML format.",

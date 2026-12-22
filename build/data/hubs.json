@@ -4,15 +4,15 @@
       "category": "ai",
       "title": "AI Tools",
       "url": "/ai-tools",
-      "intro": "AK Premium has 3 free AI tools: a Text Summarizer, an English to Urdu Translator and a Paraphrasing Tool. Paste your text, press one button, and the AI does the work, with no sign-up and no API key to add. In AI mode the pasted text is sent to Google Gemini, so private or secret text should not be pasted there. Each tool also has an offline mode that runs fully in your browser: summarising a PDF, translating a PDF, and a basic synonym rephrase. AI mode runs on a free daily limit, so late in the day it may ask you to try again tomorrow while the offline modes keep working.",
+      "intro": "AK Premium has 4 free AI tools: a Text Summarizer, an English to Urdu Translator, a Paraphrasing Tool and a Grammar Checker. Paste your text, press one button, and the AI does the work, with no sign-up and no API key to add. In AI mode the pasted text is sent to Google Gemini, so private or secret text should not be pasted there. Each tool also has an offline mode that runs fully in your browser: summarising a PDF, translating a PDF, a basic synonym rephrase, and a basic grammar issue check. AI mode runs on a free daily limit, so late in the day it may ask you to try again tomorrow while the offline modes keep working.",
       "faqs": [
         [
           "Are the AI tools free?",
-          "Yes. All 3 AI tools are free to use, with no sign-up, no account and no API key to add."
+          "Yes. All 4 AI tools are free to use, with no sign-up, no account and no API key to add."
         ],
         [
           "Does my text leave my browser?",
-          "In AI mode, yes. Text pasted into the AI box is sent to Google Gemini when you press the AI button. The offline modes in all three tools run fully in your browser and upload nothing."
+          "In AI mode, yes. Text pasted into the AI box is sent to Google Gemini when you press the AI button. The offline modes in all four tools run fully in your browser and upload nothing."
         ],
         [
           "What happens when the daily AI limit ends?",
@@ -20,7 +20,7 @@
         ],
         [
           "Which AI tool should I start with?",
-          "Text Summarizer for a short version of long text, English to Urdu Translator for translation both ways, and Paraphrasing Tool to rewrite text in fresh words."
+          "Text Summarizer for a short version of long text, English to Urdu Translator for translation both ways, Paraphrasing Tool to rewrite text in fresh words, and Grammar Checker to fix grammar and spelling."
         ]
       ]
     },

@@ -358,6 +358,11 @@ TOOL_NAMES = {
     'paraphraseAiErrorMessage': 'paraphrasing-tool',
     'paraphraseAiRequest': 'paraphrasing-tool',
     'paraphraseOffline': 'paraphrasing-tool',
+    # v46: Grammar Checker. Same pattern: helpers and the offline
+    # check have no $("...") ids of their own, route to its bundle.
+    'grammarAiErrorMessage': 'grammar-checker',
+    'grammarAiRequest': 'grammar-checker',
+    'grammarOfflineCheck': 'grammar-checker',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but

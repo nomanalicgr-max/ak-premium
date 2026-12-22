@@ -1335,6 +1335,20 @@
           <pre id="paraphraseOutput" class="output-box"></pre>
           <button id="paraphraseCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
         </div>
+        <div class="workspace-tool" id="tool-grammar">
+        <h2>Grammar Checker</h2>
+        <p>Paste text and fix grammar, spelling and punctuation with AI, or run a basic offline check in your browser.</p>
+        <h3>Check pasted text with AI</h3>
+        <label>Text to check <textarea id="grammarText" rows="8" placeholder="Paste your text here"></textarea></label>
+        <p class="file-limit-note" id="grammarCount">0 / 2,000 characters</p>
+        <button id="grammarAiBtn" type="button" class="btn-primary">Check Grammar with AI</button>
+        <button id="grammarOfflineBtn" type="button" class="btn-secondary">Basic offline check</button>
+        <button id="grammarClearBtn" type="button" class="btn-secondary">Clear</button>
+        <p class="file-limit-note">AI mode sends your pasted text to Google Gemini to check it, so do not paste private or secret text. It runs on a free daily limit that can run out. The basic offline check works fully in your browser and uploads nothing, but it only finds simple spacing, capital and repeated word issues.</p>
+        <p class="status" id="grammarStatus" aria-live="polite"></p>
+        <pre id="grammarOutput" class="output-box"></pre>
+        <button id="grammarCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+        </div>
         <div class="workspace-tool" id="tool-jpgtopdf">
           <h2>JPG to PDF</h2>
           <p>Turns JPG images into one PDF, one photo per page.</p>

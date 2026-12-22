@@ -7238,6 +7238,74 @@
       }
     },
     {
+      "slug": "grammar-checker",
+      "workspace": "tool-grammar",
+      "title": {
+        "en": "Grammar Checker"
+      },
+      "short": {
+        "en": "AI grammar, spelling and punctuation check, basic offline check too."
+      },
+      "category": "ai",
+      "group": "",
+      "icon": "i-check",
+      "keywords": [
+        "grammar checker",
+        "grammar checker online",
+        "check grammar",
+        "spelling checker",
+        "punctuation checker",
+        "grammar check",
+        "ai grammar checker"
+      ],
+      "libs": [],
+      "engine": "tool-grammar",
+      "maxFileMB": null,
+      "wave": 1,
+      "status": "published",
+      "regions": [
+        "global"
+      ],
+      "lastReviewed": "2026-12-22",
+      "related": [
+        "paraphrasing-tool",
+        "readability-checker",
+        "word-counter",
+        "local-summarizer"
+      ],
+      "meta_description": "Check grammar, spelling and punctuation with AI, see the main changes listed, or run a basic offline check.",
+      "steps": [
+        "Paste your text in the Text to check box and watch the character counter.",
+        "Press Check Grammar with AI and wait a few seconds for the result.",
+        "Read the corrected text and the Changes list, then press Copy Result to keep it.",
+        "No AI needed, press Basic offline check instead for simple spacing and capital checks in your browser."
+      ],
+      "content": {
+        "use": "Grammar Checker fixes grammar, spelling and punctuation in your text while keeping your meaning and tone the same. Paste a paragraph, press Check Grammar with AI, and read the corrected text with a short list of the main changes, so you can see what was wrong. A student checks an assignment before submitting it. An office worker cleans up an email before sending it. A writer fixes a caption or a post. If you would rather not use AI, the basic offline check looks for simple spacing, capital and repeated word issues in your browser. Both modes are free and need no account.",
+        "tip": "Paste one paragraph or one email at a time so the Changes list stays short and easy to learn from. Read the corrected text once before using it, because names, numbers and dates must stay exactly as you wrote them.",
+        "limit": "AI mode takes 20 to 2,000 characters at a time and sends that pasted text to Google Gemini, so do not paste private or secret text. It runs on a free daily limit, so late in the day it may ask you to try again tomorrow. AI can still miss context, names and style choices, so check the result. The offline check is basic only: double spaces, missing capitals, repeated words and space before punctuation.",
+        "example": "Pasting \"i has went to the market yesterday and buyed some fresh vegtables\" returns \"I went to the market yesterday and bought some fresh vegetables.\" with a Changes list naming the capital letter, the verb forms and the spelling fix. The offline button on the same text only reports simple issues such as the missing capital.",
+        "faq": [
+          [
+            "Where does my checked text go?",
+            "Text you paste and send with the Check Grammar with AI button goes to Google Gemini, which writes the corrected text. The basic offline check is different: it runs in your browser and nothing is uploaded. Do not paste private or secret text into AI mode."
+          ],
+          [
+            "How much text can I check at once?",
+            "AI mode accepts 20 to 2,000 characters in one go, about 300 words, and the counter under the box shows your length as you type. For longer writing, check it paragraph by paragraph so each Changes list stays short and clear."
+          ],
+          [
+            "Does it explain what was wrong?",
+            "Yes. The result shows the corrected text first, then a Changes list with the main grammar, spelling and punctuation fixes. If your text was already correct, the result says so plainly instead of inventing changes that were not needed."
+          ],
+          [
+            "Can I check text without AI?",
+            "Yes. Press Basic offline check and the tool looks for double spaces, missing capitals at sentence starts, repeated words and space before punctuation, fully in your browser. It is basic help only and does not fix grammar or spelling, so use AI mode for a full check."
+          ]
+        ]
+      }
+    },
+    {
       "slug": "json-to-yaml",
       "workspace": "tool-jsonyaml",
       "title": {

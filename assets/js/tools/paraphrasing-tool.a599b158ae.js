@@ -215,4 +215,8 @@ if (paraphraseClearBtn) paraphraseClearBtn.addEventListener("click", () => {
   setStatus("paraphraseStatus", "");
 });
 
-/* More dropdown: horizontal panel, closes on selection or outside click */
+/* v46 Grammar Checker: AI mode via /api/ai (Gemini proxy), plus a
+   basic offline issue check that runs fully in the browser.
+   Only pasted text is sent, and only when the AI button is pressed.
+   The request helper is duplicated per AI tool so each copy routes
+   to its own tool bundle and core does not grow. */

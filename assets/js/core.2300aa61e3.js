@@ -4438,7 +4438,7 @@ LIVE_CALCS.forEach((c) => {
     // primary button is the paste-text AI button, which needs no file.
     // Their PDF buttons below stay clickable and their handlers guard
     // "please select a PDF file first" instead.
-    if (btn.id === "createPdfBtn" || btn.id === "formsPdfBtn" || btn.id === "htmlToPdfBtn" || btn.id === "csvExcelBtn" || btn.id === "qrBtn" || btn.id === "paletteBtn" || btn.id === "invoicePdfBtn" || btn.id === "resumeBtn" || btn.id === "receiptPdfBtn" || btn.id === "quotePdfBtn" || btn.id === "base64EncodeBtn" || btn.id === "csvJsonBtn" || btn.id === "summaryAiBtn" || btn.id === "translateAiBtn" || btn.id === "paraphraseAiBtn") return;
+    if (btn.id === "createPdfBtn" || btn.id === "formsPdfBtn" || btn.id === "htmlToPdfBtn" || btn.id === "csvExcelBtn" || btn.id === "qrBtn" || btn.id === "paletteBtn" || btn.id === "invoicePdfBtn" || btn.id === "resumeBtn" || btn.id === "receiptPdfBtn" || btn.id === "quotePdfBtn" || btn.id === "base64EncodeBtn" || btn.id === "csvJsonBtn" || btn.id === "summaryAiBtn" || btn.id === "translateAiBtn" || btn.id === "paraphraseAiBtn" || btn.id === "grammarAiBtn") return;
     const update = () => { btn.disabled = !(fileInput.files && fileInput.files.length); };
     fileInput.addEventListener("change", update);
     update();
