@@ -40,7 +40,7 @@ if not SITE_URL:
 CONTACT_EMAIL = cfg_val("CONTACT_EMAIL") or "nomanalicgr@gmail.com"
 FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform?embedded=true"
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform"
-ASSET_V = "49"  # v49 (2026-12-22): new Cover Letter Generator AI tool.
+ASSET_V = "50"  # v50 (2026-12-24): OpenRouter AI modes on 7 existing tools (Batch 1).
 BUILD_DATE = datetime.date.today().isoformat()  # sitemap lastmod = build date (Phase 4.1)
 
 # Content hashing (Phase 4.3): hashed filenames + immutable caching in
@@ -1126,6 +1126,71 @@ ws_replace("tool-cover-letter", '''<div class="workspace-tool" id="tool-cover-le
 <button id="coverCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
 </div>''')
 
+
+ws_replace("tool-lorem", '''<div class="workspace-tool" id="tool-lorem">
+<h2>Lorem Ipsum Generator</h2>
+<div class="field-row">
+<label>Unit <select id="loremUnit"><option value="paragraphs" selected>Paragraphs</option><option value="sentences">Sentences</option><option value="words">Words</option></select></label>
+<label>Count <select id="loremCount"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+</div>
+<div class="field-row">
+<label><input id="loremShuffle" type="checkbox"> Shuffle the sentences</label>
+<label><input id="loremClassic" type="checkbox" checked> Start with the classic first sentence</label>
+</div>
+<div class="field-row">
+<label>Random seed (optional) <input id="loremSeed" type="text" inputmode="decimal" placeholder="Same seed, same order" autocomplete="off"></label>
+<label>Output format <select id="loremFormat"><option value="plain" selected>Plain text</option><option value="html">HTML paragraphs</option></select></label>
+</div>
+<div class="field-row">
+<label>Word target (optional) <input id="loremTargetWords" type="text" inputmode="decimal" placeholder="Example: 100" autocomplete="off"></label>
+</div>
+<button id="loremBtn" type="button" class="btn-primary">Generate Lorem Ipsum</button>
+<pre id="loremOutput" class="terminal">Placeholder text will appear here.</pre>
+<button id="loremCopyBtn" type="button" class="btn-secondary">Copy Text</button>
+<p class="status" id="loremStatus"></p>
+<h3>Dummy text on a topic with AI</h3>
+<p>Type a topic, such as a restaurant or a school, and AI writes dummy placeholder text about it. It is dummy text only, not real information. Leave the topic empty and the offline lorem ipsum above is used instead.</p>
+<label>Topic <input id="loremAiTopic" type="text" placeholder="Example: restaurant menu page" autocomplete="off"></label>
+<p class="file-limit-note" id="loremAiCount">0 / 200 characters</p>
+<button id="loremAiBtn" type="button" class="btn-secondary">Write Dummy Text with AI</button>
+<p class="file-limit-note">AI mode sends your topic to AI to write the dummy text, so do not paste private or secret details. It runs on a free limit that can run out. The offline generator above works fully in your browser and uploads nothing.</p>
+<p class="status" id="loremAiStatus" aria-live="polite"></p>
+</div>''')
+
+ws_replace("tool-markdown", '''<div class="workspace-tool" id="tool-markdown">
+<h2>Markdown Previewer</h2>
+<textarea id="mdInput" rows="8" placeholder="Type or paste Markdown here…"></textarea>
+<div id="mdOutput" class="md-preview" aria-live="polite"></div>
+<p class="status" id="mdStats"></p>
+<div class="field-row">
+<button id="mdCopyBtn" type="button" class="btn-secondary">Copy HTML</button>
+<button id="mdDownloadBtn" type="button" class="btn-secondary">Download HTML</button>
+</div>
+<p class="status" id="mdStatus"></p>
+<h3>Clean this Markdown with AI</h3>
+<p>AI fixes headings, lists and spacing in the Markdown above without changing the meaning. Code blocks are left exactly as they are, and the preview above is rendered again in your browser.</p>
+<button id="mdAiBtn" type="button" class="btn-secondary">Clean Markdown with AI</button>
+<button id="mdAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Cleaned Markdown</button>
+<p class="file-limit-note">AI mode sends your Markdown to AI to clean it, so do not paste private or secret text. It runs on a free limit that can run out. The preview above works fully in your browser and uploads nothing.</p>
+<p class="status" id="mdAiStatus" aria-live="polite"></p>
+</div>''')
+
+ws_replace("tool-readability", '''<div class="workspace-tool" id="tool-readability">
+<h2>Readability Checker</h2>
+<textarea id="readInput" rows="6" placeholder="Paste your text here…"></textarea>
+<button id="readBtn" type="button" class="btn-primary">Check Readability</button>
+<pre id="readOutput" class="terminal">Readability score will appear here.</pre>
+<div id="readHighlight" aria-live="polite"></div>
+<p class="status" id="readStatus"></p>
+<h3>Explain this score with AI</h3>
+<p>The score above is worked out by this page. AI only explains why the text reads that way and how to make it simpler. AI does not change the score.</p>
+<button id="readAiBtn" type="button" class="btn-secondary">Explain Score with AI</button>
+<p class="file-limit-note">AI mode sends your text and the score from this page to AI to explain it, so do not paste private or secret text. It runs on a free limit that can run out. The score checker above works fully in your browser and uploads nothing.</p>
+<p class="status" id="readAiStatus" aria-live="polite"></p>
+<pre id="readAiOutput" class="output-box"></pre>
+<button id="readAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+</div>''')
+
 ws_replace("tool-jpgtopdf", '''<div class="workspace-tool" id="tool-jpgtopdf">
 <h2>JPG to PDF</h2>
 <p>Turns JPG images into one PDF. Phone photos are rotated upright from their EXIF data when that option is on.</p>
@@ -1395,18 +1460,46 @@ EXCEL_WS = {
 '''),
 "tool-excel-explainer": '''<div class="workspace-tool" id="tool-excel-explainer">
 <h2>Formula Explainer</h2>
+<p>Paste a formula and read what it does in plain words, with the offline dictionary or with AI step by step.</p>
 <label>Formula <textarea id="explainerInput" rows="4" placeholder="Paste a formula here, for example: =VLOOKUP(A2, Sheet2!A:B, 2, FALSE)"></textarea></label>
 <button id="explainerBtn" type="button" class="btn-primary">Explain Formula</button>
 <pre id="explainerOutput" class="terminal" aria-live="polite">The explanation will appear here.</pre>
 <p class="status" id="explainerStatus" aria-live="polite"></p>
+<h3>Explain this formula with AI</h3>
+<p>AI explains the same formula step by step in plain words, using only the functions and ranges in your formula.</p>
+<button id="explainerAiBtn" type="button" class="btn-secondary">Explain Formula with AI</button>
+<p class="file-limit-note">AI mode sends your pasted formula to AI to explain it, so do not paste private or secret data. It runs on a free limit that can run out. The offline explanation above works fully in your browser and uploads nothing.</p>
+<p class="status" id="explainerAiStatus" aria-live="polite"></p>
+<pre id="explainerAiOutput" class="output-box"></pre>
+<button id="explainerAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
 </div>''',
 "tool-excel-vba": wizard_ws("tool-excel-vba", "VBA Macro Writer",
     "vbaTask", [("looprows","Loop through rows"),("copydata","Copy data to another sheet"),("autofilter","AutoFilter a table"),("sortdata","Sort a table"),("hidesheet","Hide a sheet (very hidden)"),("copyfilter","Copy rows that meet a condition"),("importcsv","Import a CSV file"),("pivottable","Create a PivotTable"),("outlookmail","Send an Outlook email with attachment"),("protectsheet","Protect sheets with a password"),("unprotectsheet","Unprotect sheets with a password"),("datavalidation","Add a dropdown list (data validation)"),("findreplace","Find and replace across the workbook"),("splitworkbook","Split the workbook: one file per sheet"),("mergeworkbooks","Merge workbooks from a folder")],
     "vbaBtn", "vbaOutput", "vbaStatus",
     "Pick a task, fill in the labelled fields, and get VBA code built from a fixed template. Test it on a copy of your workbook first.",
-    '\n<h2>Check my VBA code</h2>\n<label>VBA code to check <textarea id="vbaCheckInput" rows="6" placeholder="Paste your VBA code here..."></textarea></label>\n<button id="vbaCheckBtn" type="button" class="btn-secondary">Check Syntax</button>\n<pre id="vbaCheckOutput" class="terminal" aria-live="polite">The check result will appear here.</pre>'),
+    '\n<h2>Check my VBA code</h2>\n<label>VBA code to check <textarea id="vbaCheckInput" rows="6" placeholder="Paste your VBA code here..."></textarea></label>\n<button id="vbaCheckBtn" type="button" class="btn-secondary">Check Syntax</button>\n<pre id="vbaCheckOutput" class="terminal" aria-live="polite">The check result will appear here.</pre>', intro='''<p>Describe the macro you need in plain words and let AI write it, or build one offline with the template wizard below.</p>
+<h3>Write a macro with AI</h3>
+<label>Describe what you want the macro to do <textarea id="vbaAiText" rows="4" placeholder="Highlight duplicate rows in column A, do not delete anything"></textarea></label>
+<p class="file-limit-note" id="vbaAiCount">0 / 1,000 characters</p>
+<button id="vbaAiBtn" type="button" class="btn-secondary">Write Macro with AI</button>
+<p class="file-limit-note">AI mode sends your description to AI to write the macro, so do not paste private or secret data. It runs on a free limit that can run out. The offline wizard below works fully in your browser and uploads nothing.</p>
+<p class="status" id="vbaAiStatus" aria-live="polite"></p>
+<pre id="vbaAiOutput" class="output-box"></pre>
+<button id="vbaAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+<h3>Build a macro offline (template wizard)</h3>
+'''),
 "tool-excel-regex": '''<div class="workspace-tool" id="tool-excel-regex">
 <h2>Regex Creator</h2>
+<p>Describe the pattern you need and let AI build it with examples, or use the offline pattern builder below.</p>
+<h3>Create a regex with AI</h3>
+<label>Describe the pattern you need <textarea id="regexAiText" rows="4" placeholder="Pakistani mobile number starting with 03, 11 digits in total"></textarea></label>
+<p class="file-limit-note" id="regexAiCount">0 / 600 characters</p>
+<button id="regexAiBtn" type="button" class="btn-secondary">Create Regex with AI</button>
+<p class="file-limit-note">AI mode sends your description to AI to build the pattern, so do not paste private or secret data. It runs on a free limit that can run out. The offline builder below works fully in your browser and uploads nothing.</p>
+<p class="status" id="regexAiStatus" aria-live="polite"></p>
+<pre id="regexAiOutput" class="output-box"></pre>
+<button id="regexAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+<h3>Build a pattern offline</h3>
 <label>Pattern for <select id="regexTask"><option value="email">Email address</option><option value="phonepk">Pakistan mobile number</option><option value="date">Date (DD/MM/YYYY)</option><option value="url">Web link</option><option value="numbers">Numbers in text</option><option value="cnic">Pakistan CNIC</option><option value="ntn">Pakistan NTN</option><option value="ibanpk">Pakistan IBAN</option><option value="passport">Pakistan passport</option><option value="postalcode">Pakistan postal code</option><option value="amounts">Amount with commas</option><option value="time">Time (24-hour)</option><option value="urdu">Urdu text</option></select></label>
 <label>Test text (optional) <textarea id="regexTest" rows="4" placeholder="Paste some text to test the pattern on..."></textarea></label>
 <button id="regexBtn" type="button" class="btn-primary">Generate Pattern</button>
@@ -1432,7 +1525,17 @@ EXCEL_WS = {
     "daxTask", [("totalsales","Total Sales"),("average","Average"),("ytd","Year to Date"),("pcttotal","Percent of Total"),("countrows","Count Rows"),("mom","Month on Month growth"),("yoy","Year on Year growth"),("runningtotal","Running Total"),("movingavg","Moving Average (3 months)"),("previousmonth","Previous Month"),("mtd","Month to Date"),("qtd","Quarter to Date"),("rankx","RANKX"),("topn","Top N total"),("switchmeasure","SWITCH dynamic measure"),("datetable","Date Table (Calendar)")],
     "daxBtn", "daxOutput", "daxStatus",
     "Pick a measure, fill in your table and column names, and get a DAX measure with an explanation. Paste it into Power BI or Excel Power Pivot.",
-    '\n<h2>Check my DAX measure</h2>\n<label>DAX measure to check <textarea id="daxCheckInput" rows="4" placeholder="Paste your DAX measure here, for example: Total Sales = SUM(Sales[Amount])"></textarea></label>\n<button id="daxCheckBtn" type="button" class="btn-secondary">Check Syntax</button>\n<pre id="daxCheckOutput" class="terminal" aria-live="polite">The check result will appear here.</pre>'),
+    '\n<h2>Check my DAX measure</h2>\n<label>DAX measure to check <textarea id="daxCheckInput" rows="4" placeholder="Paste your DAX measure here, for example: Total Sales = SUM(Sales[Amount])"></textarea></label>\n<button id="daxCheckBtn" type="button" class="btn-secondary">Check Syntax</button>\n<pre id="daxCheckOutput" class="terminal" aria-live="polite">The check result will appear here.</pre>', intro='''<p>Describe the measure you need in plain words and let AI write it, or build one offline with the template wizard below.</p>
+<h3>Write a DAX measure with AI</h3>
+<label>Describe the measure, with your table and column names <textarea id="daxAiText" rows="4" placeholder="Total sales from the Sales table, Amount column"></textarea></label>
+<p class="file-limit-note" id="daxAiCount">0 / 600 characters</p>
+<button id="daxAiBtn" type="button" class="btn-secondary">Write DAX with AI</button>
+<p class="file-limit-note">AI mode sends your description to AI to write the measure, so do not paste private or secret data. It runs on a free limit that can run out. The offline wizard below works fully in your browser and uploads nothing.</p>
+<p class="status" id="daxAiStatus" aria-live="polite"></p>
+<pre id="daxAiOutput" class="output-box"></pre>
+<button id="daxAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+<h3>Build a measure offline (template wizard)</h3>
+'''),
 }
 
 # v33: time-zone converter — meeting planner, working-hours overlap, calendar file.
@@ -2015,6 +2118,13 @@ PRIVACY_CALLOUT_OVERRIDE = {
     "resume-builder": "The resume form, templates and downloads in Resume Builder run in your browser and your details are not uploaded. The AI mode is different: your job title, skills and experience text go to Google Gemini to write the summary when you press the Write My Summary with AI button, so do not paste private or secret details. Your name, email and phone are not sent. You do not need an account.",
     "cover-letter-generator": "The basic offline letter in Cover Letter Generator fills a template in your browser and your details are not uploaded. The AI mode is different: your name, job title, company name and experience points go to Google Gemini to write the letter when you press the Write Cover Letter with AI button, so do not paste private or secret details. You do not need an account.",
     "translate-helper": "The PDF glossary mode of English to Urdu Translator runs in your browser and your file is not uploaded. The AI mode is different: text you paste and send with the Translate with AI button goes to Google Gemini to translate it, so do not paste private or secret text. You do not need an account.",
+    "formula-explainer": "The offline explanation in Formula Explainer runs in your browser and your formula is not uploaded there. The AI mode is different: the formula you paste and send with the Explain Formula with AI button goes to AI to explain it, so do not paste private or secret data. You do not need an account.",
+    "dax-query": "The offline template wizard in DAX Query runs in your browser and your description is not uploaded there. The AI mode is different: the description you type and send with the Write DAX with AI button goes to AI to write the measure, so do not paste private or secret data. You do not need an account.",
+    "regex-creator": "The offline pattern builder in Regex Creator runs in your browser and your description is not uploaded there. The AI mode is different: the description you type and send with the Create Regex with AI button goes to AI to build the pattern, so do not paste private or secret data. You do not need an account.",
+    "vba-macro-writer": "The offline template wizard in VBA Macro Writer runs in your browser and your description is not uploaded there. The AI mode is different: the description you type and send with the Write Macro with AI button goes to AI to write the macro, so do not paste private or secret data. You do not need an account.",
+    "readability-checker": "The readability score in Readability Checker is worked out in your browser and your text is not uploaded there. The AI mode is different: your text and the score from this page go to AI to explain the score when you press the Explain Score with AI button, so do not paste private or secret text. You do not need an account.",
+    "markdown-previewer": "The Markdown preview in Markdown Previewer runs in your browser and your text is not uploaded there. The AI mode is different: the Markdown you send with the Clean Markdown with AI button goes to AI to clean it, so do not paste private or secret text. You do not need an account.",
+    "lorem-ipsum-generator": "The offline lorem ipsum in Lorem Ipsum Generator runs in your browser and your topic is not uploaded there. The AI mode is different: the topic you type and send with the Write Dummy Text with AI button goes to AI to write dummy text, so do not paste private or secret details. You do not need an account.",
 }
 
 def tool_page(t):
@@ -2606,7 +2716,7 @@ def build_sw():
                 "/assets/fonts/inter-var.woff2", "/assets/fonts/plus-jakarta-var.woff2",
                 "/assets/fonts/noto-nastaliq-urdu.woff2", "/assets/og-image.png", "/favicon.svg"]
     sw = '''/* AK Premium service worker (v18). Generated by build.py; do not hand-edit. */
-const CACHE = "ak-premium-v49";
+const CACHE = "ak-premium-v50";
 const PRECACHE = %s;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
