@@ -551,7 +551,10 @@
    "keywords": [
     "explain formula",
     "understand excel formula",
-    "what does this formula do"
+    "what does this formula do",
+    "ai formula explainer",
+    "explain excel formula ai",
+    "formula explainer ai"
    ],
    "icon": "i-lightbulb",
    "iconClass": "icon-excel",
@@ -566,7 +569,10 @@
    "keywords": [
     "excel macro",
     "vba code",
-    "automate excel"
+    "automate excel",
+    "ai vba generator",
+    "vba ai",
+    "write macro with ai"
    ],
    "icon": "i-terminal-square",
    "iconClass": "icon-excel",
@@ -581,7 +587,10 @@
    "keywords": [
     "regular expression",
     "pattern",
-    "extract emails"
+    "extract emails",
+    "ai regex generator",
+    "regex ai",
+    "create regex with ai"
    ],
    "icon": "i-regex",
    "iconClass": "icon-excel",
@@ -596,7 +605,10 @@
    "keywords": [
     "power bi",
     "dax measure",
-    "dax formula"
+    "dax formula",
+    "ai dax generator",
+    "dax ai",
+    "write dax with ai"
    ],
    "icon": "i-chart-column",
    "iconClass": "icon-excel",
@@ -1557,7 +1569,9 @@
     "lorem ipsum generator",
     "placeholder text",
     "dummy text generator",
-    "lorem ipsum"
+    "lorem ipsum",
+    "ai dummy text generator",
+    "lorem ipsum ai"
    ],
    "icon": "i-text-quote",
    "iconClass": "",
@@ -1621,7 +1635,9 @@
     "markdown previewer",
     "markdown preview online",
     "markdown to html",
-    "markdown viewer"
+    "markdown viewer",
+    "ai markdown cleaner",
+    "fix markdown ai"
    ],
    "icon": "i-file-code",
    "iconClass": "",
@@ -1669,7 +1685,9 @@
     "readability checker",
     "flesch reading ease",
     "readability score",
-    "check readability"
+    "check readability",
+    "ai readability checker",
+    "explain readability score ai"
    ],
    "icon": "i-file-text",
    "iconClass": "",

@@ -372,6 +372,23 @@ TOOL_NAMES = {
     # and error copies have no ids of their own, route to its bundle.
     'formulaAiErrorMessage': 'formula-generator',
     'formulaAiRequest': 'formula-generator',
+    # v50: OpenRouter Batch 1 AI modes on 7 existing tools. Same
+    # pattern: each duplicated request/error copy has no ids of its
+    # own, so route it to its own tool bundle, never core.
+    'explainerAiErrorMessage': 'formula-explainer',
+    'explainerAiRequest': 'formula-explainer',
+    'daxAiErrorMessage': 'dax-query',
+    'daxAiRequest': 'dax-query',
+    'regexAiErrorMessage': 'regex-creator',
+    'regexAiRequest': 'regex-creator',
+    'vbaAiErrorMessage': 'vba-macro-writer',
+    'vbaAiRequest': 'vba-macro-writer',
+    'readAiErrorMessage': 'readability-checker',
+    'readAiRequest': 'readability-checker',
+    'mdAiErrorMessage': 'markdown-previewer',
+    'mdAiRequest': 'markdown-previewer',
+    'loremAiErrorMessage': 'lorem-ipsum-generator',
+    'loremAiRequest': 'lorem-ipsum-generator',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but

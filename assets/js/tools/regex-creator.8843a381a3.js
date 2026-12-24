@@ -160,3 +160,63 @@ function explainRegex(pattern) {
     setStatus("regexStatus", pattern ? "Done. Explanation above." : "Paste a regex pattern to explain first.");
   });
 })();
+
+
+/* v50 Regex AI: only the description goes to /api/ai (OpenRouter
+   free models) when the AI button is pressed. The offline pattern
+   builder stays in the browser. The request copy is duplicated per
+   AI tool so it routes to this bundle and core does not grow. */
+
+function regexAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline builder below still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again later, or use the offline mode on this page.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode on this page.";
+  if (code === "too_long") return "This description is too long for the free AI mode (limit 600 characters). Please shorten it, or use the offline builder below.";
+  if (code === "too_short") return "Please describe the pattern you need in a few more words.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again, or use the offline mode on this page.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode on this page.";
+}
+
+async function regexAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const regexAiText = $("regexAiText");
+if (regexAiText) regexAiText.addEventListener("input", () => {
+  const count = $("regexAiCount");
+  if (count) count.textContent = regexAiText.value.length.toLocaleString("en-US") + " / 600 characters";
+});
+
+const regexAiBtn = $("regexAiBtn");
+if (regexAiBtn) regexAiBtn.addEventListener("click", async () => {
+  const text = (($("regexAiText") || {}).value || "").trim();
+  if (text.length < 10) { setError("regexAiStatus", "Please describe the pattern you need in a few more words."); return; }
+  if (text.length > 600) { setError("regexAiStatus", regexAiErrorMessage("too_long")); return; }
+  regexAiBtn.disabled = true;
+  setStatus("regexAiStatus", "Creating your regex with AI...");
+  try {
+    const out = await regexAiRequest({ tool: "regex", text });
+    if (out.error) { setError("regexAiStatus", regexAiErrorMessage(out.error)); return; }
+    if ($("regexAiOutput")) $("regexAiOutput").textContent = out.result;
+    if ($("regexAiCopyBtn")) $("regexAiCopyBtn").style.display = "";
+    setStatus("regexAiStatus", "Done. Pattern, meaning and examples shown above. Test the examples yourself before using the pattern.");
+  } finally { regexAiBtn.disabled = false; }
+});
+
+const regexAiCopyBtn = $("regexAiCopyBtn");
+if (regexAiCopyBtn) regexAiCopyBtn.addEventListener("click", () => {
+  const text = ($("regexAiOutput") || {}).textContent || "";
+  if (!text) { setError("regexAiStatus", "Create a pattern first, then copy the result."); return; }
+  copyTextToClipboard(text, "regexAiStatus", "Done. Result copied to clipboard.");
+});

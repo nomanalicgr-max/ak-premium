@@ -1604,6 +1604,13 @@
           <pre id="loremOutput" class="terminal">Placeholder text will appear here.</pre>
           <button id="loremCopyBtn" type="button" class="btn-secondary">Copy Text</button>
           <p class="status" id="loremStatus"></p>
+          <h3>Dummy text on a topic with AI</h3>
+          <p>Type a topic, such as a restaurant or a school, and AI writes dummy placeholder text about it. It is dummy text only, not real information. Leave the topic empty and the offline lorem ipsum above is used instead.</p>
+          <label>Topic <input id="loremAiTopic" type="text" placeholder="Example: restaurant menu page" autocomplete="off"></label>
+          <p class="file-limit-note" id="loremAiCount">0 / 200 characters</p>
+          <button id="loremAiBtn" type="button" class="btn-secondary">Write Dummy Text with AI</button>
+          <p class="file-limit-note">AI mode sends your topic to AI to write the dummy text, so do not paste private or secret details. It runs on a free limit that can run out. The offline generator above works fully in your browser and uploads nothing.</p>
+          <p class="status" id="loremAiStatus" aria-live="polite"></p>
         </div>
 
         <div class="workspace-tool" id="tool-dedupe">
@@ -1665,6 +1672,12 @@
             <button id="mdDownloadBtn" type="button" class="btn-secondary">Download HTML</button>
           </div>
           <p class="status" id="mdStatus"></p>
+          <h3>Clean this Markdown with AI</h3>
+          <p>AI fixes headings, lists and spacing in the Markdown above without changing the meaning. Code blocks are left exactly as they are, and the preview above is rendered again in your browser.</p>
+          <button id="mdAiBtn" type="button" class="btn-secondary">Clean Markdown with AI</button>
+          <button id="mdAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Cleaned Markdown</button>
+          <p class="file-limit-note">AI mode sends your Markdown to AI to clean it, so do not paste private or secret text. It runs on a free limit that can run out. The preview above works fully in your browser and uploads nothing.</p>
+          <p class="status" id="mdAiStatus" aria-live="polite"></p>
         </div>
 
         <div class="workspace-tool" id="tool-fancy">
@@ -1703,6 +1716,13 @@
           <pre id="readOutput" class="terminal">Readability score will appear here.</pre>
           <div id="readHighlight" aria-live="polite"></div>
           <p class="status" id="readStatus"></p>
+          <h3>Explain this score with AI</h3>
+          <p>The score above is worked out by this page. AI only explains why the text reads that way and how to make it simpler. AI does not change the score.</p>
+          <button id="readAiBtn" type="button" class="btn-secondary">Explain Score with AI</button>
+          <p class="file-limit-note">AI mode sends your text and the score from this page to AI to explain it, so do not paste private or secret text. It runs on a free limit that can run out. The score checker above works fully in your browser and uploads nothing.</p>
+          <p class="status" id="readAiStatus" aria-live="polite"></p>
+          <pre id="readAiOutput" class="output-box"></pre>
+          <button id="readAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
         </div>
 
         <div class="workspace-tool" id="tool-wordfreq">

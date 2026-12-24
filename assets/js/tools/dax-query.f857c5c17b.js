@@ -71,6 +71,65 @@ const DAX_TASKS = {
 
 initWizard("dax", DAX_TASKS, "daxOutput", "daxStatus");
 
+/* v50 DAX AI: only the description goes to /api/ai (OpenRouter
+   free models) when the AI button is pressed. The offline template
+   wizard stays in the browser. The request copy is duplicated per
+   AI tool so it routes to this bundle and core does not grow. */
+
+function daxAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline wizard below still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again later, or use the offline mode on this page.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode on this page.";
+  if (code === "too_long") return "This description is too long for the free AI mode (limit 600 characters). Please shorten it, or use the offline wizard below.";
+  if (code === "too_short") return "Please describe the DAX measure you need in a few more words.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again, or use the offline mode on this page.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode on this page.";
+}
+
+async function daxAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const daxAiText = $("daxAiText");
+if (daxAiText) daxAiText.addEventListener("input", () => {
+  const count = $("daxAiCount");
+  if (count) count.textContent = daxAiText.value.length.toLocaleString("en-US") + " / 600 characters";
+});
+
+const daxAiBtn = $("daxAiBtn");
+if (daxAiBtn) daxAiBtn.addEventListener("click", async () => {
+  const text = (($("daxAiText") || {}).value || "").trim();
+  if (text.length < 10) { setError("daxAiStatus", "Please describe the DAX measure you need in a few more words."); return; }
+  if (text.length > 600) { setError("daxAiStatus", daxAiErrorMessage("too_long")); return; }
+  daxAiBtn.disabled = true;
+  setStatus("daxAiStatus", "Writing your DAX measure with AI...");
+  try {
+    const out = await daxAiRequest({ tool: "dax", text });
+    if (out.error) { setError("daxAiStatus", daxAiErrorMessage(out.error)); return; }
+    if ($("daxAiOutput")) $("daxAiOutput").textContent = out.result;
+    if ($("daxAiCopyBtn")) $("daxAiCopyBtn").style.display = "";
+    setStatus("daxAiStatus", "Done. Measure and explanation shown above. Check the table and column names before using it.");
+  } finally { daxAiBtn.disabled = false; }
+});
+
+const daxAiCopyBtn = $("daxAiCopyBtn");
+if (daxAiCopyBtn) daxAiCopyBtn.addEventListener("click", () => {
+  const text = ($("daxAiOutput") || {}).textContent || "";
+  if (!text) { setError("daxAiStatus", "Write a measure first, then copy the result."); return; }
+  copyTextToClipboard(text, "daxAiStatus", "Done. Result copied to clipboard.");
+});
+
 /* DAX syntax check (dax-query): brackets, quotes and bracket references.
    Unknown functions are a WARNING, not an error: the DAX function list
    is large and version-dependent, so a function outside the checked list

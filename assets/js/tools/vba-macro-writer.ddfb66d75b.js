@@ -67,6 +67,65 @@ const VBA_TASKS = {
 
 initWizard("vba", VBA_TASKS, "vbaOutput", "vbaStatus");
 
+/* v50 VBA AI: only the description goes to /api/ai (OpenRouter
+   free models) when the AI button is pressed. The offline template
+   wizard stays in the browser. The request copy is duplicated per
+   AI tool so it routes to this bundle and core does not grow. */
+
+function vbaAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline wizard below still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again later, or use the offline mode on this page.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode on this page.";
+  if (code === "too_long") return "This description is too long for the free AI mode (limit 1,000 characters). Please shorten it, or use the offline wizard below.";
+  if (code === "too_short") return "Please describe the macro you need in a few more words.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again, or use the offline mode on this page.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode on this page.";
+}
+
+async function vbaAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const vbaAiText = $("vbaAiText");
+if (vbaAiText) vbaAiText.addEventListener("input", () => {
+  const count = $("vbaAiCount");
+  if (count) count.textContent = vbaAiText.value.length.toLocaleString("en-US") + " / 1,000 characters";
+});
+
+const vbaAiBtn = $("vbaAiBtn");
+if (vbaAiBtn) vbaAiBtn.addEventListener("click", async () => {
+  const text = (($("vbaAiText") || {}).value || "").trim();
+  if (text.length < 10) { setError("vbaAiStatus", "Please describe the macro you need in a few more words."); return; }
+  if (text.length > 1000) { setError("vbaAiStatus", vbaAiErrorMessage("too_long")); return; }
+  vbaAiBtn.disabled = true;
+  setStatus("vbaAiStatus", "Writing your macro with AI...");
+  try {
+    const out = await vbaAiRequest({ tool: "vba", text });
+    if (out.error) { setError("vbaAiStatus", vbaAiErrorMessage(out.error)); return; }
+    if ($("vbaAiOutput")) $("vbaAiOutput").textContent = out.result;
+    if ($("vbaAiCopyBtn")) $("vbaAiCopyBtn").style.display = "";
+    setStatus("vbaAiStatus", "Done. Macro and run steps shown above. Test it on a copy of your workbook first.");
+  } finally { vbaAiBtn.disabled = false; }
+});
+
+const vbaAiCopyBtn = $("vbaAiCopyBtn");
+if (vbaAiCopyBtn) vbaAiCopyBtn.addEventListener("click", () => {
+  const text = ($("vbaAiOutput") || {}).textContent || "";
+  if (!text) { setError("vbaAiStatus", "Write a macro first, then copy the result."); return; }
+  copyTextToClipboard(text, "vbaAiStatus", "Done. Result copied to clipboard.");
+});
+
 /* VBA syntax check (vba-macro-writer): counts block openers vs closers
    (Sub/End Sub, Function/End Function, block If/End If, For/Next,
    Do/Loop, With/End With, Select Case/End Select), balanced quotes and

@@ -2246,7 +2246,10 @@
    "keywords": [
     "explain formula",
     "understand excel formula",
-    "what does this formula do"
+    "what does this formula do",
+    "ai formula explainer",
+    "explain excel formula ai",
+    "formula explainer ai"
    ],
    "libs": [],
    "engine": "tool-excel-explainer",
@@ -2254,35 +2257,35 @@
    "wave": 1,
    "status": "published",
    "regions": [],
-   "lastReviewed": "2026-11-18",
-   "meta_description": "Paste an Excel formula and read what each function does in plain words. Explains 60 common functions with examples.",
+   "lastReviewed": "2026-12-24",
+   "meta_description": "Paste an Excel formula and read what it does in plain words, offline or step by step with AI.",
    "steps": [
     "Paste a formula that starts with = in the 'Formula' box, for example =VLOOKUP(A2, Sheet2!A:B, 2, FALSE).",
-    "Press Explain Formula.",
-    "Read the list of functions found, each with a plain-words explanation and a small example.",
-    "Check the plain-language reading at the end, then test the formula on a copy of your data."
+    "Press Explain Formula for the offline explanation of the 60 functions in the dictionary.",
+    "Or press Explain Formula with AI for a step by step reading of the same formula in plain words.",
+    "Check the plain-language reading, then test the formula on a copy of your data."
    ],
    "content": {
-    "use": "Formula Explainer reads an Excel formula and explains it in plain words, so you can understand a formula someone else wrote or check your own. A student pastes a VLOOKUP from a class example to learn what each part does. An office worker pastes a SUMIFS from a shared report to see why the total looks wrong. A shop owner pastes an IFERROR formula from a price sheet to understand the fallback value. The tool lists the functions it finds and explains each one from its dictionary of 60 functions, with a small example for each, then gives a plain-language reading of the whole formula. It does not run the formula; it explains what the formula says.",
-    "tip": "Paste the full formula including the = sign, or the tool will ask you to. Function names can be upper or lower case. If a function is not one of the 60 in the dictionary, the tool says so; check Excel help for that function's exact arguments.",
-    "limit": "The tool explains 60 functions: maths and stats, lookup and reference, text, date and time, logical, dynamic arrays and financial. Any other function gets a note that it is not in the dictionary yet. The tool does not run the formula, evaluate it step by step, check your cell references or test it against your data.",
-    "example": "Pasting =VLOOKUP(A2, Sheet2!A:B, 2, FALSE) explains that VLOOKUP finds a value in the first column of a table and returns a value from the same row, with the example =VLOOKUP(\"SKU-101\",A2:D100,3,FALSE).",
+    "use": "Formula Explainer reads an Excel formula and explains it in plain words, so you can understand a formula someone else wrote or check your own. A student pastes a VLOOKUP from a class example to learn what each part does. An office worker pastes a SUMIFS from a shared report to see why the total looks wrong. The offline mode explains each function from a dictionary of 60 functions, with a small example for each. The AI mode explains the whole formula step by step, using only the functions and ranges in your formula. It does not run the formula; it explains what the formula says.",
+    "tip": "Paste the full formula including the = sign, or the tool will ask you to. Function names can be upper or lower case. If a function is not one of the 60 in the dictionary, use the AI mode for a step by step reading, and check Excel help for that function's exact arguments.",
+    "limit": "The offline mode explains 60 functions: maths and stats, lookup and reference, text, date and time, logical, dynamic arrays and financial. Any other function gets a note that it is not in the dictionary yet. The AI mode sends your formula to AI and runs on a free limit that can run out, so do not paste private data. Neither mode runs the formula, evaluates it step by step against your data, or checks your cell references.",
+    "example": "Pasting =SUMIF(A2:A10,\"Lahore\",B2:B10) and pressing Explain Formula with AI gives a step by step reading: check column A for Lahore, then add the matching values from column B. The offline mode explains SUMIF from the dictionary with its own small example.",
     "faq": [
      [
-      "Which functions can the tool explain?",
-      "Sixty common ones: maths and stats like SUMIFS and COUNTIFS, lookups like XLOOKUP and INDEX, text, date, logical, dynamic array and financial functions. Each explanation includes a small example."
+      "Which functions can the tool explain offline?",
+      "Sixty common ones: maths and stats like SUMIFS and COUNTIFS, lookups like XLOOKUP and INDEX, text, date, logical, dynamic array and financial functions. Each offline explanation includes a small example."
      ],
      [
-      "Does the tool run my formula?",
-      "No. It reads the formula and explains what each part does. It does not open your workbook, evaluate the formula step by step, or check whether the result is correct."
+      "What does the AI explanation add?",
+      "AI reads the whole formula in order and explains how the parts work together, step by step. It uses only the functions and ranges in your formula and does not invent new ones."
      ],
      [
-      "Why does it say my formula must start with =?",
-      "Excel formulas start with an equals sign. Paste the whole formula, including the =, or the tool cannot read it."
+      "Where does my formula go in AI mode?",
+      "Your pasted formula goes to AI to explain it, and AI mode runs on a free limit that can run out. The offline explanation stays in your browser and uploads nothing at all."
      ],
      [
-      "Can I use the explanation in my work?",
-      "Yes. The explanation is plain text you can read and learn from. Always test the formula on a copy of your data before you use it in a real sheet."
+      "What if my formula is incomplete?",
+      "AI should say the formula is incomplete and name what is missing, instead of guessing the rest. The offline mode still explains any complete functions it can find in the text."
      ]
     ]
    }
@@ -2302,7 +2305,10 @@
    "keywords": [
     "excel macro",
     "vba code",
-    "automate excel"
+    "automate excel",
+    "ai vba generator",
+    "vba ai",
+    "write macro with ai"
    ],
    "libs": [],
    "engine": "tool-excel-vba",
@@ -2310,36 +2316,36 @@
    "wave": 1,
    "status": "published",
    "regions": [],
-   "lastReviewed": "2026-11-24",
+   "lastReviewed": "2026-12-24",
    "content": {
-    "use": "A VBA macro writer is for repeating a job in Excel without doing it by hand every time: marking rows that meet a condition, copying filtered rows to a report sheet, importing a CSV file, building a PivotTable, emailing a report with its file attached, protecting sheets, adding a dropdown list, replacing text across the whole workbook, or splitting and merging workbooks. Pick the task, fill in the labelled fields, and the tool builds the macro from a fixed template. A syntax checker is built in: paste any VBA code and it checks that Sub, If, For, With and Select blocks are closed and that quotes and brackets balance.",
-    "tip": "Start with a small task, such as looping through rows, and test the macro on a copy of your workbook. Press Alt + F11 in Excel, insert a module, paste the code, and run it from there. Change the placeholder paths and passwords before you run a template.",
-    "limit": "The tool builds macros from fixed templates. It does not write a macro for a job it has no template for, and it cannot test the macro against your workbook. The syntax check is a static check only: it cannot tell whether a sheet, range or Outlook reference exists. Macros only run in Excel for Windows or Mac with macros enabled.",
-    "example": "Choosing Import a CSV file, with sheet Data and the path C:\\Reports\\sales.csv, gives a macro that clears the sheet and imports the file, splitting values at commas.",
+    "use": "A VBA macro writer is for repeating a job in Excel without doing it by hand every time: marking rows that meet a condition, copying filtered rows to a report sheet, importing a CSV file, building a PivotTable, adding a dropdown list, or replacing text across a workbook. Describe the job in plain words and AI writes the macro with run steps. Or pick a task in the offline wizard, fill in the labelled fields, and build the macro from a fixed template. A syntax checker is built in: paste any VBA code and it checks that blocks are closed.",
+    "tip": "Start with a small job, such as highlighting duplicate rows, and test the macro on a copy of your workbook. Press Alt + F11 in Excel, insert a module, paste the code, and run it from there. Read the code before running it, especially sheet names and ranges.",
+    "limit": "AI mode sends your description to AI and runs on a free limit that can run out, so do not paste private data. AI macros must not delete files, send data or change security settings, and such requests are refused with a safe alternative. The tool cannot test the macro against your workbook. The offline wizard builds macros from fixed templates in your browser.",
+    "example": "Describing highlight duplicate rows in column A, do not delete anything, gives a macro that colours repeated values and leaves every row in place. Offline, choosing Import a CSV file gives a macro that imports C:\\Reports\\sales.csv into the Data sheet.",
     "faq": [
      [
-      "How do I run the macro in Excel?",
-      "Press Alt + F11, insert a module, paste the code, close the editor, then press Alt + F8 and run the macro. Save the file as .xlsm if you want to keep the macro."
+      "How do I run the AI macro in Excel?",
+      "Press Alt + F11, insert a module, paste the code, then press F5. Test on a copy of your workbook first and read the code before you run it on real data."
      ],
      [
-      "Is the macro safe to run?",
-      "Read it first. It only does what the template says: it works on the sheet and range you entered. Test it on a copy of your workbook before you run it on real data."
+      "Where does my macro description go in AI mode?",
+      "Your description goes to AI to write the macro, and AI mode runs on a free limit that can run out. The offline template wizard stays in your browser and uploads nothing."
      ],
      [
-      "Which macros can it write?",
-      "Fifteen. Loop through rows, copy data, AutoFilter, sort, hide a sheet, copy filtered rows, import CSV, PivotTable, Outlook mail with attachment, protect and unprotect sheets, dropdown list, find and replace, split workbook, and merge workbooks."
+      "Will AI write a macro that deletes files?",
+      "No. AI mode must refuse requests to delete files or data, send data anywhere, or change security settings. It should offer a safe alternative, such as highlighting rows instead of deleting them."
      ],
      [
-      "Can I check my own VBA code?",
-      "Yes. Paste it in the Check my VBA code box and press Check Syntax. The tool checks that every Sub, If, For, With and Select block is closed and that quotes and brackets balance. It cannot tell whether a sheet or range exists."
+      "Can I check my own VBA code here?",
+      "Yes, paste code in the Check my VBA code box and press Check Syntax. It checks closed blocks, quotes and brackets, but it cannot tell whether a sheet exists."
      ]
     ]
    },
-   "meta_description": "Write Excel VBA macros from a plain-words description, free in your browser. Describe the automation, get VBA code.",
+   "meta_description": "Describe the macro you need and let AI write the VBA code, or build one offline with the wizard.",
    "steps": [
-    "Pick a task in the 'Task' list: Loop through rows, Copy data to another sheet, AutoFilter a table, Sort a table, Hide a sheet, Copy filtered rows, Import CSV, PivotTable, Outlook mail with attachment, Protect or Unprotect sheets, Dropdown list, Find and replace, Split workbook, or Merge workbooks.",
-    "Fill in the labelled fields that appear for that task.",
-    "Press Generate and copy the VBA code from the box below. To check code you wrote yourself, paste it in the Check my VBA code box and press Check Syntax.",
+    "Describe the macro in the AI box, for example highlight duplicate rows in column A and delete nothing.",
+    "Press Write Macro with AI, read the code and the How to run steps, then press Copy Result.",
+    "No AI needed, use the offline wizard below instead: pick a task in the 'Task' list, fill in the fields and press Generate.",
     "In Excel press Alt + F11, paste the code into a module, and press F5 to run it on a copy of your workbook."
    ],
    "related": [
@@ -2364,7 +2370,10 @@
    "keywords": [
     "regular expression",
     "pattern",
-    "extract emails"
+    "extract emails",
+    "ai regex generator",
+    "regex ai",
+    "create regex with ai"
    ],
    "libs": [],
    "engine": "tool-excel-regex",
@@ -2372,37 +2381,37 @@
    "wave": 1,
    "status": "published",
    "regions": [],
-   "lastReviewed": "2026-11-24",
+   "lastReviewed": "2026-12-24",
    "content": {
-    "use": "A regex creator is for finding or checking a pattern in text: an email address, a Pakistan mobile number, a CNIC, an NTN, a Pakistan IBAN, a passport number, a postal code, an amount with commas, a time, Urdu text, a date, or a web link. It is used in spreadsheets, text editors and data cleaning, where a pattern is faster than reading every line. Pick a pattern, test it on your own text with matches highlighted and capture groups listed, or build one from blocks. An explain mode reads any pattern token by token and says what each part means in plain words.",
-    "tip": "Paste some of your own text in the test box and press Generate. The tool highlights every match in your text and lists the capture groups, so you can see if the pattern is right before you use it anywhere else.",
-    "limit": "The tool gives you a fixed pattern for a named task. It does not build a pattern for a new, unusual format, and a pattern that matches your test text may still miss a different format of the same thing. The explain mode describes tokens; it does not run the pattern.",
-    "example": "Choosing Pakistan mobile number gives a pattern that finds 0300-1234567. Choosing Pakistan IBAN gives \\bPK\\d{2}[A-Z]{4}\\d{16}\\b, which finds PK36SCBL0000001123456702. Choosing Urdu text gives a pattern that finds اردو in mixed English and Urdu text.",
+    "use": "A regex creator is for finding or checking a pattern in text: an email address, a Pakistan mobile number, a CNIC, an NTN, a Pakistan IBAN, a date, or a web link. It is used in spreadsheets, text editors and data cleaning, where a pattern is faster than reading every line. Describe the pattern in plain words and AI builds it, explains each part, and gives one example that matches and one that does not. Or pick a ready pattern offline, test it on your own text with matches highlighted, build one from blocks, or explain a pattern token by token.",
+    "tip": "Say whether the whole value must match or the pattern only needs to find text inside a longer line. Then check the two AI examples yourself: the match example should match and the other should not. The offline test box highlights matches in your own text.",
+    "limit": "AI mode sends your description to AI and runs on a free limit that can run out, so do not paste private data. A pattern that matches the examples may still miss a different format of the same thing, so test it on real data. The offline builder and explain mode run in your browser and upload nothing.",
+    "example": "Describing a Pakistani mobile number starting with 03, 11 digits in total, gives a pattern such as ^03\\d{9}$ with a matching example 03001234567 and a non-matching example with one digit fewer. Offline, choosing Pakistan mobile number finds 0300-1234567 in test text.",
     "faq": [
      [
-      "What is a regex?",
-      "A regular expression is a short pattern that describes a shape of text, such as an email address. A program can then find every piece of text with that shape."
+      "What examples does the AI regex include?",
+      "Every AI answer includes the pattern, what each part means, one example that matches and one example that does not match. Check both examples yourself before using the pattern anywhere important."
+     ],
+     [
+      "Where does my pattern description go in AI mode?",
+      "Your description goes to AI to build the pattern, and AI mode runs on a free limit that can run out. The offline builder stays in your browser and uploads nothing at all."
      ],
      [
       "Can I use this pattern in Excel?",
-      "Yes, with VBA, or in Google Sheets with REGEXEXTRACT. Paste the pattern exactly as shown, including the backslashes, and test it on a small range first."
+      "Excel does not use regex in ordinary formulas, but the pattern works in many editors, code tools and data cleaning tools. Test it in the tool where you will use it."
      ],
      [
-      "Which patterns can it create?",
-      "Thirteen. Email address, Pakistan mobile number, date in DD/MM/YYYY form, web link, numbers in text, Pakistan CNIC, NTN, Pakistan IBAN, passport, postal code, amount with commas, time, and Urdu text. Pick one from the Pattern list."
-     ],
-     [
-      "Can I test the pattern on my own text?",
-      "Yes. Paste text in the test box and press Generate. Matches are highlighted in your text, and capture groups are listed below, so you can check the pattern before you use it."
+      "Why does the pattern miss some values?",
+      "The pattern was built for the format you described, so a different format of the same thing may still be missed. Describe the other format too, then test again."
      ]
     ]
    },
-   "meta_description": "Build regex patterns and extract emails and dates, free in your browser. Describe the pattern, get working regex.",
+   "meta_description": "Describe the pattern you need and let AI build the regex with examples, or use the offline builder.",
    "steps": [
-    "Pick a pattern in the 'Pattern for' list: Email address, Pakistan mobile number, Date (DD/MM/YYYY), Web link, Numbers in text, Pakistan CNIC, NTN, Pakistan IBAN, Passport, Postal code, Amount with commas, Time, or Urdu text.",
-    "Paste some text in the 'Test text' box if you want to test the pattern. Matches are highlighted in your text, and capture groups are listed below.",
-    "Press Generate Pattern and copy the pattern from the box below. To build a pattern of your own, add blocks in the builder and press Test Built Pattern. To understand a pattern, paste it in the explain box.",
-    "Copy the pattern into your own tool or code, and test it again there with your real data before you rely on it."
+    "Describe the pattern in the AI box, for example a Pakistani mobile number starting with 03 and 11 digits in total.",
+    "Press Create Regex with AI, read the pattern, what each part means, and the match and non-match examples.",
+    "No AI needed, use the offline builder below instead: pick a pattern in the 'Pattern for' list and press Generate Pattern.",
+    "Copy the pattern into your own tool or code, and test both examples there with your real data before you rely on it."
    ],
    "related": [
     "formula-generator",
@@ -2426,7 +2435,10 @@
    "keywords": [
     "power bi",
     "dax measure",
-    "dax formula"
+    "dax formula",
+    "ai dax generator",
+    "dax ai",
+    "write dax with ai"
    ],
    "libs": [],
    "engine": "tool-excel-dax",
@@ -2434,37 +2446,37 @@
    "wave": 1,
    "status": "published",
    "regions": [],
-   "lastReviewed": "2026-11-24",
+   "lastReviewed": "2026-12-24",
    "content": {
-    "use": "A DAX measure is for Power BI and Excel Power Pivot: a total, an average, a year-to-date figure, a share of the total, a month-on-month or year-on-year change, a running total, a moving average, a rank, a top N total, or one measure that changes with a slicer. It is the calculation behind most Power BI cards and charts. Pick the measure, fill in your table and column names, and the tool builds it from a fixed template with an explanation. A syntax checker is built in: paste any measure and it checks brackets, quotes and bracket references.",
-    "tip": "Use your real table and column names in the fields. The measure name is the name that will appear in your report, so make it clear, such as Total Sales. Time measures need a date table: the Date Table task builds one for you.",
-    "limit": "The tool builds measures from fixed templates. It does not connect to your Power BI file and cannot check that your table or column names are right. The syntax check cannot tell whether a table or column exists in your model. Paste the measure into Power BI and test it there.",
-    "example": "Choosing Month on Month growth, with measure Total Sales and date 'Calendar'[Date], gives a measure that compares this month with last month as a percentage.",
+    "use": "A DAX measure is for Power BI and Excel Power Pivot: a total, an average, a year-to-date figure, a share of the total, a month-on-month change, a running total, a rank, or one measure that changes with a slicer. It is the calculation behind most Power BI cards and charts. Describe the measure in plain words and AI writes it with a one line explanation, using only the table and column names you give. Or pick a measure in the offline wizard, fill in your names, and build it from a fixed template. A syntax checker is built in too.",
+    "tip": "Give your real table and column names in the AI box, such as Sales table and Amount column. If a name is missing, AI marks a placeholder clearly instead of inventing a name, and you replace it. Time measures need a date table: the offline Date Table task builds one.",
+    "limit": "AI mode sends your description to AI and runs on a free limit that can run out, so do not paste private data. The tool does not connect to your Power BI file and cannot check that your table or column names are right. The offline wizard builds measures from fixed templates in your browser. Paste the measure into Power BI and test it there.",
+    "example": "Describing total sales from the Sales table, Amount column, and pressing Write DAX with AI gives Total Sales = SUM(Sales[Amount]) with a one line explanation. The offline Month on Month growth task gives a measure that compares this month with last month.",
     "faq": [
      [
-      "What is DAX?",
-      "DAX is the formula language of Power BI and Excel Power Pivot. A measure is a calculation, such as a total, that is worked out when a user looks at the report."
+      "What names should I give the AI?",
+      "Give your real table and column names, such as Sales table and Amount column. AI uses only the names you give and marks a clear placeholder when a needed name is missing."
+     ],
+     [
+      "Where does my DAX description go in AI mode?",
+      "Your description goes to AI to write the measure, and AI mode runs on a free limit that can run out. The offline template wizard stays in your browser and uploads nothing."
+     ],
+     [
+      "Can AI write last year sales measures?",
+      "Yes, describe the measure and name your date column. AI can use functions such as SAMEPERIODLASTYEAR or DATEADD, but you should check the result in Power BI against a trusted total."
      ],
      [
       "Why does my measure show an error in Power BI?",
-      "The table or column name is usually the reason. Check the spelling and the square brackets, and make sure the table exists in your model."
-     ],
-     [
-      "Which measures can it build?",
-      "Sixteen. Total Sales, Average, Year to Date, Percent of Total, Count Rows, Month on Month growth, Year on Year growth, Running Total, Moving Average, Previous Month, Month to Date, Quarter to Date, RANKX, Top N total, SWITCH dynamic measure, and a Date Table."
-     ],
-     [
-      "Can I check my own DAX measure?",
-      "Yes. Paste it in the Check my DAX measure box and press Check Syntax. The tool checks brackets, quotes and square brackets, and warns about function names it does not recognise. It cannot check your table or column names."
+      "Check the table and column names first, then brackets and quotes. The syntax check on this page finds bracket and quote problems, but it cannot know your model."
      ]
     ]
    },
-   "meta_description": "Write DAX measures for Power BI from a plain-words description, free in your browser. Describe the measure, get DAX.",
+   "meta_description": "Describe the DAX measure you need and let AI write it, or build one offline with the template wizard.",
    "steps": [
-    "Pick a measure in the 'Task' list: Total Sales, Average, Year to Date, Percent of Total, Count Rows, Month on Month growth, Year on Year growth, Running Total, Moving Average, Previous Month, Month to Date, Quarter to Date, RANKX, Top N total, SWITCH dynamic measure, or Date Table.",
-    "Fill in the labelled fields with your table and column names.",
-    "Press Generate, then copy the DAX measure and paste it into Power BI or Excel Power Pivot. To check a measure you wrote yourself, paste it in the Check my DAX measure box and press Check Syntax.",
-    "Test the measure in Power BI on a copy of your model first, and check its total against a number you already trust."
+    "Describe the measure in the AI box, naming your table and column names if you know them.",
+    "Press Write DAX with AI, read the measure and the one line explanation, then press Copy Result.",
+    "No AI needed, use the offline wizard below instead: pick a task in the 'Task' list, fill in the labelled fields and press Generate.",
+    "Paste the measure into Power BI and test it on a copy of your model first, checking its total against a number you trust."
    ],
    "related": [
     "formula-generator",
@@ -6461,7 +6473,9 @@
     "lorem ipsum generator",
     "placeholder text",
     "dummy text generator",
-    "lorem ipsum"
+    "lorem ipsum",
+    "ai dummy text generator",
+    "lorem ipsum ai"
    ],
    "libs": [],
    "engine": "tool-lorem",
@@ -6471,36 +6485,35 @@
    "regions": [
     "global"
    ],
-   "lastReviewed": "2026-11-25",
-   "meta_description": "Generate lorem ipsum placeholder text in paragraphs, sentences or words, free in your browser.",
+   "lastReviewed": "2026-12-24",
+   "meta_description": "Generate lorem ipsum placeholder text offline, or let AI write dummy text on a topic you choose.",
    "steps": [
     "Choose Paragraphs, Sentences or Words in the 'Unit' list and how many you need in the 'Count' list.",
-    "Tick 'Shuffle the sentences' for a new order, or untick 'Start with the classic first sentence' to move it.",
-    "Type a word target in the 'Word target' box if you need about that many words instead.",
-    "Choose 'HTML paragraphs' in the 'Output format' list to get the text wrapped in paragraph tags.",
-    "Press Generate Lorem Ipsum, then press Copy Text to copy it."
+    "Press Generate Lorem Ipsum for classic offline placeholder text, then press Copy Text to copy it.",
+    "Or type a topic, such as a restaurant menu page, and press Write Dummy Text with AI.",
+    "Leave the topic empty to use offline lorem ipsum instead, and replace all dummy text before publishing."
    ],
    "content": {
-    "use": "Lorem Ipsum Generator makes placeholder text for a design, so you can see how a page looks before the real words are ready. A designer fills a new website layout with paragraphs to check the spacing. You choose paragraphs, sentences or words, choose how many, and press the button to get the text. The words are the classic Latin filler text that designers have used for years, so readers focus on the layout, not the words. Shuffle gives a fresh order each time, a seed repeats an order exactly, and a word target makes about as many words as you asked for. The text never leaves your browser.",
-    "tip": "Use paragraphs for a page layout and sentences for a single block of text. The first sentence is always the classic 'Lorem ipsum dolor sit amet', so readers will know at once that the text is a placeholder. Save the seed if you want the same shuffled order again.",
-    "limit": "The text is placeholder Latin, not real English, so do not publish it as content. You can ask for 1 to 20 paragraphs, sentences or words at a time, or a word target up to 5000 words. A word target gives at least that many words, never fewer, and the HTML format is shown as source text in the box.",
-    "example": "Choosing Sentences and 2 gives 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' Typing a word target of 100 gives about 100 words in paragraphs of five sentences.",
+    "use": "Lorem Ipsum Generator makes placeholder text for a design, so you can see how a page looks before the real words are ready. A designer fills a new website layout with paragraphs to check the spacing. Offline, you choose paragraphs, sentences or words and get classic Latin filler text, with shuffle, a seed for the same order again, and a word target. With AI, you type a topic such as a restaurant or a school and get dummy placeholder text about that topic. It is dummy text only, never real information.",
+    "tip": "Use paragraphs for a page layout and sentences for a single block of text. The classic first sentence tells readers at once that offline text is a placeholder. For AI text, pick the count first, because the AI writes that many paragraphs, sentences or words on your topic.",
+    "limit": "AI mode sends your topic to AI and runs on a free limit that can run out, so do not paste private details. AI text is dummy placeholder text and must not invent a real business name, phone number or price. The offline generator runs in your browser. Never publish placeholder text as real content.",
+    "example": "Choosing Paragraphs and 3, typing restaurant menu page as the topic, and pressing Write Dummy Text with AI gives three paragraphs of generic dummy text about food and menus, with no real business name, phone number or price in it.",
     "faq": [
      [
-      "What is lorem ipsum?",
-      "It is classic Latin placeholder text that designers have used for years to fill a layout. The words mean nothing in English, so readers focus on how the page looks instead of reading the words."
+      "What topic can I give the AI?",
+      "Type a short topic such as a restaurant, a school or a clothing shop page. AI writes dummy placeholder text about that topic in the count and unit you chose above."
      ],
      [
-      "Can I use lorem ipsum in a real website?",
-      "No. It is only a placeholder for a design that is not finished yet. Replace it with real words before you publish, because visitors will not understand Latin filler text and may think the page is broken."
+      "Where does my topic go in AI mode?",
+      "Your topic goes to AI to write the dummy text, and AI mode runs on a free limit that can run out. The offline lorem ipsum generator stays in your browser."
      ],
      [
-      "How do I get the same shuffled order again?",
-      "Type the same seed number in the 'Random seed' box and press Generate again. The same seed always gives the same shuffled order, while leaving the seed empty gives a new random order each time."
+      "What happens if the topic is empty?",
+      "No AI call is made. The page generates ordinary offline lorem ipsum instead and tells you plainly, so you still get placeholder text without an error message."
      ],
      [
-      "What does a word target do?",
-      "It makes about as many words as you asked for, in paragraphs of five sentences. The text may run a little over the target, because whole sentences are used, and the count is shown in the status line."
+      "Can I publish the AI dummy text?",
+      "No, it is placeholder text for layouts only, not real information. Replace it with true words before publishing, and never treat any name or detail in it as real."
      ]
     ]
    },
@@ -6725,7 +6738,9 @@
     "markdown previewer",
     "markdown preview online",
     "markdown to html",
-    "markdown viewer"
+    "markdown viewer",
+    "ai markdown cleaner",
+    "fix markdown ai"
    ],
    "libs": [
     "marked",
@@ -6740,36 +6755,35 @@
    "regions": [
     "global"
    ],
-   "lastReviewed": "2026-11-25",
-   "meta_description": "Preview Markdown as formatted text in your browser, live as you type, with tables, task lists and footnotes.",
+   "lastReviewed": "2026-12-24",
+   "meta_description": "Preview Markdown live as you type, then let AI clean headings and lists without changing meaning.",
    "steps": [
     "Type or paste Markdown in the box; the preview updates as you type.",
-    "Make a table with a header row, a row of dashes, then the rows, like | Item | Price |.",
-    "Make a task list with - [ ] for an open item and - [x] for a done item, and add a footnote with [^1] in the text and [^1]: the note at the bottom.",
-    "Press Copy HTML to copy the formatted result, or Download HTML to save it as a page.",
-    "Write raw HTML in the text to see safe tags rendered, such as a bold tag, while scripts and links that run code are removed. For coloured code, write a code block with three backticks and a language name, such as ```js."
+    "Press Clean Markdown with AI to fix headings, lists and spacing without changing the meaning.",
+    "Check the cleaned Markdown in the editor and the updated preview, especially code blocks, which stay untouched.",
+    "Press Copy HTML to copy the formatted result, Download HTML to save it, or Copy Cleaned Markdown to keep the text."
    ],
    "content": {
-    "use": "Markdown Previewer turns Markdown text into a formatted preview as you type, using the marked library for full CommonMark plus GitHub-style tables, task lists and footnotes. A writer checks a blog post with headings, bold words, tables and a footnote before publishing. A student drafts notes with a to-do list and a table of results. Raw HTML in your text is now rendered, so a safe tag such as bold shows as bold, while scripts and unsafe links are removed first. Code blocks are coloured by language, so code is easy to read. The preview shows the word count and reading time, and you can copy or download the formatted HTML.",
-    "tip": "A table needs a header row and a row of dashes under it, or it stays as plain text. Write a footnote as [^1] where you want the number, then add [^1]: the note itself at the bottom of the document. Start a code block with three backticks and a language name, such as ```js, to colour the code. If the preview looks empty, check that the text is in the box and not only in the preview pane.",
-    "limit": "Raw HTML is cleaned before it is shown, so scripts, event handlers and unsafe links are removed and never run. Diagrams, maths formulas and raw HTML blocks that the cleaner removes are not supported. Footnotes always render at the bottom of the preview.",
-    "example": "Typing '| Item | Price |\n| --- | --- |\n| Pen | 50 |' shows a real two-column table, and adding 'See the note[^1]' with '[^1]: Prices include tax.' at the bottom shows a numbered footnote link. A code block written as ```js with const x = 1; inside shows the code coloured, with the keyword in a different colour from the number.",
+    "use": "Markdown Previewer turns Markdown text into a formatted preview as you type, using the marked library for full CommonMark plus GitHub-style tables, task lists and footnotes. A writer checks a blog post with headings, bold words, tables and a footnote before publishing. A student drafts notes with a to-do list and a table of results. Raw HTML is rendered safely, scripts are removed, and code blocks are coloured by language. AI mode cleans the Markdown formatting, puts the result back in the editor, and this page renders the preview again.",
+    "tip": "A table needs a header row and a row of dashes under it, or it stays as plain text. Write a footnote as [^1] where you want the number, then add the note at the bottom. Start a code block with three backticks and a language name to colour the code.",
+    "limit": "AI mode sends your Markdown to AI and runs on a free limit that can run out, so do not paste private text. AI must keep the meaning unchanged and leave code blocks exactly as they are, but check the result before publishing. The offline preview runs in your browser, raw HTML is cleaned, and diagrams and maths formulas are not supported.",
+    "example": "Pasting plain lines with a broken list and pressing Clean Markdown with AI returns the same words with clear headings and a tidy list in the editor. The preview then shows the formatted result, and any code block stays exactly as written.",
     "faq": [
      [
+      "What does the AI Markdown cleaner change?",
+      "It fixes formatting such as headings, lists, spacing and emphasis, then puts the cleaned Markdown back in the editor. The meaning and wording should stay the same, so check it."
+     ],
+     [
+      "Where does my Markdown go in AI mode?",
+      "Your Markdown goes to AI to clean it, and AI mode runs on a free limit that can run out. The preview itself runs in your browser and uploads nothing."
+     ],
+     [
+      "Are code blocks changed by AI?",
+      "No, code blocks, fenced code and inline code must be left exactly as they are. Check them after cleaning, because the preview is rendered again by this page in your browser."
+     ],
+     [
       "Does the preview support tables?",
-      "Yes. Write a header row, a row of dashes, then the rows, like | Item | Price | on the first line, | --- | --- | on the second, and | Pen | 50 | on the third. The preview shows a real table."
-     ],
-     [
-      "How do I add a footnote or a task list?",
-      "Put [^1] in the text where you want the number, then add a line [^1]: your note at the bottom. For a task list, write - [ ] for an open item and - [x] for a done item, one per line. The preview shows real checkboxes you can tick."
-     ],
-     [
-      "Does raw HTML work in the preview?",
-      "Yes, for safe tags. A bold tag or a link shows as formatted text, because the preview cleans the HTML first. Scripts, event handlers and links that run code are removed, so nothing in your text can run."
-     ],
-     [
-      "Are code blocks coloured?",
-      "Yes. Start a code block with three backticks and a language name, such as ```js for JavaScript, and the preview colours keywords, strings and numbers. A block with no language name stays plain."
+      "Yes, write a header row, a row of dashes, then the data rows, and the preview shows a real table. Task lists and footnotes are supported in the preview too."
      ]
     ]
    },
@@ -6927,7 +6941,9 @@
     "readability checker",
     "flesch reading ease",
     "readability score",
-    "check readability"
+    "check readability",
+    "ai readability checker",
+    "explain readability score ai"
    ],
    "libs": [],
    "engine": "tool-readability",
@@ -6937,36 +6953,35 @@
    "regions": [
     "global"
    ],
-   "lastReviewed": "2026-11-25",
-   "meta_description": "Check readability with the Flesch Reading Ease score and grade level, free in your browser.",
+   "lastReviewed": "2026-12-24",
+   "meta_description": "Check readability with the Flesch score from this page, then let AI explain the score in plain words.",
    "steps": [
-    "Paste your text in the box.",
-    "Press Check Readability.",
-    "Read the Flesch Reading Ease score, the grade level, and the word, sentence and syllable counts, then compare the score with the guide: 90 and above is Very easy, 60 to 70 is Standard, below 30 is Very difficult.",
-    "Read the extra scores: Gunning Fog, SMOG, Coleman-Liau, ARI and Dale-Chall, each with its own grade.",
+    "Paste your text in the box and press Check Readability.",
+    "Read the Flesch Reading Ease score, the grade level, and the word, sentence and syllable counts from this page.",
+    "Press Explain Score with AI to read why the text reads that way and how to make it simpler.",
     "Look at the highlighted text below the score: long sentences are marked, and passive phrases are underlined."
    ],
    "content": {
-    "use": "Readability Checker scores your text with the Flesch Reading Ease and the Flesch-Kincaid grade, so you can tell how easy it is to read. A writer checks that a blog post is easy for most readers. A teacher checks that a handout fits the class level. A student checks an essay before handing it in. You paste the text and press the button. The tool also works out four more scores, Gunning Fog, SMOG, Coleman-Liau and ARI, plus Dale-Chall, which counts words outside a list of about 3,000 familiar words. Long sentences are marked in the text, and passive phrases are underlined, so you can see what to fix. The text never leaves your browser.",
-    "tip": "Short sentences and short words raise the score, so split long sentences if the text scores below 60. Compare two versions of the same text to see which one reads more easily. The marked sentences are the ones over 25 words, and the underlined phrases use a passive verb, so rewriting those first helps the most.",
-    "limit": "Syllables are estimated by a rule that counts vowel groups, not by a dictionary, so unusual words may score slightly differently. The extra scores share that rule, and SMOG is meant for 30 or more sentences, so short texts give a rough guide only. The formulas were made for English, so text in another language may give a score that does not mean the same thing. The score describes the text, not the reader, and a low score does not mean the text is wrong.",
-    "example": "The two sentences 'The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs.' score 93.7, grade 2.3, Very easy. The same text scores Fog 3.4, SMOG 3.1, Coleman-Liau 3.9, ARI 1.4 and Dale-Chall 5, Grades 5 to 6, with no long sentences and no passive phrases.",
+    "use": "Readability Checker scores your text with the Flesch Reading Ease and the Flesch-Kincaid grade, so you can tell how easy it is to read. A writer checks that a blog post is easy for most readers. A teacher checks that a handout fits the class level. The score is always worked out by this page in your browser, along with Gunning Fog, SMOG, Coleman-Liau, ARI and Dale-Chall scores. Long sentences are marked and passive phrases underlined. AI mode only explains the score from this page and how to simplify the text.",
+    "tip": "Short sentences and short words raise the score, so split long sentences if the text scores below 60. Compare two versions of the same text to see which one reads more easily. Rewrite the marked long sentences and underlined passive phrases first, then check the score again on this page.",
+    "limit": "The score is computed by this page and AI does not change it or invent a new number. AI mode sends your text and the score from this page to AI and runs on a free limit that can run out, so do not paste private text. Syllables are estimated by a vowel group rule, and the formulas were made for English, so short or non-English texts give a rough guide only. The offline score checker still works without AI.",
+    "example": "The two sentences 'The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs.' score 93.7, grade 2.3, Very easy on this page. AI then explains that same score and why short sentences and short words make the text easy.",
     "faq": [
      [
+      "Who works out the readability score?",
+      "This page works out the score in your browser from word, sentence and syllable counts. AI only explains that score in plain words and must not change it or invent numbers."
+     ],
+     [
+      "Where does my readability text go in AI mode?",
+      "Your text and the score from this page go to AI to explain the score, on a free limit that can run out. The score checker itself stays in your browser."
+     ],
+     [
       "What is a good readability score?",
-      "A Flesch Reading Ease of 60 to 70 is Standard, which most adults read with ease. Above 80 is Easy, and above 90 is Very easy. Below 30 is Very difficult, and it suits a specialist reader, not a general one."
+      "For most readers, a Flesch Reading Ease score around 60 to 70 is standard and easy to follow. Higher scores are easier, and scores below 30 are very difficult reading."
      ],
      [
-      "How are syllables counted?",
-      "By a rule, not by a dictionary. The tool counts groups of vowels in each word, takes one away for a silent e at the end, and counts at least one syllable per word. Unusual words may score slightly differently."
-     ],
-     [
-      "What is the Flesch Reading Ease score?",
-      "It is a score from 0 to 100 that rates how easy a text is to read, from the average sentence length and the average syllables per word. A higher score means easier reading, and a lower score means harder reading."
-     ],
-     [
-      "What is the Dale-Chall score?",
-      "It counts the words in your text that are outside a list of about 3,000 familiar English words. A score of 5 to 6 fits school grades 5 and 6, 7 to 8 fits grades 7 and 8, and 9 or more fits college reading."
+      "How can I make my text simpler?",
+      "Split long sentences, use shorter and more familiar words, and rewrite passive phrases in an active voice. Then press Check Readability again to see the new score from this page."
      ]
     ]
    },

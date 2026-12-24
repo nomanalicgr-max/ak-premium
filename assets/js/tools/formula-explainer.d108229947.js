@@ -101,6 +101,60 @@ const functionHelp = {
   });
 })();
 
+
+/* v50 Formula Explainer AI: only the pasted formula goes to
+   /api/ai (OpenRouter free models) when the AI button is pressed.
+   The offline dictionary explanation stays in the browser. The
+   request copy is duplicated per AI tool so it routes to this
+   bundle and core does not grow. */
+
+function explainerAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline explanation above still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again later, or use the offline mode on this page.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode on this page.";
+  if (code === "too_long") return "This formula is too long for the free AI mode (limit 1,000 characters). Please shorten it, or use the offline explanation above.";
+  if (code === "too_short") return "Please paste a formula first, then press the AI button.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again, or use the offline mode on this page.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode on this page.";
+}
+
+async function explainerAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const explainerAiBtn = $("explainerAiBtn");
+if (explainerAiBtn) explainerAiBtn.addEventListener("click", async () => {
+  const text = (($("explainerInput") || {}).value || "").trim();
+  if (text.length < 5) { setError("explainerAiStatus", "Please paste a formula first, then press the AI button."); return; }
+  if (text.length > 1000) { setError("explainerAiStatus", explainerAiErrorMessage("too_long")); return; }
+  explainerAiBtn.disabled = true;
+  setStatus("explainerAiStatus", "Explaining your formula with AI...");
+  try {
+    const out = await explainerAiRequest({ tool: "formula-explain", text });
+    if (out.error) { setError("explainerAiStatus", explainerAiErrorMessage(out.error)); return; }
+    if ($("explainerAiOutput")) $("explainerAiOutput").textContent = out.result;
+    if ($("explainerAiCopyBtn")) $("explainerAiCopyBtn").style.display = "";
+    setStatus("explainerAiStatus", "Done. Step by step explanation shown above. Test the formula on a copy of your data.");
+  } finally { explainerAiBtn.disabled = false; }
+});
+
+const explainerAiCopyBtn = $("explainerAiCopyBtn");
+if (explainerAiCopyBtn) explainerAiCopyBtn.addEventListener("click", () => {
+  const text = ($("explainerAiOutput") || {}).textContent || "";
+  if (!text) { setError("explainerAiStatus", "Explain a formula first, then copy the result."); return; }
+  copyTextToClipboard(text, "explainerAiStatus", "Done. Result copied to clipboard.");
+});
 /* v4 tool pages: each tool page embeds exactly one workspace, and the
    v3 CSS hides .workspace-tool until it gains .active (which only
    happened on homepage card clicks). A tool page has no cards and no

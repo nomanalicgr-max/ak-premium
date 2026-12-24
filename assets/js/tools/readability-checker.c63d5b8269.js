@@ -355,3 +355,60 @@ if (readBtn) readBtn.addEventListener("click", () => {
   if (hl) hl.innerHTML = extra.highlightHtml;
   setStatus("readStatus", "Done.");
 });
+
+/* v50 Readability AI: the score is computed by this page first and
+   sent with the text to /api/ai (OpenRouter free models) only when
+   the AI button is pressed. AI explains the score, it never makes
+   a new one. The request copy is duplicated per AI tool so it
+   routes to this bundle and core does not grow. */
+
+function readAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The score checker above still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again later, or use the offline mode on this page.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode on this page.";
+  if (code === "too_long") return "This text is too long for the free AI mode (limit 2,000 characters). Please shorten it, or use the score checker above.";
+  if (code === "too_short") return "Please paste a longer text to check first.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again, or use the offline mode on this page.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode on this page.";
+}
+
+async function readAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const readAiBtn = $("readAiBtn");
+if (readAiBtn) readAiBtn.addEventListener("click", async () => {
+  const text = (($("readInput") || {}).value || "").trim();
+  if (text.length < 20) { setError("readAiStatus", "Please paste a longer text to check first."); return; }
+  if (text.length > 2000) { setError("readAiStatus", readAiErrorMessage("too_long")); return; }
+  const result = readabilityScore(text);
+  if (result.error) { setError("readAiStatus", result.error); return; }
+  if ($("readBtn")) $("readBtn").click();
+  readAiBtn.disabled = true;
+  setStatus("readAiStatus", "Explaining your score with AI...");
+  try {
+    const out = await readAiRequest({ tool: "readability", text, score: result.ease, grade: result.grade, level: result.level });
+    if (out.error) { setError("readAiStatus", readAiErrorMessage(out.error)); return; }
+    if ($("readAiOutput")) $("readAiOutput").textContent = out.result;
+    if ($("readAiCopyBtn")) $("readAiCopyBtn").style.display = "";
+    setStatus("readAiStatus", "Done. The score above is unchanged. AI explanation shown below it.");
+  } finally { readAiBtn.disabled = false; }
+});
+
+const readAiCopyBtn = $("readAiCopyBtn");
+if (readAiCopyBtn) readAiCopyBtn.addEventListener("click", () => {
+  const text = ($("readAiOutput") || {}).textContent || "";
+  if (!text) { setError("readAiStatus", "Explain a score first, then copy the result."); return; }
+  copyTextToClipboard(text, "readAiStatus", "Done. Result copied to clipboard.");
+});
