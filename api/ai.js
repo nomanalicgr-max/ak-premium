@@ -34,10 +34,10 @@ const OPENROUTER_TOOLS = ["formula-explain", "dax", "regex", "vba",
 /* Free models only, walked in order when one is unavailable, busy,
    rate limited or too slow. */
 const OPENROUTER_MODELS = [
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "google/gemini-2.0-flash-exp:free",
-  "deepseek/deepseek-chat-v3-0324:free",
-  "qwen/qwen3-32b:free"
+  "openrouter/free",
+  "google/gemma-4-31b-it:free",
+  "z-ai/glm-5.3:free",
+  "google/gemma-4-26b-a4b-it:free"
 ];
 const READ_LEVELS = ["Very easy", "Easy", "Fairly easy", "Standard",
   "Fairly difficult", "Difficult", "Very difficult"];
