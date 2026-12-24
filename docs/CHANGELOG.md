@@ -1,5 +1,10 @@
 # AK Premium — Changelog
 
+## v50 — 24 December 2026 (AI modes on seven existing tools)
+
+- Seven existing tools gain an AI mode powered by OpenRouter free models, each with one AI button and the offline mode kept as fallback: Formula Explainer explains a pasted formula step by step, DAX Query writes a measure from a plain description using only your table and column names, Regex Creator builds a pattern with its meaning and one match and one non-match example, VBA Macro Writer writes a macro with run steps and refuses delete, send or security-changing requests, Readability Checker explains the score this page computes without changing it, Markdown Previewer cleans Markdown formatting without changing meaning or code blocks, and Lorem Ipsum Generator writes dummy text on a topic you choose. The site still has 128 tools, and the seven tools stay in their Excel and Text categories.
+- Honest limits kept: in AI mode the text, formula, description or topic you send goes to OpenRouter and runs on a free limit that can run out, so private or secret details should not be pasted there. AI answers can still be wrong, so formulas, measures, patterns and macros should be tested before use, and dummy text must be replaced before publishing. The offline modes still work fully in your browser. The earlier AI tools still use Google Gemini as before.
+
 ## v49 — 22 December 2026 (new Cover Letter Generator)
 
 - Cover Letter Generator is the fifth AI tool, in the AI Tools category at the front of the homepage and on the /ai-tools hub. Type your name, the job title, the company name and your experience points, press Write Cover Letter with AI, and read a complete letter ready to copy. A basic offline template letter also works in your browser. The site now has 128 tools.
