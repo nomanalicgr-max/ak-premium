@@ -96,6 +96,61 @@ if (sttCopyBtn) sttCopyBtn.addEventListener("click", () => {
   copyTextToClipboard(text, "sttStatus");
 });
 
+/* v51 stt AI: only the extracted text goes to /api/ai when the
+   AI button is pressed, never the file. The request copy is
+   duplicated per AI tool so it routes to this bundle and core
+   does not grow. */
+
+function sttAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline mode on this page still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again later, or use the offline mode on this page.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode on this page.";
+  if (code === "too_long") return "This text is too long for the free AI mode (limit 6,000 characters). Please use a shorter document, or use the offline mode on this page.";
+  if (code === "too_short") return "Please dictate a transcript first, then press the AI button.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again, or use the offline mode on this page.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode on this page.";
+}
+
+async function sttAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const sttAiBtn = $("sttAiBtn");
+if (sttAiBtn) sttAiBtn.addEventListener("click", async () => {
+  let text = String(($("sttTranscript") || {}).textContent || "").trim();
+  if (text.startsWith("Your transcript will appear")) text = "";
+  if (text.length < 20) { setError("sttAiStatus", "Please dictate a transcript first, then press the AI button."); return; }
+  const truncated = text.length > 6000;
+  if (truncated) text = text.slice(0, 6000);
+  sttAiBtn.disabled = true;
+  setStatus("sttAiStatus", "Cleaning your transcript with AI...");
+  try {
+    const out = await sttAiRequest({ tool: "transcript-clean", text });
+    if (out.error) { setError("sttAiStatus", sttAiErrorMessage(out.error)); return; }
+    if ($("sttAiOutput")) $("sttAiOutput").textContent = out.result;
+    if ($("sttAiCopyBtn")) $("sttAiCopyBtn").style.display = "";
+    setStatus("sttAiStatus", "Done. Cleaned transcript and summary shown below." + (truncated ? " Only the first 6,000 characters were sent to AI, so the rest was not included." : ""));
+  } finally { sttAiBtn.disabled = false; }
+});
+
+const sttAiCopyBtn = $("sttAiCopyBtn");
+if (sttAiCopyBtn) sttAiCopyBtn.addEventListener("click", () => {
+  const text = ($("sttAiOutput") || {}).textContent || "";
+  if (!text) { setError("sttAiStatus", "Use the AI button first, then copy the result."); return; }
+  copyTextToClipboard(text, "sttAiStatus", "Done. Result copied to clipboard.");
+});
+
 const sttDownloadBtn = $("sttDownloadBtn");
 if (sttDownloadBtn) sttDownloadBtn.addEventListener("click", () => {
   const segments = window.__sttSegments || [];

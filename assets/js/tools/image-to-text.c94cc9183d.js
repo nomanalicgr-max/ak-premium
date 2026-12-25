@@ -138,6 +138,61 @@ if (ocrBtn) ocrBtn.addEventListener("click", async () => {
   } catch (e) { setError("ocrStatus", "OCR failed. Please try a clear image with printed text."); }
 });
 
+/* v51 ocr AI: only the extracted text goes to /api/ai when the
+   AI button is pressed, never the file. The request copy is
+   duplicated per AI tool so it routes to this bundle and core
+   does not grow. */
+
+function ocrAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline mode on this page still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again later, or use the offline mode on this page.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode on this page.";
+  if (code === "too_long") return "This text is too long for the free AI mode (limit 6,000 characters). Please use a shorter document, or use the offline mode on this page.";
+  if (code === "too_short") return "Please read text from an image first, then press the AI button.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again, or use the offline mode on this page.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode on this page.";
+}
+
+async function ocrAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const ocrAiBtn = $("ocrAiBtn");
+if (ocrAiBtn) ocrAiBtn.addEventListener("click", async () => {
+  let text = String(($("ocrOutput") || {}).textContent || "").trim();
+  if (text.startsWith("Recognized text") || text.startsWith("(No text")) text = "";
+  if (text.length < 20) { setError("ocrAiStatus", "Please read text from an image first, then press the AI button."); return; }
+  const truncated = text.length > 6000;
+  if (truncated) text = text.slice(0, 6000);
+  ocrAiBtn.disabled = true;
+  setStatus("ocrAiStatus", "Cleaning the read text with AI...");
+  try {
+    const out = await ocrAiRequest({ tool: "ocr-clean", text });
+    if (out.error) { setError("ocrAiStatus", ocrAiErrorMessage(out.error)); return; }
+    if ($("ocrAiOutput")) $("ocrAiOutput").textContent = out.result;
+    if ($("ocrAiCopyBtn")) $("ocrAiCopyBtn").style.display = "";
+    setStatus("ocrAiStatus", "Done. Cleaned text and summary shown below." + (truncated ? " Only the first 6,000 characters were sent to AI, so the rest was not included." : ""));
+  } finally { ocrAiBtn.disabled = false; }
+});
+
+const ocrAiCopyBtn = $("ocrAiCopyBtn");
+if (ocrAiCopyBtn) ocrAiCopyBtn.addEventListener("click", () => {
+  const text = ($("ocrAiOutput") || {}).textContent || "";
+  if (!text) { setError("ocrAiStatus", "Use the AI button first, then copy the result."); return; }
+  copyTextToClipboard(text, "ocrAiStatus", "Done. Result copied to clipboard.");
+});
+
 const ocrCopyBtn = $("ocrCopyBtn");
 if (ocrCopyBtn) ocrCopyBtn.addEventListener("click", () => {
   const text = ocrLastWords.length ? ocrWordsToText(ocrLastWords, false) : ($("ocrOutput") ? $("ocrOutput").textContent : "");

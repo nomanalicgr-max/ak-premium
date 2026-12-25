@@ -180,7 +180,9 @@
    "category": "pdf",
    "keywords": [
     "extract text",
-    "pdf to txt"
+    "pdf to txt",
+    "ai pdf summary",
+    "summarize pdf ai"
    ],
    "icon": "i-file-text",
    "iconClass": "",
@@ -318,7 +320,9 @@
    "category": "pdf",
    "keywords": [
     "diff pdf",
-    "compare documents"
+    "compare documents",
+    "ai pdf compare",
+    "explain pdf differences ai"
    ],
    "icon": "i-columns-2",
    "iconClass": "",
@@ -361,7 +365,9 @@
    "keywords": [
     "ocr",
     "scanned pdf to text",
-    "read scanned pdf"
+    "read scanned pdf",
+    "ai ocr clean",
+    "ocr summary ai"
    ],
    "icon": "i-scan-text",
    "iconClass": "",
@@ -697,7 +703,9 @@
    "keywords": [
     "ocr image",
     "read text from image",
-    "picture to text"
+    "picture to text",
+    "ai ocr clean",
+    "clean ocr text ai"
    ],
    "icon": "i-scan-text",
    "iconClass": "",
@@ -1719,7 +1727,10 @@
     "speech to text",
     "voice to text",
     "dictate text online",
-    "speech recognition"
+    "speech recognition",
+    "ai transcript",
+    "clean transcript ai",
+    "transcript summary"
    ],
    "icon": "i-mic",
    "iconClass": "",

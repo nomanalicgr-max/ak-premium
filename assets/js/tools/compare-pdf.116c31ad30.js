@@ -69,6 +69,7 @@ if (comparePdfBtn) comparePdfBtn.addEventListener("click", async () => {
     if (!pagesA || !pagesB) return;
     const textA = pagesA.map((pg) => pg.lines.map((l) => l.text).join("\n")).join("\n");
     const textB = pagesB.map((pg) => pg.lines.map((l) => l.text).join("\n")).join("\n");
+    window.__cmpLastTexts = { a: textA, b: textB };
     /* Word-level diff with added/removed highlighting. */
     const diffs = wordLevelDiff(textA, textB);
     let added = 0, removed = 0;
@@ -134,6 +135,64 @@ if (comparePdfBtn) comparePdfBtn.addEventListener("click", async () => {
     window.__cmpLastDiff = { html: "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>PDF comparison — AK Premium</title></head><body><h1>PDF comparison</h1><p>" + added + " word(s) added, " + removed + " removed. First file: " + escapeHtml(a.name) + ". Second file: " + escapeHtml(b.name) + ".</p><h2>Word diff</h2><p>" + html + "</p><h2>Visual diff per page</h2><pre>" + escapeHtml(statText) + "</pre><h2>Only in first PDF</h2><pre>" + escapeHtml(onlyA.join("\n") || "(none)") + "</pre><h2>Only in second PDF</h2><pre>" + escapeHtml(onlyB.join("\n") || "(none)") + "</pre></body></html>" };
     setStatus("comparePdfStatus", "Done. " + added + " word(s) added, " + removed + " removed; " + onlyA.length + " line(s) only in first, " + onlyB.length + " only in second." + (firstDiffPage ? " First visual difference on page " + firstDiffPage + "." : " No visual differences on the compared pages."));
   } catch (e) { if (!setPdfError("comparePdfStatus", e)) setError("comparePdfStatus", "Could not compare these PDFs."); }
+});
+
+/* v51 compare AI: only the extracted text goes to /api/ai when the
+   AI button is pressed, never the file. The request copy is
+   duplicated per AI tool so it routes to this bundle and core
+   does not grow. */
+
+function compareAiErrorMessage(code) {
+  if (code === "not_configured") return "AI mode is not switched on yet. The offline mode on this page still works.";
+  if (code === "quota") return "Today's free AI limit is finished. Please try again later, or use the offline mode on this page.";
+  if (code === "rate_limited") return "You have used the free AI mode a lot in the last hour. Please wait a while, or use the offline mode on this page.";
+  if (code === "too_long") return "This text is too long for the free AI mode (limit 3,000 characters). Please use a shorter document, or use the offline mode on this page.";
+  if (code === "too_short") return "Please compare two PDFs first, then press the AI button.";
+  if (code === "timeout") return "The AI service took too long to answer. Please try again, or use the offline mode on this page.";
+  return "The AI service could not answer just now. Please try again, or use the offline mode on this page.";
+}
+
+async function compareAiRequest(payload) {
+  let res;
+  try {
+    res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { return { error: "network" }; }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (res.ok && data && typeof data.result === "string" && data.result) return { result: data.result };
+  return { error: (data && data.error) || "ai_unavailable" };
+}
+
+const compareAiBtn = $("compareAiBtn");
+if (compareAiBtn) compareAiBtn.addEventListener("click", async () => {
+  const both = window.__cmpLastTexts || {};
+  let textA = String(both.a || "").trim();
+  let textB = String(both.b || "").trim();
+  if (!textA && !textB) { setError("compareAiStatus", "Please compare two PDFs first, then press the AI button."); return; }
+  const truncated = textA.length > 3000 || textB.length > 3000;
+  if (textA.length > 3000) textA = textA.slice(0, 3000);
+  if (textB.length > 3000) textB = textB.slice(0, 3000);
+  const text = "FIRST PDF:\n" + textA + "\n\nSECOND PDF:\n" + textB;
+  compareAiBtn.disabled = true;
+  setStatus("compareAiStatus", "Explaining the differences with AI...");
+  try {
+    const out = await compareAiRequest({ tool: "pdf-compare", text });
+    if (out.error) { setError("compareAiStatus", compareAiErrorMessage(out.error)); return; }
+    if ($("compareAiOutput")) $("compareAiOutput").textContent = out.result;
+    if ($("compareAiCopyBtn")) $("compareAiCopyBtn").style.display = "";
+    setStatus("compareAiStatus", "Done. Plain summary of the differences shown below." + (truncated ? " Only the first 3,000 characters of each PDF were sent to AI, so the rest was not included." : ""));
+  } finally { compareAiBtn.disabled = false; }
+});
+
+const compareAiCopyBtn = $("compareAiCopyBtn");
+if (compareAiCopyBtn) compareAiCopyBtn.addEventListener("click", () => {
+  const text = ($("compareAiOutput") || {}).textContent || "";
+  if (!text) { setError("compareAiStatus", "Use the AI button first, then copy the result."); return; }
+  copyTextToClipboard(text, "compareAiStatus", "Done. Result copied to clipboard.");
 });
 /* Turn pdf.js layout pages into Markdown: headings from size, lists from
    bullet/number markers, bold/italic from font names, tables from the

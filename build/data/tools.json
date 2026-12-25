@@ -706,7 +706,9 @@
    "icon": "i-file-text",
    "keywords": [
     "extract text",
-    "pdf to txt"
+    "pdf to txt",
+    "ai pdf summary",
+    "summarize pdf ai"
    ],
    "libs": [
     "pdfjs"
@@ -716,18 +718,19 @@
    "wave": 1,
    "status": "published",
    "regions": [],
-   "lastReviewed": "2026-11-18",
+   "lastReviewed": "2026-12-24",
    "steps": [
     "Choose a PDF file with the file button.",
     "Pick Plain text, Markdown or CSV (tables) as the output format.",
     "Press Extract Text.",
-    "Save the downloaded file, which lists the text page by page."
+    "Save the downloaded file, which lists the text page by page.",
+    "Press Summarize with AI to get a summary and key points from the extracted text."
    ],
-   "meta_description": "Extract text from a PDF with layout awareness. Columns stay in reading order and tables become CSV.",
+   "meta_description": "Extract text from a PDF with layout awareness, then get an AI summary and key points.",
    "content": {
     "use": "PDF to Text pulls the words out of a PDF and saves them as a file, using the position of each word on the page to keep the reading order. A student extracts a two-column newsletter and gets the left column first, then the right, instead of lines mixed together. An office worker extracts a report as Markdown, where large text becomes headings. A clerk extracts the tables from a statement as CSV, with the columns kept. You can save the result as plain text, Markdown or CSV, and a scanned PDF with no text layer gives no text, so run OCR on it first.",
     "tip": "Markdown mode marks text that is clearly larger than the body text as a heading, which makes long documents easier to scan. CSV mode exports the tables the tool detects, one table per file section, with the columns kept. If the order looks wrong, try the plain text format and check a few lines against the PDF.",
-    "limit": "The tool only reads PDFs that already have a text layer. A scanned-image PDF with no text layer gives no text, and the tool says so. Tables, columns and layout are kept from word positions, so a very unusual layout, rotated text or a complicated design may still read in the wrong order; check the result before you trust it.",
+    "limit": "The tool only reads PDFs that already have a text layer. A scanned-image PDF with no text layer gives no text, and the tool says so. Tables, columns and layout are kept from word positions, so a very unusual layout, rotated text or a complicated design may still read in the wrong order; check the result before you trust it. AI mode sends only the extracted text to AI to summarize it, never the PDF file, and runs on a free limit that can run out, so do not use it on a private document. Long text is sent up to the first 6,000 characters and the page says so.",
     "example": "Extracting text from a two-column newsletter downloads ak-premium-text.txt with the left column first and the right column second, each page starting with a '--- Page N ---' marker. In Markdown mode the same file marks the article titles as headings.",
     "faq": [
      [
@@ -743,8 +746,8 @@
       "Yes. Choose CSV (tables) as the format and the tool exports the tables it detects, with the columns kept, as comma-separated values you can open in Excel or Google Sheets."
      ],
      [
-      "Why is the reading order wrong in my PDF?",
-      "The tool guesses the reading order from word positions. A page with sidebars, boxes, rotated text or an unusual design can confuse that guess. Check the result against the PDF, and try the plain text format if the Markdown or CSV order looks wrong."
+      "What does the PDF summary AI button do?",
+      "After you extract the text, it writes a summary and key points from that text. Only the extracted text goes to AI, never your PDF file, and it uses only facts that are in the text."
      ]
     ]
    }
@@ -1269,7 +1272,9 @@
    "icon": "i-columns-2",
    "keywords": [
     "diff pdf",
-    "compare documents"
+    "compare documents",
+    "ai pdf compare",
+    "explain pdf differences ai"
    ],
    "libs": [
     "pdfjs",
@@ -1280,19 +1285,19 @@
    "wave": 1,
    "status": "published",
    "regions": [],
-   "lastReviewed": "2026-11-23",
-   "meta_description": "Compare two PDFs word by word with added and removed highlighting. Includes a visual page diff and report.",
+   "lastReviewed": "2026-12-24",
+   "meta_description": "Compare two PDFs word by word, then get a plain AI summary of what changed.",
    "steps": [
     "Choose the first PDF with the first file button.",
     "Choose the second PDF with the second file button.",
     "Press Compare PDFs and read the word diff: added words in green, removed words in red.",
     "Read the two lists under it (lines only in the first PDF, and lines only in the second) and the visual view, which marks changed parts of each page in red.",
-    "Press Download diff report to save an HTML report with the word diff, the per-page visual results and both line lists."
+    "Press Explain Differences with AI for a plain summary of what was added, removed or changed."
    ],
    "content": {
     "use": "Compare PDF checks two versions of a document and shows you what changed, word by word, so you can spot the difference between a draft and a final copy. A teacher compares a draft and a final handout to see which questions changed. An office worker compares last month's report with this month's to find new figures. A student compares two copies of an assignment to find missing paragraphs. Added words are shown in green and removed words in red, the lines that appear in only one file are listed, and a visual view marks the changed parts of each page in red. You can also download a diff report to keep.",
     "tip": "Compare the same kind of file with the same kind of file, such as two versions of one report. If the PDFs are scans with no text layer, the tool finds no text to compare, so use OCR PDF on them first.",
-    "limit": "The tool reads the text layer of both PDFs, so scanned-image PDFs give no text to compare. Run OCR PDF on them first. The visual view compares the first 10 pages at half size, and pages of different sizes are not pixel-compared. Lines that moved to a different place but stayed the same are not listed as changed.",
+    "limit": "The tool reads the text layer of both PDFs, so scanned-image PDFs give no text to compare. Run OCR PDF on them first. The visual view compares the first 10 pages at half size, and pages of different sizes are not pixel-compared. Lines that moved to a different place but stayed the same are not listed as changed. AI mode sends only the extracted text of both PDFs to AI to explain the differences, never the files, and runs on a free limit that can run out, so do not use it on private documents. Each side is sent up to the first 3,000 characters and the page says so.",
     "example": "Comparing a 10-page draft with the final version shows 12 words added and 5 removed in green and red, 3 lines only in the first PDF and 5 only in the second, and the first changed page marked in red.",
     "faq": [
      [
@@ -1308,8 +1313,8 @@
       "Yes. Press Download diff report to save an HTML file with the word diff, the per-page visual results and both line lists."
      ],
      [
-      "What does the visual view show?",
-      "It renders both PDFs page by page and marks the pixels that differ in red, so you can see where a page changed even when the words look alike. It covers the first 10 pages."
+      "What does the compare AI button do?",
+      "After you compare, it explains in plain words what was added, removed or changed. Only the extracted text of both PDFs goes to AI, never the files, and identical text is reported as identical."
      ]
     ]
    },
@@ -1465,7 +1470,9 @@
    "keywords": [
     "ocr",
     "scanned pdf to text",
-    "read scanned pdf"
+    "read scanned pdf",
+    "ai ocr clean",
+    "ocr summary ai"
    ],
    "libs": [
     "pdfjs",
@@ -1477,18 +1484,19 @@
    "wave": 1,
    "status": "published",
    "regions": [],
-   "lastReviewed": "2026-11-23",
-   "meta_description": "Read scanned PDF pages as text and save a searchable PDF. English, Urdu, Arabic and Hindi, with auto detection.",
+   "lastReviewed": "2026-12-24",
+   "meta_description": "Read scanned PDF pages as text, save a searchable PDF, then clean the read text with AI.",
    "steps": [
     "Choose a scanned PDF file with the file button.",
     "Pick a language (English, Urdu, Arabic, Hindi, English + Urdu or English + Arabic) or Auto to detect the script.",
     "Press OCR PDF and wait. The first run downloads the language data, and large files take time.",
-    "Save the downloaded searchable PDF when the status says it is done."
+    "Save the downloaded searchable PDF when the status says it is done.",
+    "Press Clean Text with AI to fix clear reading mistakes in the read text and get a short summary."
    ],
    "content": {
     "use": "OCR PDF reads the words printed on scanned pages and builds a searchable PDF from them, so a scan you could only look at becomes a file you can search and copy from. A student turns scanned textbook pages into searchable text. An office worker turns a scanned contract into text that can be copied. A researcher turns old scanned papers into text for searching. Each page is kept as a picture of the original, with the recognised words sitting invisibly on top as a text layer. English, Urdu, Arabic and Hindi are available, and Auto detects the script on the first page. The first run downloads the language data, so it takes longer the first time.",
     "tip": "Use clear, straight scans for the best result. OCR works well on clean printed text and badly on handwriting, faint print or tilted pages. Run it on one page and check the result before you OCR a very long file.",
-    "limit": "OCR reads printed text only. Handwriting, low-quality photos and tilted pages give poor results. Auto detection reads the script, not the language: Urdu and Arabic share a script, so pick Urdu or Arabic yourself when it matters. Large PDFs take a long time because each page is read one by one, and the new PDF holds page pictures with a hidden text layer, not typed text.",
+    "limit": "OCR reads printed text only. Handwriting, low-quality photos and tilted pages give poor results. Auto detection reads the script, not the language: Urdu and Arabic share a script, so pick Urdu or Arabic yourself when it matters. Large PDFs take a long time because each page is read one by one, and the new PDF holds page pictures with a hidden text layer, not typed text. AI mode sends only the text read from the pages to AI to clean it, never the PDF file, and runs on a free limit that can run out, so do not use it on a private document. Long text is sent up to the first 6,000 characters and the page says so.",
     "example": "Running OCR PDF on a 3-page scanned Urdu letter with Urdu picked downloads a searchable PDF where each page looks the same as the scan, but the words can be found with search.",
     "faq": [
      [
@@ -1504,8 +1512,8 @@
       "Yes. Each page is kept as a picture of the original, with the recognised words sitting invisibly on top as a text layer, so the page looks the same and the words can be searched and copied."
      ],
      [
-      "Can OCR read Urdu or other languages?",
-      "Yes. Pick Urdu, Arabic or Hindi from the language list, or Auto to detect the script. Urdu and Arabic share a script, so Auto may pick either one. Choose the language yourself when it matters."
+      "What does the OCR AI button do?",
+      "After OCR finishes, it takes the text read from the pages, fixes clear letter mistakes, restores paragraphs and adds a short summary. Only the read text goes to AI, never your PDF file."
      ]
     ]
    },
@@ -2829,7 +2837,9 @@
    "keywords": [
     "ocr image",
     "read text from image",
-    "picture to text"
+    "picture to text",
+    "ai ocr clean",
+    "clean ocr text ai"
    ],
    "libs": [
     "tesseract"
@@ -2841,7 +2851,7 @@
    "regions": [
     "global"
    ],
-   "lastReviewed": "2026-11-24",
+   "lastReviewed": "2026-12-24",
    "related": [
     "image-converter",
     "image-resizer",
@@ -2853,12 +2863,12 @@
     "Pick the language of the text, or choose Auto-detect to let the tool work it out from the script it sees.",
     "Press Read Text from Image and wait. The first run downloads language data, so it takes longer.",
     "Read the words below the button. Words the tool is unsure about are highlighted, so you can check them.",
-    "Press Copy text for plain text, or Copy with line breaks to keep the layout of the original page."
+    "Press Clean Text with AI to fix clear reading mistakes and get a short summary."
    ],
    "content": {
     "use": "Image to Text reads the printed words in a picture and gives you text you can copy. Before reading, it tidies the image for you: it fixes sideways photos from their EXIF orientation, straightens pages that were scanned at a slight angle, turns the picture grey, sharpens the contrast and enlarges small images so the letters are clearer. It can work out the language by itself when you choose Auto-detect, and it shows every word with a confidence mark, highlighting the words it is unsure about so you can check those against the picture. The recognised text stays on your device, and nothing is uploaded anywhere.",
     "tip": "Crop the image to just the text before reading it, and use a photo taken straight above the page. Handwriting reads poorly, so printed text works best.",
-    "limit": "It reads printed text, not handwriting. Blurry photos, very small text and fancy fonts read badly. Urdu and Arabic read best when the page is straight and the letters are large.",
+    "limit": "It reads printed text, not handwriting. Blurry photos, very small text and fancy fonts read badly. Urdu and Arabic read best when the page is straight and the letters are large. AI mode sends only the text read from the image to AI to clean it, never the image, and runs on a free limit that can run out, so do not use it on private text.",
     "example": "A photo of a printed receipt reads as lines of text you can paste into a spreadsheet, with the shop name, items and total kept in order.",
     "faq": [
      [
@@ -2874,12 +2884,12 @@
       "No, it is built for printed text only, and handwriting usually comes out wrong. For a handwritten note, type the words yourself or use the camera app on your phone, which is made for that job."
      ],
      [
-      "Why is the first run slow",
-      "The first time you use it, the tool downloads the language data it needs, which can take a minute on a slow connection. Later runs reuse the downloaded data, so they start much faster."
+      "What does the image text AI button do?",
+      "It takes the text read from your image, fixes clear letter mistakes, restores paragraphs and adds a short summary. Only the read text goes to AI, never the image, and unclear words are left as they are."
      ]
     ]
    },
-   "meta_description": "Read text from an image with OCR, free in your browser. Best on clear printed text; needs a language download first."
+   "meta_description": "Read text from an image in your browser, then clean the read text and get a short summary with AI."
   },
   {
    "slug": "qr-code-generator",
@@ -7074,7 +7084,10 @@
     "speech to text",
     "voice to text",
     "dictate text online",
-    "speech recognition"
+    "speech recognition",
+    "ai transcript",
+    "clean transcript ai",
+    "transcript summary"
    ],
    "libs": [],
    "engine": "tool-stt",
@@ -7084,19 +7097,19 @@
    "regions": [
     "global"
    ],
-   "lastReviewed": "2026-11-25",
-   "meta_description": "Dictate and turn your speech into text in your browser, free with no sign-up.",
+   "lastReviewed": "2026-12-24",
+   "meta_description": "Dictate speech to text in your browser, then clean the transcript and get a short summary with AI.",
    "steps": [
     "Choose your language in the 'Language' list.",
     "Press Start Listening and allow the microphone when your browser asks.",
     "Speak clearly into the microphone and watch the words appear in the transcript box.",
     "Press Stop when you finish speaking.",
-    "Press Copy Transcript to copy the text for use anywhere, or press Download Transcript to save the words as a text file with a time on each line."
+    "Press Clean Transcript with AI to add punctuation and paragraphs and get a short summary."
    ],
    "content": {
     "use": "Speech to Text turns your spoken words into written text, so you can write without typing. A student dictates notes while walking. A writer speaks a first draft and edits it later. A shop owner dictates a product note while packing an order. A person with a sore wrist writes messages by voice. You choose your language, press Start Listening, allow the microphone, and speak clearly. The words appear in the transcript box as you speak, and you can copy the text or download it as a file with a time on each line when you stop. The transcript is built in your browser from your browser's speech service, and the text stays with you.",
     "tip": "Speak in a quiet room and hold the microphone near your mouth, because background noise and a far microphone cause wrong words. Short sentences work better than long ones, and a pause between sentences helps the tool tell where one sentence ends.",
-    "limit": "The tool needs a browser that supports speech recognition, such as Chrome on desktop or Android, and it needs a microphone. Your browser may send the audio to its own speech service to turn it into text, so do not dictate private or secret words. Recognition is not perfect, so check the transcript and fix wrong words before you use it.",
+    "limit": "The tool needs a browser that supports speech recognition, such as Chrome on desktop or Android, and it needs a microphone. Your browser may send the audio to its own speech service to turn it into text, so do not dictate private or secret words. Recognition is not perfect, so check the transcript and fix wrong words before you use it. AI mode sends only the transcript text to AI to clean it, never the audio, and runs on a free limit that can run out, so do not dictate private words. Long transcripts are sent up to the first 6,000 characters and the page says so.",
     "example": "Speaking 'Hello, this is a test' with English (US) chosen shows the same words in the transcript box.",
     "faq": [
      [
@@ -7112,8 +7125,8 @@
       "Yes. Press Download Transcript after you stop listening. The file is a plain text file, and each line starts with the time, such as [00:12], so you can find when each part was said."
      ],
      [
-      "Can I dictate in Urdu?",
-      "Yes, if your browser offers Urdu in the Language list. Choose Urdu before you press Start Listening, then speak in Urdu. If Urdu is missing from the list, your browser does not offer it on this device."
+      "What does the transcript AI button do?",
+      "It takes the transcript you dictated, adds punctuation and paragraphs, and writes a short summary under it. Only the transcript text goes to AI, never your audio, and the meaning stays as you spoke it."
      ]
     ]
    },
