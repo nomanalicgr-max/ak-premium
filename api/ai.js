@@ -388,14 +388,14 @@ function systemInstruction(tool, options) {
    Gemini path. The key and the user text are never logged; the only
    diagnostic kept is the provider HTTP status. */
 async function openRouterRequest(tool, text, options, apiKey) {
-  const deadline = Date.now() + 55000;
+  const deadline = Date.now() + 48000;
   let lastStatus = null;
   let timedOut = false;
   for (const modelName of OPENROUTER_MODELS) {
     const remaining = deadline - Date.now();
     if (remaining < 3000) break;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), Math.min(15000, remaining));
+    const timer = setTimeout(() => controller.abort(), Math.min(12000, remaining));
     let orRes = null;
     try {
       orRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
@@ -426,7 +426,6 @@ async function openRouterRequest(tool, text, options, apiKey) {
         message: "The AI service could not be reached. Please try again, or use the offline mode on this page."
       };
     }
-    clearTimeout(timer);
     if (orRes.status === 404 || orRes.status === 429 || orRes.status >= 500) {
       lastStatus = orRes.status;
       continue; /* unavailable or busy: try the next free model */
@@ -441,6 +440,7 @@ async function openRouterRequest(tool, text, options, apiKey) {
     }
     let data = null;
     try { data = await orRes.json(); } catch (e) { data = null; }
+    clearTimeout(timer);
     const content = data && data.choices && data.choices[0] &&
       data.choices[0].message && data.choices[0].message.content;
     const result = typeof content === "string"
