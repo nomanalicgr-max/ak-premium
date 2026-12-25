@@ -40,7 +40,7 @@ if not SITE_URL:
 CONTACT_EMAIL = cfg_val("CONTACT_EMAIL") or "nomanalicgr@gmail.com"
 FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform?embedded=true"
 FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc5viJP-VM__kJulxw6IqmYzJucTUMukVHDzSe-9ffoHO2gvg/viewform"
-ASSET_V = "50"  # v50 (2026-12-24): OpenRouter AI modes on 7 existing tools (Batch 1).
+ASSET_V = "51"  # v51 (2026-12-24): AI modes on 5 document tools (Batch 2).
 BUILD_DATE = datetime.date.today().isoformat()  # sitemap lastmod = build date (Phase 4.1)
 
 # Content hashing (Phase 4.3): hashed filenames + immutable caching in
@@ -833,6 +833,13 @@ ws_replace("tool-ocr", '''<div class="workspace-tool" id="tool-ocr">
 <button id="ocrCopyBtn" type="button" class="btn-secondary">Copy Text</button>
 <button id="ocrCopyLinesBtn" type="button" class="btn-secondary">Copy with Line Breaks</button>
 <p class="status" id="ocrStatus" aria-live="polite"></p>
+<h3>Clean this text with AI</h3>
+<p>After the text is read above, AI can fix clear reading mistakes, restore paragraphs and add a short summary. Only the read text is sent, never your image.</p>
+<button id="ocrAiBtn" type="button" class="btn-secondary">Clean Text with AI</button>
+<p class="file-limit-note">AI mode sends the text read above to AI to clean it, so do not use it on private or secret text. It runs on a free limit that can run out. Reading the image above works fully in your browser and uploads nothing.</p>
+<p class="status" id="ocrAiStatus" aria-live="polite"></p>
+<pre id="ocrAiOutput" class="output-box"></pre>
+<button id="ocrAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
 </div>''')
 
 ws_replace("tool-wordpdf", '''<div class="workspace-tool" id="tool-wordpdf">
@@ -1190,6 +1197,72 @@ ws_replace("tool-readability", '''<div class="workspace-tool" id="tool-readabili
 <pre id="readAiOutput" class="output-box"></pre>
 <button id="readAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
 </div>''')
+
+ws_replace("tool-stt", '''<div class="workspace-tool" id="tool-stt">
+<h2>Speech to Text</h2>
+<label>Language <select id="sttLang"><option value="en-US" selected>English (US)</option><option value="en-GB">English (UK)</option><option value="ur-PK">Urdu</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option></select></label>
+<button id="sttStartBtn" type="button" class="btn-primary">Start Listening</button>
+<button id="sttStopBtn" type="button" class="btn-secondary" disabled>Stop</button>
+<pre id="sttTranscript" class="terminal">Your transcript will appear here.</pre>
+<p class="status" id="sttInterim" aria-live="polite"></p>
+<button id="sttCopyBtn" type="button" class="btn-secondary">Copy Transcript</button>
+<button id="sttDownloadBtn" type="button" class="btn-secondary">Download Transcript</button>
+<p class="status" id="sttStatus"></p>
+<h3>Clean this transcript with AI</h3>
+<p>After you dictate above, AI can add punctuation and paragraphs and write a short summary. Only the transcript text is sent, never your audio.</p>
+<button id="sttAiBtn" type="button" class="btn-secondary">Clean Transcript with AI</button>
+<p class="file-limit-note">AI mode sends your transcript text to AI to clean it, so do not dictate private or secret words. It runs on a free limit that can run out. Copy and download above work in your browser.</p>
+<p class="status" id="sttAiStatus" aria-live="polite"></p>
+<pre id="sttAiOutput" class="output-box"></pre>
+<button id="sttAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+</div>''')
+
+ws_replace("tool-ocrpdf", '''<div class="workspace-tool" id="tool-ocrpdf">
+<h2>OCR PDF</h2>
+<p>Renders pages to images and reads them with OCR in your browser, then downloads a searchable PDF: each page is a picture of the original with a hidden text layer. English, Urdu, Arabic and Hindi are available, or let the tool detect the script. Large PDFs take time. First run downloads OCR language data.</p>
+<input id="ocrpdfInput" type="file" accept="application/pdf">
+<button id="ocrpdfPdfBtn" type="button" class="btn-primary">OCR PDF</button>
+<p class="status" id="ocrpdfPdfStatus"></p>
+<h3>Clean the read text with AI</h3>
+<p>After OCR finishes above, AI can fix clear reading mistakes in the text it read, restore paragraphs and add a short summary. Only the read text is sent, never your PDF file.</p>
+<button id="ocrpdfAiBtn" type="button" class="btn-secondary">Clean Text with AI</button>
+<p class="file-limit-note">AI mode sends the text read from your PDF to AI to clean it, so do not use it on a private or secret document. It runs on a free limit that can run out. OCR above works fully in your browser and uploads nothing.</p>
+<p class="status" id="ocrpdfAiStatus" aria-live="polite"></p>
+<pre id="ocrpdfAiOutput" class="output-box"></pre>
+<button id="ocrpdfAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+</div>''')
+
+ws_replace("tool-pdftext", '''<div class="workspace-tool" id="tool-pdftext">
+<h2>PDF to Text</h2>
+<input id="pdfTextInput" type="file" accept="application/pdf">
+<label>Output format <select id="pdfTextFormat"><option value="txt" selected>Plain text (.txt)</option><option value="md">Markdown — headings marked (.md)</option><option value="csv">Tables as CSV (.csv)</option></select></label>
+<button id="pdfTextBtn" type="button" class="btn-primary">Extract Text</button>
+<p class="status" id="pdfTextStatus"></p>
+<h3>Summarize this PDF with AI</h3>
+<p>After you extract the text above, AI can write a summary and key points from the extracted text. Only the extracted text is sent, never your PDF file.</p>
+<button id="pdfTextAiBtn" type="button" class="btn-secondary">Summarize with AI</button>
+<p class="file-limit-note">AI mode sends the extracted text to AI to summarize it, so do not use it on a private or secret document. It runs on a free limit that can run out. Extracting text above works fully in your browser and uploads nothing.</p>
+<p class="status" id="pdfTextAiStatus" aria-live="polite"></p>
+<pre id="pdfTextAiOutput" class="output-box"></pre>
+<button id="pdfTextAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+</div>''')
+
+ws_replace("tool-compare", '''<div class="workspace-tool" id="tool-compare">
+<h2>Compare PDF</h2>
+<input id="compareInputA" type="file" accept="application/pdf">
+<input id="compareInputB" type="file" accept="application/pdf">
+<button id="comparePdfBtn" type="button" class="btn-primary">Compare PDFs</button>
+<p class="status" id="comparePdfStatus"></p>
+<pre id="comparePdfOutput" class="output-box"></pre>
+<h3>Explain the differences with AI</h3>
+<p>After you compare above, AI can explain in plain words what was added, removed or changed. Only the extracted text of both PDFs is sent, never your files.</p>
+<button id="compareAiBtn" type="button" class="btn-secondary">Explain Differences with AI</button>
+<p class="file-limit-note">AI mode sends the extracted text of both PDFs to AI to explain the differences, so do not use it on private or secret documents. It runs on a free limit that can run out. Comparing above works fully in your browser and uploads nothing.</p>
+<p class="status" id="compareAiStatus" aria-live="polite"></p>
+<pre id="compareAiOutput" class="output-box"></pre>
+<button id="compareAiCopyBtn" type="button" class="btn-secondary" style="display:none">Copy Result</button>
+</div>''')
+
 
 ws_replace("tool-jpgtopdf", '''<div class="workspace-tool" id="tool-jpgtopdf">
 <h2>JPG to PDF</h2>
@@ -2110,7 +2183,11 @@ def page_scripts(libs, slug=None):
 # the browser vendor's speech service, so that page must not carry the
 # blanket "not uploaded" claim. Every other tool keeps the standard callout.
 PRIVACY_CALLOUT_OVERRIDE = {
-    "speech-to-text": "Speech to Text listens through your browser's speech recognition, and your browser may send the audio to its own speech service to turn it into text, so do not dictate private or secret words. You do not need an account.",
+    "speech-to-text": "Speech to Text listens through your browser's speech recognition, and your browser may send the audio to its own speech service to turn it into text, so do not dictate private or secret words. The AI mode is different again: only your transcript text goes to AI to clean it when you press the Clean Transcript with AI button, never your audio. You do not need an account.",
+    "image-to-text": "Reading an image in Image to Text runs in your browser and your image is not uploaded. The AI mode is different: only the text read from the image goes to AI to clean it when you press the Clean Text with AI button, never the image itself, so do not use it on private or secret text. You do not need an account.",
+    "ocr-pdf": "OCR in OCR PDF runs in your browser and your PDF file is not uploaded. The AI mode is different: only the text read from the pages goes to AI to clean it when you press the Clean Text with AI button, never the PDF file, so do not use it on a private or secret document. You do not need an account.",
+    "pdf-to-text": "Extracting text in PDF to Text runs in your browser and your PDF file is not uploaded. The AI mode is different: only the extracted text goes to AI to summarize it when you press the Summarize with AI button, never the PDF file, so do not use it on a private or secret document. You do not need an account.",
+    "compare-pdf": "Comparing in Compare PDF runs in your browser and your PDF files are not uploaded. The AI mode is different: only the extracted text of both PDFs goes to AI to explain the differences when you press the Explain Differences with AI button, never the files, so do not use it on private or secret documents. You do not need an account.",
     "local-summarizer": "The PDF mode of Text Summarizer runs in your browser and your file is not uploaded. The AI mode is different: text you paste and send with the Summarize with AI button goes to Google Gemini to write the summary, so do not paste private or secret text. You do not need an account.",
     "paraphrasing-tool": "The basic offline rephrase in Paraphrasing Tool runs in your browser and your text is not uploaded. The AI mode is different: text you paste and send with the Paraphrase with AI button goes to Google Gemini to rewrite it, so do not paste private or secret text. You do not need an account.",
     "grammar-checker": "The basic offline check in Grammar Checker runs in your browser and your text is not uploaded. The AI mode is different: text you paste and send with the Check Grammar with AI button goes to Google Gemini to check it, so do not paste private or secret text. You do not need an account.",
@@ -2716,7 +2793,7 @@ def build_sw():
                 "/assets/fonts/inter-var.woff2", "/assets/fonts/plus-jakarta-var.woff2",
                 "/assets/fonts/noto-nastaliq-urdu.woff2", "/assets/og-image.png", "/favicon.svg"]
     sw = '''/* AK Premium service worker (v18). Generated by build.py; do not hand-edit. */
-const CACHE = "ak-premium-v50";
+const CACHE = "ak-premium-v51";
 const PRECACHE = %s;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

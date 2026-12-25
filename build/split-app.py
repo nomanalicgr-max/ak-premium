@@ -389,6 +389,17 @@ TOOL_NAMES = {
     'mdAiRequest': 'markdown-previewer',
     'loremAiErrorMessage': 'lorem-ipsum-generator',
     'loremAiRequest': 'lorem-ipsum-generator',
+    # v51: Batch 2 document-tool AI modes, same pattern.
+    'sttAiErrorMessage': 'speech-to-text',
+    'sttAiRequest': 'speech-to-text',
+    'ocrAiErrorMessage': 'image-to-text',
+    'ocrAiRequest': 'image-to-text',
+    'ocrpdfAiErrorMessage': 'ocr-pdf',
+    'ocrpdfAiRequest': 'ocr-pdf',
+    'pdfTextAiErrorMessage': 'pdf-to-text',
+    'pdfTextAiRequest': 'pdf-to-text',
+    'compareAiErrorMessage': 'compare-pdf',
+    'compareAiRequest': 'compare-pdf',
 }
 # Load-time const lookups of DYNAMICALLY created controls -> that tool's
 # bundle, not core. The split routes a chunk by the ids it touches, but
