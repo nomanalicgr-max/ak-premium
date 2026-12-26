@@ -2115,7 +2115,7 @@ def site_header(active="", lang_href="/ur/", lang_label="اردو", lang_lang="u
         '<div id="headerSearchResults" class="header-search-results" role="listbox" aria-label="Search results"><p class="header-search-hint">' + esc(hs["hint"]) + '</p></div></div>')
     mobile_links = "".join('<a href="%s">%s</a>' % (HUB_URLS[c], CAT_LABELS[c]) for c in MEGA_CATS)
     return ('<header class="site-header"><div class="header-inner">'
-    '<a class="brand" href="/"'+brand_cur+'><svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="8"/><text x="20" y="27" text-anchor="middle">AK</text></svg><span>AK Premium</span><span class="brand-tag">Free tools. Private by design.</span></a>'
+    '<a class="brand" href="/"'+brand_cur+'><svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="8"/><text x="20" y="27" text-anchor="middle">AK</text></svg><span>AK Premium</span><span class="brand-tag">Free tools. Private by design.</span>' + ('<span class="home-local-pill">100% Local &amp; Private</span>' if active == "home" else '') + '</a>'
     '<nav class="main-nav" aria-label="Main navigation">'
     '<div class="nav-drop nav-drop--mega"><button type="button" class="nav-btn" id="toolsMenuBtn" aria-expanded="false" aria-haspopup="true">Tools</button>'
     '<div class="nav-menu nav-menu--mega" id="toolsMenu" role="menu" aria-label="Tool categories">'
@@ -2125,7 +2125,8 @@ def site_header(active="", lang_href="/ur/", lang_label="اردو", lang_lang="u
     '<a class="nav-btn nav-desktop" href="/about"'+cur("about")+'>About</a>'
     '<a class="nav-btn nav-desktop" href="/contact"'+cur("contact")+'>Contact</a>'
     '<a class="nav-btn nav-desktop nav-lang" href="'+lang_href+'" lang="'+lang_lang+'">'+lang_label+'</a>'
-    '<button type="button" class="nav-icon" id="headerSearchBtn" aria-label="Search tools" aria-expanded="false" aria-haspopup="true"><svg aria-hidden="true"><use href="#i-search"/></svg></button>'
+    + ('<a class="home-all-btn" href="/tools">All 128 Tools</a>' if active == "home" else '')
+    + '<button type="button" class="nav-icon" id="headerSearchBtn" aria-label="Search tools" aria-expanded="false" aria-haspopup="true"><svg aria-hidden="true"><use href="#i-search"/></svg></button>'
     '<button type="button" class="nav-icon" id="globeBtn" aria-label="Language and region" aria-expanded="false" aria-haspopup="true"><svg aria-hidden="true"><use href="#i-globe"/></svg></button>'
     '<button type="button" class="theme-toggle" id="darkModeToggle" aria-label="Dark mode" aria-pressed="false"><svg class="theme-icon--moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="theme-icon--sun" aria-hidden="true"><use href="#i-sun"/></svg></button>'
     '<button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>'
@@ -2374,53 +2375,201 @@ def card_html(t, extra_class=""):
                 esc(kw), t["slug"], t["slug"], esc(t["icon"]), esc(t["name"]), fmt_html, badge_html, esc(t["desc"]), ur_html,
                 t["slug"], esc(fav_label), esc(fav_label)))
 
+# ---- v52 homepage (Noman's chosen front-page design, 2026-12-26) ----
+# Homepage-only scoped CSS in <head> (CSP allows style-src 'unsafe-inline'),
+# so the global stylesheet hash and every other page stay unchanged and the
+# deploy is index.html only. No ASSET_V/SW bump: config.js?v=51 is unchanged,
+# index.html itself is served must-revalidate, so visitors get the new page.
+HOME_V52_CSS = """
+body.home-v52{background:#eef0f3}
+html[data-theme="dark"] body.home-v52{background:#0a0a0a}
+.home-v52 .site-header{background:var(--surface)}
+.home-v52 .header-inner{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.home-v52 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--heading);font-weight:700;font-size:1.02rem;letter-spacing:-.02em}
+.home-v52 .brand-mark rect{fill:#111827}
+.home-v52 .brand-mark text{fill:#fff;font-size:15px;font-weight:800}
+.home-v52 .brand-tag{display:none}
+.home-v52 .home-local-pill{background:#dcfce7;color:#166534;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+html[data-theme="dark"] .home-v52 .home-local-pill{background:#14532d;color:#bbf7d0}
+.home-v52 .main-nav{margin-left:auto;display:flex;align-items:center;gap:8px}
+.home-v52 .nav-drop,.home-v52 .nav-desktop:not(.nav-lang),.home-v52 #headerSearchBtn{display:none}
+.home-v52 #globeBtn{width:auto;height:36px;min-height:36px;border:1px solid var(--border);border-radius:8px;padding:0 12px;font-size:.85rem;font-weight:500;color:var(--text);display:inline-flex;gap:7px}
+.home-v52 #globeBtn svg{width:15px;height:15px}
+.home-v52 #globeBtn::after{content:"Pakistan (PKR / A4) \\25BE";white-space:nowrap}
+.home-v52 .nav-lang{min-height:36px;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:.9rem}
+.home-v52 .home-all-btn{background:#111827;color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;padding:9px 16px;border-radius:8px;white-space:nowrap}
+.home-v52 .home-all-btn:hover{background:#1f2937}
+.home-v52 .theme-toggle{width:36px;height:36px;min-height:36px;order:4}.home-v52 #globeBtn{order:1}.home-v52 .nav-lang{order:2}.home-v52 .home-all-btn{order:3}.home-v52 .nav-burger{order:5}
+.home-v52 .home-wrap{max-width:1180px;margin:0 auto;padding:0 20px 8px;background:var(--surface);border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.home-v52 .hero{background:linear-gradient(180deg,#fbfbfc,#f4f5f7);border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none;margin:0 -20px;padding:56px 20px 40px;text-align:center}
+html[data-theme="dark"] .home-v52 .hero{background:linear-gradient(180deg,#111,#0a0a0a)}
+.home-v52 .hero-pill{display:inline-block;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.8rem;padding:5px 14px;border-radius:999px;margin:0 0 22px}
+.home-v52 .hero h1{font-family:var(--font-head);font-size:2.6rem;line-height:1.12;letter-spacing:-.03em;color:var(--heading);margin:0 auto 16px;max-width:640px;text-align:center}
+.home-v52 .hero h1 .h1-accent{display:block;color:#4338ca}
+html[data-theme="dark"] .home-v52 .hero h1 .h1-accent{color:#a5b4fc}
+.home-v52 .hero-sub{color:var(--muted);font-size:1.02rem;line-height:1.55;max-width:560px;margin:0 auto 28px;text-align:center}
+.home-v52 .search-box{position:relative;max-width:640px;margin:0 auto}
+.home-v52 #heroSearch{width:100%;min-height:54px;padding:13px 118px 13px 44px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:.98rem;box-shadow:0 8px 24px rgba(15,23,42,.07)}
+.home-v52 .search-box::before{content:"\\2315";position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.15rem;pointer-events:none}
+.home-v52 .search-kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:.72rem;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:3px 7px;background:var(--surface-2);pointer-events:none}
+.home-v52 .search-clear{position:absolute;right:76px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px 8px}
+.home-v52 .popular-line{color:var(--muted);font-size:.85rem;margin:16px auto 0;text-align:center}
+.home-v52 .popular-line a{color:var(--muted);text-decoration:none}
+.home-v52 .popular-line a:hover{color:#4338ca}
+.home-v52 .search-status{color:var(--muted);font-size:.9rem;margin:12px 0 0;min-height:0}
+.home-v52 .cat-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:16px 0 4px}
+.home-v52 .cat-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;font-size:.85rem;font-weight:500;padding:7px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+.home-v52 .cat-pill:hover{border-color:#c7d2fe}
+.home-v52 .cat-pill.active{background:#111827;color:#fff;border-color:#111827}
+.home-v52 .cat-dot{width:8px;height:8px;border-radius:2px;flex:none}
+.home-v52 .tool-section{padding:30px 0 6px}
+.home-v52 .tool-section h2{font-family:var(--font-head);font-size:1.35rem;letter-spacing:-.02em;color:var(--heading);margin:0 0 18px}
+.home-v52 .tool-section h2 a{color:inherit;text-decoration:none}
+.home-v52 .pop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.home-v52 .pop-card{position:relative;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:20px;transition:border-color .15s,transform .15s}
+.home-v52 .pop-card:hover{border-color:#c7d2fe;transform:translateY(-2px)}
+.home-v52 .pop-card .tool-card-link{display:block;text-decoration:none;color:inherit}
+.home-v52 .pop-tile{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 8px;border-radius:9px;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.02em;margin-bottom:14px}
+.home-v52 .pop-card strong{display:block;font-size:1rem;color:var(--heading);letter-spacing:-.01em;margin-bottom:6px}
+.home-v52 .pop-card .tool-card-desc{display:block;color:var(--muted);font-size:.87rem;line-height:1.5;min-height:2.6em}
+.home-v52 .pop-open{display:inline-block;margin-top:12px;color:#4338ca;font-weight:600;font-size:.88rem}
+html[data-theme="dark"] .home-v52 .pop-open{color:#a5b4fc}
+.home-v52 .pop-card .fav-btn{position:absolute;top:12px;right:12px;width:36px;height:36px;min-height:36px;border:0;background:transparent;color:#9ca3af;font-size:1.05rem;cursor:pointer}
+.home-v52 .pop-card .fav-btn.on{color:#f59e0b}
+.home-v52 .pk-band{background:#064e3b;margin:34px -20px 0;padding:34px 20px 30px;color:#ecfdf5}
+html[data-theme="dark"] .home-v52 .pk-band{background:#052e22}
+.home-v52 .pk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.home-v52 .pk-band h2{color:#fff;margin:0 0 6px}
+.home-v52 .pk-sub{color:#a7f3d0;font-size:.92rem;margin:0}
+.home-v52 .pk-badge{background:#065f46;color:#a7f3d0;font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.home-v52 .pk-viewall{display:block;text-align:right;color:#6ee7b7;font-size:.85rem;text-decoration:none;margin-top:8px}
+.home-v52 .pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.home-v52 .pk-card{background:#fff;border-radius:10px;padding:16px 18px}
+.home-v52 .pk-card .tool-card-link{display:block;text-decoration:none}
+.home-v52 .pk-card strong{display:block;color:#111827;font-size:.95rem;margin-bottom:5px;letter-spacing:-.01em}
+.home-v52 .pk-card .tool-card-desc{display:block;color:#4b5563;font-size:.85rem;line-height:1.45}
+.home-v52 .pk-card .fav-btn{display:none}
+.home-v52 .cat-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:34px 0 6px}
+.home-v52 .cat-box{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:20px 22px}
+.home-v52 .cat-box h3{display:flex;align-items:center;gap:10px;font-size:.98rem;color:var(--heading);letter-spacing:-.01em;margin:0 0 14px}
+.home-v52 .cat-box h3 a{color:inherit;text-decoration:none}
+.home-v52 .cat-box-tile{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:#fff;flex:none}
+.home-v52 .cat-box-tile svg{width:16px;height:16px}
+.home-v52 .cat-box ul{list-style:none;margin:0;padding:0}
+.home-v52 .cat-box li{margin:0 0 9px}
+.home-v52 .cat-box li a{color:var(--muted);text-decoration:none;font-size:.9rem}
+.home-v52 .cat-box li a:hover{color:#4338ca}
+.home-v52 .privacy-strip{border:1px solid var(--border);border-radius:12px;background:var(--surface);text-align:center;padding:26px 20px;margin:30px 0 6px}
+.home-v52 .privacy-strip h2{font-family:var(--font-head);font-size:1.12rem;letter-spacing:-.02em;color:var(--heading);margin:0 0 12px}
+.home-v52 .privacy-strip p{color:var(--muted);font-size:.92rem;margin:0}
+.home-v52 .privacy-strip .tick{color:#16a34a;font-weight:700}
+.home-v52 #section-faq{padding:26px 0 30px}
+.home-v52 #section-faq h2{font-size:1.2rem}
+.home-v52 #section-faq h3{font-size:1rem;color:var(--heading);margin:18px 0 6px}
+.home-v52 #section-faq p{color:var(--muted);line-height:1.6;margin:0;max-width:820px}
+.home-v52 .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.home-v52 #section-search-all .tool-card,.home-v52 #section-recent .tool-card,.home-v52 #section-favourites .tool-card{position:relative;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:18px}
+.home-v52 #section-search-all .tool-card-link,.home-v52 #section-recent .tool-card-link,.home-v52 #section-favourites .tool-card-link{display:block;text-decoration:none;color:inherit}
+.home-v52 #section-search-all .icon,.home-v52 #section-recent .icon,.home-v52 #section-favourites .icon{display:inline-flex;width:38px;height:38px;border-radius:9px;background:var(--primary-soft);color:var(--primary);align-items:center;justify-content:center;margin-bottom:12px}
+.home-v52 #section-search-all .icon svg,.home-v52 #section-recent .icon svg,.home-v52 #section-favourites .icon svg{width:19px;height:19px}
+.home-v52 #section-search-all strong,.home-v52 #section-recent strong,.home-v52 #section-favourites strong{display:block;color:var(--heading);margin-bottom:5px}
+.home-v52 #section-search-all .tool-card-desc,.home-v52 #section-recent .tool-card-desc,.home-v52 #section-favourites .tool-card-desc{display:block;color:var(--muted);font-size:.87rem;line-height:1.5}
+.home-v52 #section-search-all .fav-btn,.home-v52 #section-recent .fav-btn,.home-v52 #section-favourites .fav-btn{position:absolute;top:10px;right:10px;width:36px;height:36px;min-height:36px;border:0;background:transparent;color:#9ca3af;font-size:1.05rem;cursor:pointer}
+.home-v52 #section-search-all .fav-btn.on,.home-v52 #section-recent .fav-btn.on,.home-v52 #section-favourites .fav-btn.on{color:#f59e0b}
+.home-v52 .format,.home-v52 .badge,.home-v52 .ur-sub{display:none}
+.home-v52 .home-footer{max-width:1180px;margin:0 auto;background:var(--surface);border-left:1px solid var(--border);border-right:1px solid var(--border);border-top:1px solid var(--border);padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.87rem}
+.home-v52 .home-footer .f-brand{display:flex;align-items:center;gap:10px}
+.home-v52 .home-footer .f-mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;background:#111827;color:#fff;font-weight:800;font-size:.75rem}
+.home-v52 .home-footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.home-v52 .home-footer nav a{color:var(--muted);text-decoration:none}
+.home-v52 .home-footer nav a:hover{color:var(--heading)}
+.home-v52 .ad-slot{display:none}
+@media(max-width:1000px){.home-v52 .pop-grid,.home-v52 .tool-grid{grid-template-columns:repeat(2,1fr)}.home-v52 .pk-grid,.home-v52 .cat-boxes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.home-v52 .hero{padding:40px 16px 32px}.home-v52 .hero h1{font-size:1.95rem}.home-v52 #globeBtn::after{content:"PK \\25BE"}.home-v52 .home-local-pill{display:none}.home-v52 .pop-grid,.home-v52 .tool-grid,.home-v52 .pk-grid,.home-v52 .cat-boxes{grid-template-columns:1fr}.home-v52 #heroSearch{padding-right:96px}}
+"""
+
+# slug, tile label, tile colour, honest description (image copy, typos fixed,
+# no fake claims: image-compressor desc from registry behaviour)
+HOME_POPULAR = [
+    ("merge-pdf", "PDF", "#e11d48", "Combine multiple PDF files into one single document instantly."),
+    ("pdf-to-excel", "XLS", "#16a34a", "Extract tables with merged cells directly into .xlsx format."),
+    ("formula-generator", "AI", "#7c3aed", "Describe what you want in plain words and get instant formulas."),
+    ("image-compressor", "IMG", "#f59e0b", "Batch compress JPG, PNG and WebP images in your browser."),
+    ("compress-pdf", "PDF", "#e11d48", "Reduce PDF file size locally with lossless and balanced modes."),
+    ("pdf-to-word", "DOC", "#2563eb", "Convert PDF headings and tables into editable .docx files."),
+    ("image-to-text", "OCR", "#0d9488", "Extract copyable text from screenshots and photos instantly."),
+    ("percentage-calculator", "%", "#4f46e5", "Calculate percentage share, increase, decrease and change."),
+]
+HOME_PK = [
+    ("pakistan-salary-tax-calculator", "Pakistan Salary Tax Calculator", "TY2027 FBR monthly & annual breakdown"),
+    ("land-converter", "Land Area Converter", "Marla, Kanal, Acre, Sq Ft, Sq Yds"),
+    ("zakat-calculator", "Zakat Calculator (2.5%)", "Calculate on cash, gold, silver, and assets"),
+    ("amount-to-words", "Amount to Words", "Convert numbers to English & Urdu Lakh/Crore words"),
+    ("urdu-word-counter", "Urdu Word Counter", "Count words, characters, and reading time"),
+    ("percentage-marks-calculator", "University Merit Calculator", "Weighted matric, FSc, entry test aggregate"),
+]
+HOME_BOXES = [
+    ("PDF Tools", "/pdf-tools", "#e11d48", ["merge-pdf", "compress-pdf", "split-pdf", "protect-pdf", "e-sign"]),
+    ("Excel & Data Tools", "/excel-tools", "#16a34a", ["formula-generator", "formula-explainer", "vba-macro-writer", "dax-query", "excel-to-csv"]),
+    ("AI Writing & Translation", "/ai-tools", "#7c3aed", ["translate-helper", "local-summarizer", "paraphrasing-tool", "grammar-checker", "cover-letter-generator"]),
+    ("Image & Document Convert", "/image-tools", "#f59e0b", ["image-compressor", "passport-photo-maker", "image-converter", "word-to-pdf", "images-to-pdf"]),
+    ("Math & Finance Calculators", "/calculators", "#4f46e5", ["loan-emi-calculator", "compound-interest", "cgpa-calculator", "age-calculator", "bmi-calculator"]),
+    ("Developer, Business & Text", "/developer-tools", "#374151", ["invoice-generator", "json-formatter", "jwt-decoder", "qr-code-generator", "color-palette"]),
+]
+
+def home_card(t, tile, colour, desc):
+    kw = (t["name"] + " " + t["category"] + " " + KEYWORDS.get(t["slug"], "")).strip()
+    fav_label = STRINGS["favourites"]["add"].replace("{name}", t["name"])
+    return ('<div class="tool-card pop-card" data-target="%s" data-group="%s" data-keywords="%s" data-slug="%s">'
+            '<a class="tool-card-link" href="/tools/%s"><span class="pop-tile" style="background:%s">%s</span>'
+            '<strong>%s</strong><span class="tool-card-desc">%s</span><span class="pop-open">Open \\u2192</span></a>'
+            '<button type="button" class="fav-btn" data-slug="%s" aria-pressed="false" aria-label="%s" title="%s">\\u2605</button></div>' % (
+                t["workspace"], esc(t.get("group", "")), esc(kw), t["slug"], t["slug"], colour, esc(tile),
+                esc(t["name"]), esc(desc), t["slug"], esc(fav_label), esc(fav_label)))
+
+def home_pk_card(t, name, desc):
+    kw = (t["name"] + " " + name + " " + t["category"] + " " + KEYWORDS.get(t["slug"], "")).strip()
+    fav_label = STRINGS["favourites"]["add"].replace("{name}", t["name"])
+    return ('<div class="tool-card pk-card" data-target="%s" data-group="%s" data-keywords="%s" data-slug="%s">'
+            '<a class="tool-card-link" href="/tools/%s"><strong>%s</strong><span class="tool-card-desc">%s</span></a>'
+            '<button type="button" class="fav-btn" data-slug="%s" aria-pressed="false" aria-label="%s" title="%s">\\u2605</button></div>' % (
+                t["workspace"], esc(t.get("group", "")), esc(kw), t["slug"], t["slug"], esc(name), esc(desc),
+                t["slug"], esc(fav_label), esc(fav_label)))
+
 def build_homepage():
     n = len(ALL_TOOLS)
-    # Popular strip: the 8 most-used tools, larger cards (design brief 2.2).
-    popular = [next(t for t in ALL_TOOLS if t["slug"] == s) for s in POPULAR]
-    cards = []
-    # Recently used / Favourites (design brief 2.2): rendered empty and
-    # hidden; core.js fills them from localStorage (only when they exist).
-    cards.append('<section class="tool-section" id="section-recent" aria-label="Recently used" hidden><h2>' + esc(STRINGS["recent"]["heading"]) + '</h2><div class="tool-grid" id="recentGrid"></div><p><button type="button" class="btn-ghost" id="recentClear">' + esc(STRINGS["recent"]["clear"]) + '</button></p></section>')
-    cards.append('<section class="tool-section" id="section-favourites" aria-label="Favourites" hidden><h2>' + esc(STRINGS["favourites"]["heading"]) + '</h2><div class="tool-grid" id="favGrid"></div><p class="section-sub">' + esc(STRINGS["favourites"]["empty"]) + '</p></section>')
-    cards.append('<section class="tool-section" id="section-popular" aria-label="Popular tools"><h2>Popular tools</h2><div class="tool-grid">%s</div></section>' % "".join(card_html(t, " tool-card--popular") for t in popular))
-    for cat in CAT_ORDER:
-        if cat == "pdf":
-            # PDF has 27 tools: show the top 8, link the rest to the hub.
-            tools = [next(t for t in ALL_TOOLS if t["slug"] == s) for s in TOP_PDF]
-            all_pdf = [t for t in ALL_TOOLS if t["category"] == "pdf"]
-            cards.append('<section class="tool-section cv" id="section-pdf" aria-label="PDF Tools"><h2><a href="/pdf-tools">PDF Tools</a></h2><div class="tool-grid">%s</div><p class="see-all"><a href="/pdf-tools">%s \u2192</a></p></section>' % ("".join(card_html(t) for t in tools), see_all_label(len(all_pdf))))
-            continue
-        # Every other category: show the top 8, link the rest to the hub
-        # (expansion brief §4.3; no homepage section has more than 8 cards).
-        all_tools = [t for t in ALL_TOOLS if t["category"] == cat]
-        if not all_tools: continue
-        tools = all_tools[:8]
-        cards.append('<section class="tool-section cv" id="section-%s" aria-label="%s"><h2><a href="%s">%s</a></h2><div class="tool-grid">%s</div><p class="see-all"><a href="%s">%s \u2192</a></p></section>' % (cat, CAT_LABELS[cat], HUB_URLS[cat], CAT_LABELS[cat], "".join(card_html(t) for t in tools), HUB_URLS[cat], see_all_label(len(all_tools))))
-    # Country tools band (design brief 2.3): tabs per country. Only Pakistan
-    # has tools today; the other tabs say so honestly and link to Contact.
-    # Country tools band: only Pakistan has tools, so it is the only tab.
-    # No empty tabs for other countries (Task 3: only show a country that
-    # has at least one working tool).
-    pk_tools = [t for t in ALL_TOOLS if t["category"] == "pakistan"]
-    tab_btns = '<button type="button" class="country-tab active" role="tab" data-country="pk" aria-selected="true" aria-controls="country-panel-pk" id="country-tab-pk">PK</button>'
-    panels = ['<div class="country-panel" role="tabpanel" data-panel="pk" id="country-panel-pk" aria-labelledby="country-tab-pk"><div class="tool-grid">' + "".join(card_html(t) for t in pk_tools) + '</div><p class="see-all"><a href="/country/pakistan">See all Pakistan tools \u2192</a></p></div>']
-    cards.append('<section class="tool-section cv country-band" id="section-country" aria-label="Country tools"><h2>Country tools</h2><p class="section-sub">Country tools: Pakistan. These tools are built for Pakistan, covering salary tax, Zakat, land, amounts in words, Urdu word counting and merit.</p><div class="country-tabs" role="tablist" aria-label="Countries">' + tab_btns + '</div>' + "".join(panels) + '</section>')
-    # Islamic tools: Zakat Calculator is the working Islamic tool today.
-    zakat = next(t for t in ALL_TOOLS if t["slug"] == "zakat-calculator")
-    cards.append('<section class="tool-section cv" id="section-islamic" aria-label="Islamic tools"><h2>Islamic tools</h2><div class="tool-grid">' + card_html(zakat) + '</div><p class="section-sub">' + esc(STRINGS["islamic"]["note"]) + '</p></section>')
-    # Search completeness (v43): the sections above show only the top 8
-    # cards per category, but the hero search filters the cards on this
-    # page, so tools beyond the top 8 could never be found from the
-    # homepage. This hidden section carries a card for every tool not
-    # already shown above; core.js unhides it only while a search query
-    # matches one of its cards.
-    shown = set(POPULAR) | set(TOP_PDF) | {t["slug"] for t in pk_tools} | {"zakat-calculator"}
-    for cat in CAT_ORDER:
-        if cat == "pdf": continue
-        shown |= {t["slug"] for t in [t for t in ALL_TOOLS if t["category"] == cat][:8]}
+    by_slug = {t["slug"]: t for t in ALL_TOOLS}
+    counts = {}
+    for t in ALL_TOOLS:
+        counts[t["category"]] = counts.get(t["category"], 0) + 1
+    popular_html = "".join(home_card(by_slug[s], tile, colour, desc) for s, tile, colour, desc in HOME_POPULAR)
+    pk_html = "".join(home_pk_card(by_slug[s], name, desc) for s, name, desc in HOME_PK)
+    pills = [("All Tools (%d)" % n, "/tools", None, True),
+             ("Pakistan Pack (%d)" % counts.get("pakistan", 0), "/country/pakistan", "#16a34a", False),
+             ("PDF Tools (%d)" % counts.get("pdf", 0), "/pdf-tools", "#e11d48", False),
+             ("Excel & Data (%d)" % counts.get("excel", 0), "/excel-tools", "#16a34a", False),
+             ("AI Tools (%d)" % counts.get("ai", 0), "/ai-tools", "#7c3aed", False),
+             ("Images (%d)" % counts.get("image", 0), "/image-tools", "#f59e0b", False),
+             ("Calculators (%d)" % counts.get("calculators", 0), "/calculators", "#4f46e5", False),
+             ("Developer (%d)" % counts.get("developer", 0), "/developer-tools", "#374151", False)]
+    pills_html = "".join(
+        '<a class="cat-pill%s" href="%s">%s%s</a>' % (
+            " active" if active else "", url,
+            ('<span class="cat-dot" style="background:%s"></span>' % colour) if colour else "", esc(label))
+        for label, url, colour, active in pills)
+    boxes_html = ""
+    for title, url, colour, slugs in HOME_BOXES:
+        icon = by_slug[slugs[0]]["icon"]
+        links = "".join('<li><a href="/tools/%s">%s</a></li>' % (s, esc(by_slug[s]["name"])) for s in slugs)
+        boxes_html += ('<div class="cat-box"><h3><span class="cat-box-tile" style="background:%s">'
+                       '<svg aria-hidden="true"><use href="#%s"/></svg></span><a href="%s">%s</a></h3><ul>%s</ul></div>'
+                       % (colour, esc(icon), url, esc(title), links))
+    # Search completeness (v43 mechanism kept): popular + Pakistan cards are
+    # real .tool-cards; every other tool gets a card in the hidden section
+    # that core.js unhides only while a search query matches it, so homepage
+    # search still finds all 128 tools.
+    shown = {s for s, _t, _c, _d in HOME_POPULAR} | {s for s, _n, _d in HOME_PK}
     rest = [t for t in ALL_TOOLS if t["slug"] not in shown]
-    cards.append('<section class="tool-section" id="section-search-all" aria-label="More tools" hidden><h2>More tools</h2><div class="tool-grid">%s</div></section>' % "".join(card_html(t) for t in rest))
     home_faq = [
         ("What is AK Premium?", "AK Premium is a free, browser-based toolkit with %d tools for AI, PDF, image, text, Excel, everyday, developer, calculator, business, design and Pakistan tasks. Every tool runs in your browser, with no sign-up." % n),
         ("Is AK Premium free?", "Yes. The built-in tools on AK Premium are free to use in your browser."),
@@ -2430,33 +2579,49 @@ def build_homepage():
         ("How do I find a tool?", "Use the search box at the top of the homepage, browse the category sections, or open a category hub such as PDF Tools or Calculators. Each tool has its own page, so you can bookmark it or share its link."),
         ("What country tools are there?", "Pakistan has a full country pack: salary tax, Zakat, land, amounts in words, Urdu word counting and merit."),
     ]
-    title = "Free Online Tools: PDF, Image, Calculators | " + SITE_NAME  # Phase 4.1: home title <= 60 chars (54); the H1 keeps the 68+ count.
+    title = "Free Online Tools: PDF, Image, Calculators | " + SITE_NAME
     desc = "%d free online tools in your browser: PDF, image, calculators and more. No sign-up, no upload." % n
     faq_json = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in home_faq]}, ensure_ascii=False)
     app_json = json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": SITE_NAME, "url": SITE_URL + "/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": desc, "featureList": [t["name"] for t in ALL_TOOLS]}, ensure_ascii=False)
     search_json = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": SITE_URL + "/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, ensure_ascii=False)
     nr_before, nr_after = STRINGS["search"]["noResultsTitle"].split("{q}")
-    body = (page_head(title, desc, SITE_URL + "/", extra='<script type="application/ld+json">' + app_json + '</script>\n<script type="application/ld+json">' + faq_json + '</script>\n<script type="application/ld+json">' + search_json + '</script>\n')
+    body = (page_head(title, desc, SITE_URL + "/", body_class="home-v52",
+            extra='<style>' + HOME_V52_CSS + '</style>\n<script type="application/ld+json">' + app_json + '</script>\n<script type="application/ld+json">' + faq_json + '</script>\n<script type="application/ld+json">' + search_json + '</script>\n')
     + site_header("home")
-    + '<main id="main" class="home-wrap">\n<section class="hero" aria-label="AK Premium tools">\n<h1>%d free online tools: PDF, image, calculators and more. Private, fast, in your browser.</h1>\n' % n
-    + '<p class="hero-sub">Merge and compress PDFs, convert and edit images, and use calculators for tax, loans and units. No sign-up, no upload.</p>\n'
-    + '<div class="search-box"><label class="sr-only" for="heroSearch">Search AK Premium tools</label>\n<input id="heroSearch" type="search" placeholder="Search tools\u2026" autocomplete="off">\n<kbd class="search-kbd" aria-hidden="true">/</kbd><button type="button" class="search-clear" id="heroSearchClear" aria-label="Clear search" hidden>\u00d7</button></div>\n'
-    + '<p class="trust-row"><span><svg aria-hidden="true"><use href="#i-check"/></svg>No upload</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>No sign-up</span><span><svg aria-hidden="true"><use href="#i-check"/></svg>Free</span></p>\n'
-    + '<p class="country-link">Country tools: <a href="#section-country">Pakistan \u2192</a></p>\n'
+    + '<main id="main" class="home-wrap">\n<section class="hero" aria-label="AK Premium tools">\n'
+    + '<p class="hero-pill">No sign-up \\u2022 No file uploads \\u2022 Runs in your browser</p>\n'
+    + '<h1>Every tool you need,<span class="h1-accent">privately in one place.</span></h1>\n'
+    + '<p class="hero-sub">Merge PDFs, build Excel formulas, compress images, or calculate Pakistan FBR tax &amp; Zakat instantly.</p>\n'
+    + '<div class="search-box"><label class="sr-only" for="heroSearch">Search AK Premium tools</label>\n'
+    + '<input id="heroSearch" type="search" placeholder="Search %d tools (Merge PDF, Zakat, Excel Formula, Urdu)\\u2026" autocomplete="off">\n' % n
+    + '<kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd><button type="button" class="search-clear" id="heroSearchClear" aria-label="Clear search" hidden>\\u00d7</button></div>\n'
+    + '<p class="popular-line">Popular: <a href="/tools/merge-pdf">Merge PDF</a> \\u00b7 <a href="/tools/pdf-to-excel">PDF to Excel</a> \\u00b7 <a href="/tools/pakistan-salary-tax-calculator">PK Salary Tax</a> \\u00b7 <a href="/tools/image-compressor">Image Compressor</a> \\u00b7 <a href="/tools/zakat-calculator">Zakat Calculator</a></p>\n'
     + '<p id="searchStatus" class="search-status" role="status"></p>\n'
     + '<div id="noResults" class="no-results" hidden><p><strong>' + esc(nr_before) + '<span id="noResultsQuery"></span>' + esc(nr_after) + '</strong></p><p>' + esc(STRINGS["search"]["noResultsTry"]) + '</p><div class="no-results-links">'
-    + "".join('<a href="/tools/%s">%s</a>' % (s, esc(next(t["name"] for t in ALL_TOOLS if t["slug"] == s))) for s in POPULAR[:4])
+    + "".join('<a href="/tools/%s">%s</a>' % (s, esc(by_slug[s]["name"])) for s, _t, _c, _d in HOME_POPULAR[:4])
     + '</div><p>' + esc(STRINGS["search"]["noResultsRequest"]) + ' <a href="/contact">tell us which tool you need</a>.</p></div>\n'
-    + '<div class="chips" aria-label="Trending searches">'
-    + "".join('<button type="button" class="chip" data-query="%s">%s</button>' % (esc(q), esc(q)) for q in ["Merge PDF", "Compress PDF", "PDF to Word", "Image Compressor", "Percentage Calculator", "Zakat Calculator"])
-    + '</div>\n</section>\n'
-    + '<nav class="jump-bar" aria-label="Tool categories"><a href="#section-popular">Popular</a><a href="#section-ai">AI</a><a href="#section-pdf">PDF</a><a href="#section-convert">Convert</a><a href="#section-text">Text</a><a href="#section-image">Image</a><a href="#section-excel">Excel</a><a href="#section-calculators">Calculators</a><a href="#section-everyday">Everyday</a><a href="#section-developer">Developer</a><a href="#section-business">Business</a><a href="#section-design">Design</a><a href="#section-country">Country tools</a><a href="#section-islamic">Islamic</a><a href="#section-faq">FAQ</a></nav>\n'
-    + AD_SLOT % ("leaderboard", "leaderboard")
-    + "\n".join(cards)
-    + '\n<section class="tool-section" id="section-faq" aria-label="Frequently asked questions"><h2>Frequently Asked Questions</h2>'
+    + '</section>\n'
+    + '<nav class="cat-pills" aria-label="Tool categories">' + pills_html + '</nav>\n'
+    + '<section class="tool-section" id="section-recent" aria-label="Recently used" hidden><h2>' + esc(STRINGS["recent"]["heading"]) + '</h2><div class="tool-grid" id="recentGrid"></div><p><button type="button" class="btn-ghost" id="recentClear">' + esc(STRINGS["recent"]["clear"]) + '</button></p></section>\n'
+    + '<section class="tool-section" id="section-favourites" aria-label="Favourites" hidden><h2>' + esc(STRINGS["favourites"]["heading"]) + '</h2><div class="tool-grid" id="favGrid"></div><p class="section-sub">' + esc(STRINGS["favourites"]["empty"]) + '</p></section>\n'
+    + '<section class="tool-section" id="section-popular" aria-label="Most Popular Tools"><h2>Most Popular Tools</h2><div class="pop-grid">' + popular_html + '</div></section>\n'
+    + '<span id="section-country"></span><section class="tool-section pk-band" id="section-pakistan" aria-label="Pakistan Essential Tools">'
+    + '<div class="pk-head"><div><h2>Pakistan Essential Tools</h2><p class="pk-sub">Built for local tax slabs, land measurements, and Urdu workflows</p></div>'
+    + '<div><span class="pk-badge">\\u25cf LOCALIZED TOOLKIT</span><a class="pk-viewall" href="/country/pakistan">View all 6 tools \\u2192</a></div></div>'
+    + '<div class="pk-grid">' + pk_html + '</div></section>\n'
+    + '<section class="tool-section" id="section-more" aria-label="Tool categories"><div class="cat-boxes">' + boxes_html + '</div></section>\n'
+    + '<section class="tool-section" id="section-search-all" aria-label="More tools" hidden><h2>More tools</h2><div class="tool-grid">'
+    + "".join(card_html(t) for t in rest) + '</div></section>\n'
+    + '<section id="section-faq" aria-label="Why AK Premium is Private by Design and frequently asked questions">'
+    + '<div class="privacy-strip"><h2>Why AK Premium is Private by Design</h2>'
+    + '<p><span class="tick">\\u2713</span> Zero Server Uploads &nbsp;\\u00b7&nbsp; <span class="tick">\\u2713</span> Instant Local Processing &nbsp;\\u00b7&nbsp; <span class="tick">\\u2713</span> Free Forever</p></div>\n'
+    + '<div class="tool-section"><h2>Frequently Asked Questions</h2>'
     + "".join('<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>' for q, a in home_faq)
-    + '</section>\n</main>\n' + FOOTER + CONSENT + page_scripts([]) + '</body>\n</html>\n')
+    + '</div></section>\n</main>\n'
+    + '<footer class="home-footer"><div class="f-brand"><span class="f-mark">AK</span><span>&copy; 2026 AK Premium. Free tools, private by design.</span></div>'
+    + '<nav aria-label="Footer"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></nav></footer>\n'
+    + CONSENT + page_scripts([]) + '</body>\n</html>\n')
     (OUT / "index.html").write_text(body)
     return body
 
