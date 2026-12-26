@@ -2522,8 +2522,8 @@ def home_card(t, tile, colour, desc):
     fav_label = STRINGS["favourites"]["add"].replace("{name}", t["name"])
     return ('<div class="tool-card pop-card" data-target="%s" data-group="%s" data-keywords="%s" data-slug="%s">'
             '<a class="tool-card-link" href="/tools/%s"><span class="pop-tile" style="background:%s">%s</span>'
-            '<strong>%s</strong><span class="tool-card-desc">%s</span><span class="pop-open">Open \\u2192</span></a>'
-            '<button type="button" class="fav-btn" data-slug="%s" aria-pressed="false" aria-label="%s" title="%s">\\u2605</button></div>' % (
+            '<strong>%s</strong><span class="tool-card-desc">%s</span><span class="pop-open">Open →</span></a>'
+            '<button type="button" class="fav-btn" data-slug="%s" aria-pressed="false" aria-label="%s" title="%s">★</button></div>' % (
                 t["workspace"], esc(t.get("group", "")), esc(kw), t["slug"], t["slug"], colour, esc(tile),
                 esc(t["name"]), esc(desc), t["slug"], esc(fav_label), esc(fav_label)))
 
@@ -2532,7 +2532,7 @@ def home_pk_card(t, name, desc):
     fav_label = STRINGS["favourites"]["add"].replace("{name}", t["name"])
     return ('<div class="tool-card pk-card" data-target="%s" data-group="%s" data-keywords="%s" data-slug="%s">'
             '<a class="tool-card-link" href="/tools/%s"><strong>%s</strong><span class="tool-card-desc">%s</span></a>'
-            '<button type="button" class="fav-btn" data-slug="%s" aria-pressed="false" aria-label="%s" title="%s">\\u2605</button></div>' % (
+            '<button type="button" class="fav-btn" data-slug="%s" aria-pressed="false" aria-label="%s" title="%s">★</button></div>' % (
                 t["workspace"], esc(t.get("group", "")), esc(kw), t["slug"], t["slug"], esc(name), esc(desc),
                 t["slug"], esc(fav_label), esc(fav_label)))
 
@@ -2590,13 +2590,13 @@ def build_homepage():
             extra='<style>' + HOME_V52_CSS + '</style>\n<script type="application/ld+json">' + app_json + '</script>\n<script type="application/ld+json">' + faq_json + '</script>\n<script type="application/ld+json">' + search_json + '</script>\n')
     + site_header("home")
     + '<main id="main" class="home-wrap">\n<section class="hero" aria-label="AK Premium tools">\n'
-    + '<p class="hero-pill">No sign-up \\u2022 No file uploads \\u2022 Runs in your browser</p>\n'
+    + '<p class="hero-pill">No sign-up • No file uploads • Runs in your browser</p>\n'
     + '<h1>Every tool you need,<span class="h1-accent">privately in one place.</span></h1>\n'
     + '<p class="hero-sub">Merge PDFs, build Excel formulas, compress images, or calculate Pakistan FBR tax &amp; Zakat instantly.</p>\n'
     + '<div class="search-box"><label class="sr-only" for="heroSearch">Search AK Premium tools</label>\n'
-    + '<input id="heroSearch" type="search" placeholder="Search %d tools (Merge PDF, Zakat, Excel Formula, Urdu)\\u2026" autocomplete="off">\n' % n
-    + '<kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd><button type="button" class="search-clear" id="heroSearchClear" aria-label="Clear search" hidden>\\u00d7</button></div>\n'
-    + '<p class="popular-line">Popular: <a href="/tools/merge-pdf">Merge PDF</a> \\u00b7 <a href="/tools/pdf-to-excel">PDF to Excel</a> \\u00b7 <a href="/tools/pakistan-salary-tax-calculator">PK Salary Tax</a> \\u00b7 <a href="/tools/image-compressor">Image Compressor</a> \\u00b7 <a href="/tools/zakat-calculator">Zakat Calculator</a></p>\n'
+    + '<input id="heroSearch" type="search" placeholder="Search %d tools (Merge PDF, Zakat, Excel Formula, Urdu)…" autocomplete="off">\n' % n
+    + '<kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd><button type="button" class="search-clear" id="heroSearchClear" aria-label="Clear search" hidden>×</button></div>\n'
+    + '<p class="popular-line">Popular: <a href="/tools/merge-pdf">Merge PDF</a> · <a href="/tools/pdf-to-excel">PDF to Excel</a> · <a href="/tools/pakistan-salary-tax-calculator">PK Salary Tax</a> · <a href="/tools/image-compressor">Image Compressor</a> · <a href="/tools/zakat-calculator">Zakat Calculator</a></p>\n'
     + '<p id="searchStatus" class="search-status" role="status"></p>\n'
     + '<div id="noResults" class="no-results" hidden><p><strong>' + esc(nr_before) + '<span id="noResultsQuery"></span>' + esc(nr_after) + '</strong></p><p>' + esc(STRINGS["search"]["noResultsTry"]) + '</p><div class="no-results-links">'
     + "".join('<a href="/tools/%s">%s</a>' % (s, esc(by_slug[s]["name"])) for s, _t, _c, _d in HOME_POPULAR[:4])
@@ -2608,14 +2608,14 @@ def build_homepage():
     + '<section class="tool-section" id="section-popular" aria-label="Most Popular Tools"><h2>Most Popular Tools</h2><div class="pop-grid">' + popular_html + '</div></section>\n'
     + '<span id="section-country"></span><section class="tool-section pk-band" id="section-pakistan" aria-label="Pakistan Essential Tools">'
     + '<div class="pk-head"><div><h2>Pakistan Essential Tools</h2><p class="pk-sub">Built for local tax slabs, land measurements, and Urdu workflows</p></div>'
-    + '<div><span class="pk-badge">\\u25cf LOCALIZED TOOLKIT</span><a class="pk-viewall" href="/country/pakistan">View all 6 tools \\u2192</a></div></div>'
+    + '<div><span class="pk-badge">● LOCALIZED TOOLKIT</span><a class="pk-viewall" href="/country/pakistan">View all 6 tools →</a></div></div>'
     + '<div class="pk-grid">' + pk_html + '</div></section>\n'
     + '<section class="tool-section" id="section-more" aria-label="Tool categories"><div class="cat-boxes">' + boxes_html + '</div></section>\n'
     + '<section class="tool-section" id="section-search-all" aria-label="More tools" hidden><h2>More tools</h2><div class="tool-grid">'
     + "".join(card_html(t) for t in rest) + '</div></section>\n'
     + '<section id="section-faq" aria-label="Why AK Premium is Private by Design and frequently asked questions">'
     + '<div class="privacy-strip"><h2>Why AK Premium is Private by Design</h2>'
-    + '<p><span class="tick">\\u2713</span> Zero Server Uploads &nbsp;\\u00b7&nbsp; <span class="tick">\\u2713</span> Instant Local Processing &nbsp;\\u00b7&nbsp; <span class="tick">\\u2713</span> Free Forever</p></div>\n'
+    + '<p><span class="tick">✓</span> Zero Server Uploads &nbsp;·&nbsp; <span class="tick">✓</span> Instant Local Processing &nbsp;·&nbsp; <span class="tick">✓</span> Free Forever</p></div>\n'
     + '<div class="tool-section"><h2>Frequently Asked Questions</h2>'
     + "".join('<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>' for q, a in home_faq)
     + '</div></section>\n</main>\n'
