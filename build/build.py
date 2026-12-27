@@ -2433,6 +2433,7 @@ html[data-theme="dark"] .home-v53 .hero-sub{color:#A1A1AA}
 .home-v53 #heroSearch{width:100%;height:52px;box-sizing:border-box;padding:0 104px 0 44px;border:1px solid #E4E4E7;border-radius:12px;background:#fff;color:#09090B;font:inherit;font-size:.97rem;box-shadow:0 1px 2px rgba(9,9,11,.05)}
 html[data-theme="dark"] .home-v53 #heroSearch{background:#171717;border-color:rgba(255,255,255,.1);color:#FAFAFA}
 .home-v53 #heroSearch:focus{outline:2px solid #4338CA;outline-offset:1px}
+.home-v53 #heroSearch::-webkit-search-cancel-button{display:none}
 .home-v53 .search-box::before{content:"\\2315";position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#71717A;font-size:1.15rem;pointer-events:none}
 .home-v53 .search-kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;color:#71717A;border:1px solid #E4E4E7;border-radius:6px;padding:3px 7px;background:#FAFAFA;pointer-events:none}
 html[data-theme="dark"] .home-v53 .search-kbd{background:#0A0A0A;border-color:rgba(255,255,255,.12)}
@@ -2655,6 +2656,16 @@ HOME_V53_JS = """/* AK Premium homepage v53 (blueprint 2026-12-27). Homepage onl
         if (tip) tip.style.display = "none";
       } else {
         applyFilter();
+        /* core may leave Recent/Favourites hidden after clearing;
+           restore them when they hold cards and no tab filter is on */
+        if (active === "all") {
+          [recent, favs].forEach(function (sec) {
+            if (sec && sec.querySelector(".tool-card")) {
+              sec.hidden = false; sec.style.display = "";
+            }
+          });
+          if (tip && favCount() === 0) { tip.hidden = false; tip.style.display = ""; }
+        }
       }
     });
   }

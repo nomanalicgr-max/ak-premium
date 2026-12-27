@@ -74,6 +74,16 @@
         if (tip) tip.style.display = "none";
       } else {
         applyFilter();
+        /* core may leave Recent/Favourites hidden after clearing;
+           restore them when they hold cards and no tab filter is on */
+        if (active === "all") {
+          [recent, favs].forEach(function (sec) {
+            if (sec && sec.querySelector(".tool-card")) {
+              sec.hidden = false; sec.style.display = "";
+            }
+          });
+          if (tip && favCount() === 0) { tip.hidden = false; tip.style.display = ""; }
+        }
       }
     });
   }
